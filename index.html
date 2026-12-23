@@ -1694,7 +1694,6 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <strong style="color:var(--amber);">Offline capture is not enabled in this release.</strong>
         <p class="access-note" style="margin:.35rem 0 0;">Participant registration and research submissions require an active connection to the research API. If the connection drops, stop data entry and resume when connected. Do not rely on browser storage as a research backup. Encrypted offline queuing and verified batch synchronisation require a coordinated backend and database update before field deployment.</p>
       </div>
-      <p class="access-note" style="margin-top:1rem;">Paper consent remains the source document. Obtain and file consent using the approved study procedure before registration. The app records the consent method, language, reference code and fieldworker confirmation only; it does not replace the signed consent form.</p>
     </div>
   </div>
   <div id="rtab-datasets" class="tab-panel">
@@ -1961,70 +1960,37 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 
 
 
-<!-- ══ PARTICIPANT ACCESS / RESEARCH ID MODAL ══ -->
+<!-- ══ RESEARCHER-ONLY FIELD PARTICIPANT REGISTRATION ══ -->
 <div class="modal-bg" id="modal-register" onclick="closeModal('modal-register',event)">
   <div class="modal" style="max-width:520px;">
     <button class="modal-close" onclick="closeModal('modal-register')">&#x2715;</button>
-    <div style="text-align:center;margin-bottom:1rem;">
-      <div style="font-size:2rem;margin-bottom:.5rem;">🧠</div>
-      <h2 style="font-size:1.5rem;">Participant Access</h2>
-      <p style="font-size:.85rem;color:var(--mist);margin-top:.5rem;">Your unique research ID is generated automatically. This form does not ask for your name, email address, or phone number.</p>
+    <div style="margin-bottom:1rem;">
+      <h2 style="font-size:1.45rem;">Register Field Participant</h2>
+      <p style="font-size:.85rem;color:var(--mist);margin-top:.5rem;">Create a pseudonymous research ID for an approved ANHRL field assessment. Do not enter names or contact details.</p>
     </div>
-    <input type="hidden" id="reg-next-action" value="assess">
     <div class="form-row">
-      <div class="fg"><label>Age (optional)</label><input type="number" id="reg-age" min="1" max="120" placeholder="Age in years"></div>
-      <div class="fg"><label>Gender (optional)</label>
+      <div class="fg"><label for="reg-age">Age (optional)</label><input type="number" id="reg-age" min="1" max="120" placeholder="Age in years"></div>
+      <div class="fg"><label for="reg-gender">Gender (optional)</label>
         <select id="reg-gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select>
       </div>
     </div>
     <div class="form-row">
-      <div class="fg"><label>Country *</label><select id="reg-country" required>
+      <div class="fg"><label for="reg-country">Country *</label><select id="reg-country" required>
         <option value="">— Select African country —</option>
         <option>Algeria</option><option>Angola</option><option>Benin</option><option>Botswana</option><option>Burkina Faso</option><option>Burundi</option><option>Cabo Verde</option><option>Cameroon</option><option>Central African Republic</option><option>Chad</option><option>Comoros</option><option>Republic of the Congo</option><option>Democratic Republic of the Congo</option><option>Côte d’Ivoire</option><option>Djibouti</option><option>Egypt</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Eswatini</option><option>Ethiopia</option><option>Gabon</option><option>Gambia</option><option>Ghana</option><option>Guinea</option><option>Guinea-Bissau</option><option>Kenya</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Madagascar</option><option>Malawi</option><option>Mali</option><option>Mauritania</option><option>Mauritius</option><option>Morocco</option><option>Mozambique</option><option>Namibia</option><option>Niger</option><option>Nigeria</option><option>Rwanda</option><option>Sao Tome and Principe</option><option>Senegal</option><option>Seychelles</option><option>Sierra Leone</option><option>Somalia</option><option>South Africa</option><option>South Sudan</option><option>Sudan</option><option>Tanzania</option><option>Togo</option><option>Tunisia</option><option>Uganda</option><option>Zambia</option><option>Zimbabwe</option>
       </select></div>
-      <div class="fg"><label>State / Province (optional)</label><input type="text" id="reg-province" maxlength="100" placeholder="State, province or region"></div>
+      <div class="fg"><label for="reg-province">State / Province (optional)</label><input type="text" id="reg-province" maxlength="100" placeholder="State, province or region"></div>
     </div>
     <details id="reg-extra">
       <summary>Additional study geography (optional)</summary>
       <div class="form-row" style="margin-top:.85rem;">
-        <div class="fg"><label>African subregion</label><select id="reg-region"><option value="">— Select —</option><option>North Africa</option><option>West Africa</option><option>Central Africa</option><option>East Africa</option><option>Southern Africa</option><option>Indian Ocean Islands</option></select></div>
-        <div class="fg"><label>Nigeria geopolitical zone</label><select id="reg-zone"><option value="">— Not applicable / select —</option><option>North Central</option><option>North East</option><option>North West</option><option>South East</option><option>South South</option><option>South West</option></select></div>
+        <div class="fg"><label for="reg-region">African subregion</label><select id="reg-region"><option value="">— Select —</option><option>North Africa</option><option>West Africa</option><option>Central Africa</option><option>East Africa</option><option>Southern Africa</option><option>Indian Ocean Islands</option></select></div>
+        <div class="fg"><label for="reg-zone">Nigeria geopolitical zone</label><select id="reg-zone"><option value="">— Not applicable / select —</option><option>North Central</option><option>North East</option><option>North West</option><option>South East</option><option>South South</option><option>South West</option></select></div>
       </div>
-      <div class="fg"><label>Study site / local zone</label><input type="text" id="reg-study-site" maxlength="150" placeholder="e.g., Egba Zone, Ijebu Zone, Remo Zone"></div>
+      <div class="fg"><label for="reg-study-site">Study site / local zone</label><input type="text" id="reg-study-site" maxlength="150" placeholder="e.g., Egba Zone, Ijebu Zone, Remo Zone"></div>
     </details>
-    <div id="protocol-gate-status" role="status" aria-live="polite" style="background:rgba(240,207,114,.08);border:1px solid rgba(240,207,114,.3);border-radius:8px;padding:.85rem;margin:.8rem 0 1rem;font-size:.82rem;color:var(--amber);line-height:1.6;">
-      Checking the study approval and protocol configuration. Research registration remains blocked until the server confirms the required checks.
-    </div>
-    <div class="form-row">
-      <div class="fg"><label for="reg-consent-method">Documented consent method *</label><select id="reg-consent-method" required><option value="">Select method</option><option value="written_signed">Written consent with signature</option><option value="thumbprint_witnessed">Thumbprint with independent witness (non-literate participant)</option></select></div>
-      <div class="fg"><label for="reg-consent-language">Language used for consent *</label><select id="reg-consent-language" required><option value="">Select language</option><option>English</option><option>Yoruba</option><option>Other approved local language</option></select></div>
-    </div>
-    <div class="form-row">
-      <div class="fg"><label for="reg-ra-code">Research assistant code *</label><input id="reg-ra-code" maxlength="80" required placeholder="Study team code, not name"></div>
-      <div class="fg"><label for="reg-nonliterate">Participant literacy process *</label><select id="reg-nonliterate" required><option value="false">Participant can read consent materials</option><option value="true">Consent read aloud to non-literate participant</option></select></div>
-    </div>
-    <div class="fg"><label for="reg-consent-reference">Paper consent form reference (optional)</label><input id="reg-consent-reference" maxlength="100" placeholder="Coded form / folder reference only"><small class="access-note">Do not enter participant names or identifying details.</small></div>
-    <label style="display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;line-height:1.55;color:var(--smoke);margin:.65rem 0;">
-      <input type="checkbox" id="reg-paper-consent-confirmed" style="margin-top:.25rem;flex-shrink:0;">
-      <span>I confirm that the approved paper participant information and consent process has been completed, the signed form or witnessed thumbprint form has been filed securely, and the participant voluntarily agreed to take part.</span>
-    </label>
-    <label style="display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;line-height:1.55;color:var(--smoke);margin:.45rem 0;">
-      <input type="checkbox" id="reg-eligibility" style="margin-top:.25rem;flex-shrink:0;">
-      <span>Eligibility has been checked against the current approved inclusion and exclusion criteria.</span>
-    </label>
-    <label style="display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;line-height:1.55;color:var(--smoke);margin:.45rem 0;">
-      <input type="checkbox" id="reg-witness-confirmed" style="margin-top:.25rem;flex-shrink:0;">
-      <span>For a non-literate participant only: the approved information and consent form were read aloud in the participant's local language and an independent literate witness confirmed the thumbprint consent. Witness identity/signature stays on the approved paper form, not in this dashboard.</span>
-    </label>
-    <label style="display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;line-height:1.55;color:var(--smoke);margin:.45rem 0 1rem;">
-      <input type="checkbox" id="reg-eligibility" style="margin-top:.25rem;flex-shrink:0;">
-      <span>I confirm that eligibility has been checked against the current approved inclusion and exclusion criteria.</span>
-    </label>
-    <div style="background:rgba(78,203,130,.07);border:1px solid rgba(78,203,130,.18);border-radius:8px;padding:.85rem;margin-bottom:1.1rem;font-size:.78rem;color:var(--mist);line-height:1.6;">
-      🔒 No participant name, address, phone number, witness name or witness contact details are entered here. Keep signed consent documents securely in the approved physical record system. The research ID is pseudonymous, not a guarantee of anonymity.
-    </div>
     <button class="btn btn-gold btn-full" id="reg-submit" onclick="handleRegister()" disabled>Create Research ID &amp; Continue &#x2192;</button>
-    <p class="access-note">Research registration, assessment saving and outcome recording remain blocked unless the backend confirms the approved study configuration is active.</p>
+    <p class="access-note" style="margin-top:.75rem;">This registration is available only to authorised research staff. Participant identity and contact details must remain outside this platform.</p>
   </div>
 </div>
 
@@ -2044,38 +2010,18 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 /* ══ API ENDPOINT — your FastAPI backend on Render ══ */
 const API_BASE = 'https://africanneurohealth-api-jhke.onrender.com';
 let protocolCollectionEnabled = false;
-let approvedConsentVersion = '';
 async function refreshProtocolGate() {
-  const statusEl = document.getElementById('protocol-gate-status');
   const submit = document.getElementById('reg-submit');
   try {
     const res = await fetch(API_BASE + '/research/protocol-status', {cache:'no-store'});
     const data = await res.json().catch(() => ({}));
     protocolCollectionEnabled = !!(res.ok && data.collection_enabled === true);
-    if (statusEl) {
-      statusEl.textContent = data.message || 'Protocol status could not be confirmed. Research collection remains blocked.';
-      statusEl.style.color = protocolCollectionEnabled ? 'var(--mint)' : 'var(--amber)';
-      statusEl.style.borderColor = protocolCollectionEnabled ? 'rgba(78,203,130,.35)' : 'rgba(240,207,114,.3)';
-    }
     if (submit) submit.disabled = !protocolCollectionEnabled;
-    // The server exposes the approved consent version only to the registration handler via configuration;
-    // the client must not invent or hard-code a version. Request it only when the gate is enabled.
-    if (protocolCollectionEnabled) {
-      approvedConsentVersion = data.consent_version || '';
-      if (!approvedConsentVersion) {
-        protocolCollectionEnabled = false;
-        if (submit) submit.disabled = true;
-        if (statusEl) statusEl.textContent = 'The backend has not exposed a configured consent version. Research collection remains blocked until the API configuration is corrected.';
-      }
-    }
   } catch (err) {
     protocolCollectionEnabled = false;
     if (submit) submit.disabled = true;
     const testModeNote = document.getElementById('assessment-test-mode-note');
     if (testModeNote) testModeNote.style.display = 'block';
-    if (statusEl) statusEl.textContent = 'Cannot verify study approval configuration with the server. Research collection remains blocked.';
-    const cognitiveNotice = document.getElementById('cognitive-protocol-notice');
-    if (statusEl) statusEl.textContent = 'The research server could not confirm its approval configuration. Please contact the study administrator.';
   }
 }
 
@@ -2854,9 +2800,7 @@ function showPage(id) {
   if (adminPages.has(id) && !SESSION.admin) { openLoginModal('admin'); return; }
   // Public assessments do not require research enrolment. The backend stores them
   // in a separate anonymous application table; secondary research access remains gated.
-  if (restrictedPages.has(id) && !SESSION.participant && !SESSION.researcher && !SESSION.admin) {
-    const rm = document.getElementById('modal-register'); if (rm) rm.classList.add('open'); return;
-  }
+  if (restrictedPages.has(id) && !SESSION.researcher && !SESSION.admin) { openLoginModal('researcher'); return; }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const pg = document.getElementById('page-' + id);
   if (pg) pg.classList.add('active');
@@ -2976,35 +2920,27 @@ window.addEventListener('offline', refreshFieldStatus);
 
 /* ── Registration submit ── */
 async function handleRegister() {
-  const ageRaw = (document.getElementById('reg-age').value || '').trim();
+  const ageRaw = (document.getElementById('reg-age')?.value || '').trim();
   const age = ageRaw ? Number(ageRaw) : null;
-  const gender = document.getElementById('reg-gender').value || null;
-  const country = (document.getElementById('reg-country').value || '').trim();
-  const province = (document.getElementById('reg-province').value || '').trim() || null;
-  const region = (document.getElementById('reg-region').value || '').trim() || null;
-  const geopoliticalZone = (document.getElementById('reg-zone').value || '').trim() || null;
-  const studySite = (document.getElementById('reg-study-site').value || '').trim() || null;
-  const consent = !!document.getElementById('reg-paper-consent-confirmed').checked;
-  const consentMethod = document.getElementById('reg-consent-method').value;
-  const consentLanguage = document.getElementById('reg-consent-language').value;
-  const nonLiterate = document.getElementById('reg-nonliterate').value === 'true';
-  const infoReviewed = consent;
-  const eligibilityConfirmed = !!document.getElementById('reg-eligibility').checked;
-  const witnessConfirmed = !!document.getElementById('reg-witness-confirmed').checked;
-  const assistantCode = (document.getElementById('reg-ra-code').value || '').trim();
-  const consentRecordReference = (document.getElementById('reg-consent-reference').value || '').trim();
-  if (!protocolCollectionEnabled) { toast('Research registration is temporarily unavailable. Please contact the study administrator.'); return; }
+  const gender = document.getElementById('reg-gender')?.value || null;
+  const country = (document.getElementById('reg-country')?.value || '').trim();
+  const province = (document.getElementById('reg-province')?.value || '').trim() || null;
+  const region = (document.getElementById('reg-region')?.value || '').trim() || null;
+  const geopoliticalZone = (document.getElementById('reg-zone')?.value || '').trim() || null;
+  const studySite = (document.getElementById('reg-study-site')?.value || '').trim() || null;
+  const researcherToken = AUTH_TOKEN || sessionStorage.getItem('anh_access_token') || '';
+  if (!SESSION.researcher && !SESSION.admin) { toast('Researcher login is required to register a field participant.'); return; }
+  if (!researcherToken) { toast('Your researcher session has expired. Please sign in again.'); return; }
+  if (!protocolCollectionEnabled) { toast('Research registration is unavailable until the approved study configuration is active.'); return; }
   if (!country) { toast('Please select a country.'); return; }
   if (age !== null && (!Number.isFinite(age) || age < 1 || age > 120)) { toast('Enter a valid age or leave it blank.'); return; }
-  if (!consent || !eligibilityConfirmed) { toast('Confirm that the approved paper consent process is complete and eligibility has been checked.'); return; }
-  if (!consentMethod || !consentLanguage || !assistantCode) { toast('Select the consent method and language and enter the research assistant code.'); return; }
-  if (nonLiterate && (consentMethod !== 'thumbprint_witnessed' || !witnessConfirmed)) { toast('For a non-literate participant, use witnessed thumbprint consent and confirm the approved read-aloud process.'); return; }
-  if (!nonLiterate && consentMethod === 'thumbprint_witnessed') { toast('Use witnessed thumbprint consent only when the approved process for a non-literate participant applies.'); return; }
-  const submit = document.getElementById('reg-submit'); if (submit) { submit.disabled = true; submit.textContent = 'Creating secure research ID…'; }
+  const submit = document.getElementById('reg-submit');
+  if (submit) { submit.disabled = true; submit.textContent = 'Creating research ID…'; }
   try {
     const response = await fetch(API_BASE + '/research/participants', {
-      method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ consent, consent_version:approvedConsentVersion, consent_method:consentMethod, consent_language:consentLanguage, information_sheet_reviewed:infoReviewed, eligibility_confirmed:eligibilityConfirmed, non_literate:nonLiterate, independent_witness_confirmed:witnessConfirmed, research_assistant_code:assistantCode, consent_record_reference:consentRecordReference, age, gender, country, province, region, geopolitical_zone:geopoliticalZone, study_site:studySite })
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'Authorization':'Bearer ' + researcherToken},
+      body: JSON.stringify({age, gender, country, province, region, geopolitical_zone:geopoliticalZone, study_site:studySite})
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.detail || 'Research ID could not be created. Please try again later.');
@@ -3012,21 +2948,23 @@ async function handleRegister() {
     sessionStorage.setItem('anh_research_id', result.research_id);
     SESSION.user = { id: result.research_id, role:'participant', age, gender, country, province, region, geopolitical_zone:geopoliticalZone, study_site:studySite };
     SESSION.participant = true;
-    document.getElementById('modal-register').classList.remove('open');
+    const registrationModal = document.getElementById('modal-register');
+    if (registrationModal) registrationModal.classList.remove('open');
     applyAccessView();
     toast('Research ID created: ' + result.research_id);
     refreshFieldStatus();
-    const am = document.getElementById('modal-assess'); if (am) setTimeout(() => am.classList.add('open'), 250);
+    const assessmentModal = document.getElementById('modal-assess');
+    if (assessmentModal) setTimeout(() => assessmentModal.classList.add('open'), 250);
   } catch (e) {
     console.error('Participant creation failed:', e);
     toast(e.message || 'Could not create research ID. Check connection and database setup.');
   } finally {
-    if (submit) { submit.disabled = false; submit.innerHTML = 'Create Research ID &amp; Continue &#x2192;'; }
+    if (submit) { submit.disabled = !protocolCollectionEnabled; submit.innerHTML = 'Create Research ID &amp; Continue &#x2192;'; }
   }
 }
 
 function skipRegistration() {
-  toast('A research ID and consent are required before saving an assessment.');
+  toast('A research ID is required before saving a field research assessment.');
 }
 
 /* ── Researcher / Admin login ──
