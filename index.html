@@ -468,6 +468,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <option value="sw">SW — Swahili</option>
       </select>
     </div>
+    <button class="btn btn-outline btn-sm" id="nav-btn-researcher" onclick="openLoginModal('researcher')">Researcher Login</button>
+    <button class="btn btn-outline btn-sm" id="nav-btn-admin" onclick="openLoginModal('admin')">Admin Login</button>
     <button class="btn btn-gold" id="nav-btn-assess" data-i18n="navAssess" onclick="openAssessModal()">🩺 Start Assessment</button>
     
     <button class="btn btn-outline btn-sm" id="nav-research-id" onclick="copyResearchId()" style="display:none;" title="Click to copy your research ID">Research ID</button>
@@ -520,28 +522,37 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   <div class="wrap">
     <span class="section-label" data-i18n="mapLabel">// NeuroMap Africa</span>
     <h2 class="section-title" style="margin-bottom:.5rem;" data-i18n="mapTitle">Interactive Brain Health Geography of Africa</h2>
-    <p class="section-sub" style="margin-bottom:2rem;" data-i18n="mapDesc">Explore privacy-protected summaries of stroke-risk and dementia-risk assessments where enough records are available. Modelled results are not disease-prevalence estimates.</p>
+    <p class="section-sub" style="margin-bottom:2rem;" data-i18n="mapDesc">Explore privacy-protected ANHRL records across African countries and regions, including stroke, dementia, nutrition, stress, pain and community survey data. Record counts are not disease-prevalence estimates.</p>
 
     <div class="map-controls" role="group" aria-label="NeuroMap data layer">
-      <button class="map-btn active" data-layer="stroke" onclick="setMapLayer(this)">🫀 Stroke</button>
-      <button class="map-btn" data-layer="dementia" onclick="setMapLayer(this)">🧠 Dementia risk</button>
+      <button class="map-btn active" data-layer="all" onclick="setMapLayer(this)">🌍 All ANHRL data</button>
+      <button class="map-btn" data-layer="stroke" onclick="setMapLayer(this)">🫀 Stroke</button>
+      <button class="map-btn" data-layer="dementia" onclick="setMapLayer(this)">🧠 Dementia</button>
+      <button class="map-btn" data-layer="nutrition" onclick="setMapLayer(this)">🥗 Nutrition</button>
+      <button class="map-btn" data-layer="stress" onclick="setMapLayer(this)">🧘 Stress</button>
+      <button class="map-btn" data-layer="pain" onclick="setMapLayer(this)">🩹 Pain</button>
 
 
 
     </div>
+    <div id="neuromap-summary" class="grid4" style="margin:0 0 1rem;gap:.75rem;">
+      <div class="admin-stat"><div class="admin-stat-num" id="map-total-records">—</div><div class="admin-stat-lbl">ANHRL records</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="map-source-count">—</div><div class="admin-stat-lbl">Connected data tables</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="map-country-count">—</div><div class="admin-stat-lbl">Countries represented</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="map-summary-updated">Live</div><div class="admin-stat-lbl">Database summary</div></div>
+    </div>
+    <p id="map-coverage-note" class="access-note" style="margin:-.35rem 0 1rem;">Records without country/location fields are counted in the total but cannot be plotted geographically.</p>
     <div class="neuromap-filters" aria-label="Geographic filters">
       <label>Country<select id="map-country" onchange="updateMapRegionOptions()"><option value="All Africa">All Africa</option></select></label>
       <label>Region / Nigerian zone<select id="map-region" onchange="applyMapFilters()"><option value="All regions">All regions</option></select></label>
-      <label id="map-study-zone-wrap" style="display:none;">Ogun study zone<select id="map-study-zone" onchange="applyMapFilters()"><option value="All study zones">All study zones</option><option value="Egba Zone">Egba</option><option value="Ijebu Zone">Ijebu</option><option value="Remo Zone">Remo</option></select></label>
     </div>
-    <p id="map-data-status" class="map-data-status" role="status">NeuroMap displays privacy-protected aggregate stroke and dementia assessment patterns where eligible data are available. Areas without eligible data are shown as no data.</p>
+    <p id="map-data-status" class="map-data-status" role="status">NeuroMap displays privacy-protected ANHRL aggregate records across the research and legacy datasets. Areas without eligible records are shown as no data.</p>
     <div id="map-el" role="application" aria-label="Interactive African brain-health map"></div>
     <div class="map-legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#EF4444;"></div>Highest third of LGAs</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;"></div>Middle third</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#10B981;"></div>Lowest third</div>
-      <div class="legend-item"><div class="legend-dot" style="background:transparent;border:2px dashed #3B82F6;"></div>Field survey LGA (dashed outline)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#c9a84c;border:1px solid #fff;"></div>Data Collection</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#EF4444;"></div>Higher modelled risk share (stroke/dementia)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;"></div>Middle modelled risk share</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#10B981;"></div>Lower modelled risk share</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0EA5E9;"></div>ANHRL record count (other layers)</div>
     </div>
   </div>
 </section>
@@ -1666,10 +1677,10 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   </div>
   <div id="rtab-overview" class="tab-panel active">
     <div class="grid4" style="margin-bottom:2rem;">
-      <div class="admin-stat"><div class="admin-stat-num" id="rtab-stat-stroke" data-count="2600">0</div><div class="admin-stat-lbl">Stroke Records</div></div>
-      <div class="admin-stat"><div class="admin-stat-num" id="rtab-stat-dementia" data-count="2400">0</div><div class="admin-stat-lbl">Dementia Records</div></div>
-      <div class="admin-stat"><div class="admin-stat-num" data-count="543">0</div><div class="admin-stat-lbl">Stress Records</div></div>
-      <div class="admin-stat"><div class="admin-stat-num">Live</div><div class="admin-stat-lbl">Supabase DB</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="rtab-stat-stroke">—</div><div class="admin-stat-lbl">Stroke records</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="rtab-stat-dementia">—</div><div class="admin-stat-lbl">Dementia records</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="rtab-stat-stress">—</div><div class="admin-stat-lbl">Stress records</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="rtab-stat-total">—</div><div class="admin-stat-lbl">All ANHRL records</div></div>
     </div>
     <div id="researcher-chart" style="background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:1.5rem;min-height:300px;"></div>
   </div>
@@ -1698,7 +1709,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   </div>
   <div id="rtab-datasets" class="tab-panel">
     <div class="research-data-card">
-      <h4 style="font-family:'Playfair Display',serif;margin-bottom:.4rem;">🔐 NRF de-identified research dataset</h4>
+      <h4 style="font-family:'Playfair Display',serif;margin-bottom:.4rem;">🔐 ANHRL de-identified research dataset</h4>
       <p class="access-note">New eligible assessments are stored under a generated research ID. Direct identity fields are excluded. Verified follow-up outcomes can be stored separately for future model evaluation and retraining.</p>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
         <button class="btn btn-outline btn-sm" onclick="refreshResearchDataSummary()">↻ Refresh summary</button>
@@ -1709,15 +1720,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <div style="overflow-x:auto;margin-top:1rem;">
       <table class="data-table">
         <thead><tr><th>Table</th><th>Records</th><th>Status</th><th>Export</th></tr></thead>
-        <tbody>
-          <tr><td>stroke_predictions</td><td>1,247</td><td><span class="tag tag-green">Live</span></td><td><button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('stroke_predictions')">CSV</button></td></tr>
-          <tr><td>alzheimer_predictions</td><td>983</td><td><span class="tag tag-green">Live</span></td><td><button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('alzheimer_predictions')">CSV</button></td></tr>
-          <tr><td>stress_assessments</td><td>543</td><td><span class="tag tag-green">Live</span></td><td><button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('stress_assessments')">CSV</button></td></tr>
-          <tr><td>nutrition_tracker</td><td>312</td><td><span class="tag tag-green">Live</span></td><td><button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('nutrition_tracker')">CSV</button></td></tr>
-          <tr><td>pain_stroke_study</td><td id="ds-painstudy-count">—</td><td><span class="tag tag-green">Live</span></td><td><button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('pain_stroke_study')">CSV</button></td></tr>
-          <tr><td>herbal_remedies</td><td>—</td><td><span class="tag tag-green">Live</span></td><td><button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('herbal_remedies')">CSV</button></td></tr>
-          <tr><td>anhrl_survey_data</td><td>4,000</td><td><span class="tag tag-green">Live</span></td><td><button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('anhrl_survey_data')">CSV</button></td></tr>
-        </tbody>
+        <tbody id="anhrl-table-counts"><tr><td colspan="4">Sign in and refresh to load live counts from the connected ANHRL tables.</td></tr></tbody>
       </table>
     </div>
 
@@ -1776,6 +1779,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   </div>
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('atab','users',this)">Users</button>
+    <button class="tab-btn" onclick="switchTab('atab','applications',this);loadAccessRequests()">Researcher Applications</button>
     <button class="tab-btn" onclick="switchTab('atab','models',this)">AI Models</button>
     <button class="tab-btn" onclick="switchTab('atab','livedata',this)">Live Data</button>
     <button class="tab-btn" onclick="switchTab('atab','import',this)">Import CSV</button>
@@ -1784,20 +1788,20 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <button class="tab-btn" onclick="switchTab('atab','notifs',this)">Notifications</button>
   </div>
   <div id="atab-users" class="tab-panel active">
-    <div class="grid4" style="margin-bottom:2rem;">
-      <div class="admin-stat"><div class="admin-stat-num">38</div><div class="admin-stat-lbl">Total Users</div></div>
-      <div class="admin-stat"><div class="admin-stat-num">4</div><div class="admin-stat-lbl">Researchers</div></div>
-      <div class="admin-stat"><div class="admin-stat-num">2</div><div class="admin-stat-lbl">Admins</div></div>
-      <div class="admin-stat"><div class="admin-stat-num">32</div><div class="admin-stat-lbl">Community</div></div>
+    <div class="card">
+      <h4 style="font-family:'Playfair Display',serif;margin-bottom:.6rem;">Separate administrator and researcher identities</h4>
+      <p class="access-note">Administrator access is configured separately on the backend. Researchers do not share a password. Each researcher must submit an application, accept the ANHRL researcher confidentiality and data-use agreement, and receive individual credentials after administrator approval.</p>
+      <button class="btn btn-gold btn-sm" onclick="switchTab('atab','applications',document.querySelector('[onclick*=\"applications\"]'));loadAccessRequests()">Review researcher applications</button>
     </div>
-    <table class="data-table">
-      <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>ADM-001</td><td>Prof. B.V. Owoyele</td><td><span class="tag tag-gold">PI / Admin</span></td><td><span class="tag tag-green">Active</span></td></tr>
-        <tr><td>RES-001</td><td>Adebimpe-John O.E.</td><td><span class="tag tag-purple">Researcher</span></td><td><span class="tag tag-green">Active</span></td></tr>
-        <tr><td>SUP-001</td><td>Prof. Owolabi Mayowa</td><td><span class="tag tag-purple">Co-Supervisor</span></td><td><span class="tag tag-green">Active</span></td></tr>
-      </tbody>
-    </table>
+  </div>
+  <div id="atab-applications" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <div><h4 style="font-family:'Playfair Display',serif;">Researcher access applications</h4><p class="access-note">Review the applicant's identity, institution, research purpose and signed access agreement. Approval creates a unique researcher account and emails temporary credentials.</p></div>
+        <button class="btn btn-outline btn-sm" onclick="loadAccessRequests()">↻ Refresh applications</button>
+      </div>
+      <div id="access-requests-list" style="margin-top:1rem;" aria-live="polite">Loading pending applications…</div>
+    </div>
   </div>
   <div id="atab-models" class="tab-panel">
     <div class="grid2" style="gap:1.5rem;">
@@ -1908,8 +1912,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   <div id="atab-access" class="tab-panel">
     <div class="card" style="max-width:680px;">
       <h4 style="font-family:'Playfair Display',serif;margin-bottom:.75rem;">🔐 Secure Access Configuration</h4>
-      <p style="color:var(--mist);font-size:.85rem;line-height:1.7;">Passwords are no longer displayed or edited in the browser. Configure <code>ADMIN_PASSWORD</code>, <code>RESEARCHER_PASSWORD</code>, and <code>AUTH_SECRET</code> as private environment variables on Render. Do not store passwords in Supabase tables or frontend JavaScript.</p>
-      <p style="color:var(--mist);font-size:.82rem;line-height:1.7;margin-top:.75rem;">Use unique, strong passwords and rotate them from the hosting dashboard. Backend research-data endpoints require a signed, expiring session token.</p>
+      <p style="color:var(--mist);font-size:.85rem;line-height:1.7;">Administrator access uses the private <code>ADMIN_PASSWORD</code> environment variable. Approved researchers use individual email/password accounts stored as salted password hashes in Supabase. Configure <code>AUTH_SECRET</code> privately on Render. Do not store plain-text passwords in Supabase or frontend JavaScript.</p>
+      <p style="color:var(--mist);font-size:.82rem;line-height:1.7;margin-top:.75rem;">Keep the administrator password and SMTP App Password private. Researcher applications are approved individually in the Researcher Applications tab. Backend research-data endpoints require a signed, expiring session token.</p>
     </div>
   </div>
   <div id="atab-notifs" class="tab-panel">
@@ -1949,16 +1953,52 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <button class="modal-close" onclick="closeModal('modal-login')">&#x2715;</button>
     <div style="font-size:2.5rem;margin-bottom:1rem;text-align:center;" id="login-icon">&#x1F52C;</div>
     <h2 id="login-title">Researcher Login</h2>
-    <p id="login-desc" style="font-size:.88rem;">Researcher &amp; Admin access is restricted. Enter your <strong>name</strong> and the <strong>access password</strong>.<br><span style="color:var(--gold);">Contact Adebimpe-John O.E. to be assigned a password.</span></p>
-    <div class="fg"><label>Your Full Name</label><input type="text" id="login-name" placeholder="Prof. / Dr. / Mr. / Ms. ..."></div>
+    <p id="login-desc" style="font-size:.88rem;">Approved researchers sign in with their registered email and individual password. New users must apply and wait for ANHRL approval.</p>
+    <div class="fg"><label id="login-name-label">Institutional email</label><input type="text" id="login-name" autocomplete="username" placeholder="name@institution.edu"></div>
     <div class="fg"><label>Access Password</label><input type="password" id="login-pass" placeholder="Enter your assigned password"></div>
     <p id="login-error" role="alert" style="color:#FCA5A5;font-size:.82rem;min-height:1.2rem;margin:.35rem 0;" aria-live="polite"></p>
     <button class="btn btn-gold btn-full" style="margin-top:.5rem;" onclick="handleLogin()">Login &#x2192;</button>
-    <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:.75rem;">Principal Researcher: Adebimpe-John O.E. &nbsp;|&nbsp; Supervisors:Prof. Owolabi</p>
+    <button id="request-access-open" class="btn btn-outline btn-full" style="margin-top:.55rem;" onclick="closeModalById('modal-login');openAccessRequestModal()">Apply for researcher access</button>
+    <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:.75rem;">ANHRL Research Portal · Access by approval only</p>
   </div>
 </div>
 
 
+
+<!-- ══ FIRST LOGIN PASSWORD SETUP ══ -->
+<div class="modal-bg" id="modal-first-password" style="z-index:10050;">
+  <div class="modal" style="max-width:480px;">
+    <h2 style="font-size:1.45rem;">Set your researcher password</h2>
+    <p class="access-note" style="margin:.5rem 0 1rem;">Your temporary password is for first sign-in only. Create a private password before entering the researcher portal.</p>
+    <div class="fg"><label>New password (at least 12 characters)</label><input id="first-new-password" type="password" autocomplete="new-password"></div>
+    <div class="fg"><label>Confirm new password</label><input id="first-confirm-password" type="password" autocomplete="new-password"></div>
+    <p id="first-password-status" role="alert" style="font-size:.82rem;color:#FCA5A5;min-height:1.2rem;"></p>
+    <button id="first-password-submit" class="btn btn-gold btn-full" onclick="completeFirstLoginPasswordChange()">Save new password and continue</button>
+  </div>
+</div>
+
+<!-- ══ ANHRL RESEARCHER ACCESS APPLICATION ══ -->
+<div class="modal-bg" id="modal-access-request" onclick="closeModal('modal-access-request',event)">
+  <div class="modal" style="max-width:620px;max-height:90vh;overflow:auto;">
+    <button class="modal-close" onclick="closeModal('modal-access-request')">&#x2715;</button>
+    <h2 style="font-size:1.5rem;">Apply for ANHRL Researcher Access</h2>
+    <p style="font-size:.85rem;color:var(--mist);margin:.5rem 0 1rem;">Complete this application to request access to the restricted research portal. Submission does not grant immediate access.</p>
+    <div class="fg"><label>Full name *</label><input id="access-full-name" type="text" autocomplete="name" maxlength="160" placeholder="Full name"></div>
+    <div class="fg"><label>Institutional email *</label><input id="access-email" type="email" autocomplete="email" maxlength="254" placeholder="name@institution.edu"></div>
+    <div class="fg"><label>Institution / organisation *</label><input id="access-institution" type="text" maxlength="180" placeholder="University, hospital or research institution"></div>
+    <div class="fg"><label>Requested role</label><select id="access-role"><option>Researcher</option><option>Research collaborator</option><option>Supervisor</option><option>Student researcher</option></select></div>
+    <div class="fg"><label>Research purpose and intended data use *</label><textarea id="access-purpose" rows="4" maxlength="2000" placeholder="Describe your research question, intended use of ANHRL data, and project/supervisor where applicable."></textarea></div>
+    <div style="border:1px solid var(--border);border-radius:10px;padding:1rem;margin:.8rem 0;background:rgba(255,255,255,.025);">
+      <strong>ANHRL Researcher Access Consent and Confidentiality Agreement</strong>
+      <p class="access-note" style="margin-top:.5rem;">I agree to use ANHRL data only for the research purpose approved by ANHRL; protect confidential and pseudonymised information; never attempt to identify participants; never share, copy or publish row-level data without written authorisation; follow applicable ethics approvals and data-protection requirements; store exports securely; and report any suspected loss, disclosure or unauthorised access. I understand that access may be suspended or withdrawn for misuse. I will not treat portal access as permission to conduct a new study or to bypass participant consent and institutional ethics requirements.</p>
+      <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;margin-top:.75rem;"><input id="access-agreement" type="checkbox" style="margin-top:.2rem;"> I have read, understood and agree to the ANHRL Researcher Access Consent and Confidentiality Agreement.</label>
+    </div>
+    <div class="fg"><label>Type your full name as electronic signature *</label><input id="access-signature" type="text" maxlength="160" placeholder="Type your full name"></div>
+    <p id="access-request-status" role="status" style="font-size:.82rem;color:var(--mist);min-height:1.2rem;"></p>
+    <button id="access-request-submit" class="btn btn-gold btn-full" onclick="submitAccessRequest()">Submit access application</button>
+    <p style="font-size:.72rem;color:var(--mist);margin-top:.75rem;">Applications are reviewed by ANHRL at africanneurohealth@gmail.com. Portal credentials are issued only after approval.</p>
+  </div>
+</div>
 
 <!-- ══ RESEARCHER-ONLY FIELD PARTICIPANT REGISTRATION ══ -->
 <div class="modal-bg" id="modal-register" onclick="closeModal('modal-register',event)">
@@ -2139,7 +2179,9 @@ function applyAccessView() {
   const assessBtn = document.getElementById('nav-btn-assess');
   if (assessBtn) assessBtn.textContent = unlocked ? '🩺 Open Assessments' : '🩺 Start Assessment';
   const loginBtn = document.getElementById('nav-btn-researcher');
-  if (loginBtn) loginBtn.textContent = SESSION.researcher ? 'Research Portal' : 'Researcher Login';
+  if (loginBtn) { loginBtn.textContent = SESSION.researcher ? 'Research Portal' : 'Researcher Login'; loginBtn.onclick = () => SESSION.researcher ? showPage('researcher') : openLoginModal('researcher'); }
+  const adminBtn = document.getElementById('nav-btn-admin');
+  if (adminBtn) { adminBtn.textContent = SESSION.admin ? 'Admin Portal' : 'Admin Login'; adminBtn.onclick = () => SESSION.admin ? showPage('admin') : openLoginModal('admin'); }
   const logoutBtn = document.getElementById('nav-btn-logout');
   if (logoutBtn) logoutBtn.style.display = unlocked ? '' : 'none';
   const idBtn = document.getElementById('nav-research-id');
@@ -2810,6 +2852,7 @@ function showPage(id) {
   if (id === 'home') { applyAccessView(); updateANIJourney(); setTimeout(initHomeCharts, 300); }
   if (id === 'journey') { updateANIJourney(); }
   if (id === 'researcher') { refreshFieldStatus(); setTimeout(loadResearcherChart, 300); runCounters(document.getElementById('page-researcher')); loadLiveStats(); refreshResearchDataSummary(); }
+  if (id === 'admin' && SESSION.admin) { loadAccessRequests(); }
   if (id === 'herbs') { loadHerbGallery(); }
 
 }
@@ -2868,8 +2911,14 @@ function openLoginModal(role) {
     if (iconEl)  iconEl.textContent  = (role === 'admin') ? '⚙️' : '🔬';
     if (titleEl) titleEl.textContent = (role === 'admin') ? 'Admin Login' : 'Researcher Login';
     if (descEl)  descEl.innerHTML    = (role === 'admin')
-      ? 'Admin access is restricted. Enter the admin password.'
-      : 'Enter your name and the access password assigned by Adebimpe-John O.E.';
+      ? 'Administrator sign-in uses the separate ANHRL administrator credentials.'
+      : 'Approved researchers sign in with their registered institutional email and individual password. New users must apply and wait for approval.';
+    var nameLabel = document.getElementById('login-name-label');
+    var nameInput = document.getElementById('login-name');
+    var applyButton = document.getElementById('request-access-open');
+    if (nameLabel) nameLabel.textContent = role === 'admin' ? 'Administrator username' : 'Institutional email';
+    if (nameInput) { nameInput.placeholder = role === 'admin' ? 'admin' : 'name@institution.edu'; nameInput.value = ''; }
+    if (applyButton) applyButton.style.display = role === 'admin' ? 'none' : '';
     var modal = document.getElementById('modal-login');
     if (modal) modal.classList.add('open');
     else console.error('modal-login element not found in DOM');
@@ -2967,10 +3016,7 @@ function skipRegistration() {
   toast('A research ID is required before saving a field research assessment.');
 }
 
-/* ── Researcher / Admin login ──
-   Two separate passwords. Admin password unlocks the Admin portal (and
-   also grants researcher visibility). Researcher password unlocks only
-   the Researcher portal. Manage both from Admin → Access Control. */
+/* ── Separate administrator and individually approved researcher login ── */
 async function handleLogin() {
   const enteredName = (document.getElementById('login-name').value || '').trim();
   const pass = (document.getElementById('login-pass').value || '').trim();
@@ -2978,8 +3024,8 @@ async function handleLogin() {
   const name = role === 'admin' ? (enteredName || 'admin') : enteredName;
   const loginError = document.getElementById('login-error');
   if (loginError) loginError.textContent = '';
-  if (role !== 'admin' && !name) { if (loginError) loginError.textContent = 'Please enter your staff username or name.'; toast('Please enter your staff username or name.'); return; }
-  if (!pass) { if (loginError) loginError.textContent = 'Please enter your assigned password.'; toast('Please enter your assigned password.'); return; }
+  if (!name) { if (loginError) loginError.textContent = role === 'admin' ? 'Enter the administrator username.' : 'Enter your registered institutional email.'; return; }
+  if (!pass) { if (loginError) loginError.textContent = 'Please enter your password.'; return; }
   const loginButton = document.querySelector('#modal-login button[onclick="handleLogin()"]');
   if (loginButton) { loginButton.disabled = true; loginButton.textContent = 'Signing in…'; }
   try {
@@ -2989,19 +3035,31 @@ async function handleLogin() {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.detail || 'Login failed.');
+    if (result.role === 'researcher' && result.must_change_password) {
+      AUTH_TOKEN = result.access_token;
+      sessionStorage.removeItem('anh_access_token');
+      sessionStorage.removeItem('anh_role');
+      sessionStorage.setItem('anh_username', result.username || name);
+      SESSION.user=null;SESSION.researcher=false;SESSION.admin=false;SESSION.participant=false;applyAccessView();
+      document.getElementById('modal-login').classList.remove('open');
+      const pwModal=document.getElementById('modal-first-password'); if(pwModal)pwModal.classList.add('open');
+      if (loginButton) { loginButton.disabled = false; loginButton.textContent = 'Login →'; }
+      return;
+    }
     AUTH_TOKEN = result.access_token;
     sessionStorage.setItem('anh_access_token', AUTH_TOKEN);
     sessionStorage.setItem('anh_role', result.role);
-    sessionStorage.setItem('anh_username', name);
+    sessionStorage.setItem('anh_username', result.username || name);
     sessionStorage.removeItem('anh_participant_token');
     sessionStorage.removeItem('anh_research_id');
-    SESSION.user = { name, role:result.role, id:'STAFF' };
+    SESSION.user = { name:result.username || name, role:result.role, id:'STAFF' };
     SESSION.researcher = result.role === 'researcher' || result.role === 'admin';
     SESSION.admin = result.role === 'admin';
     SESSION.participant = false;
     document.getElementById('modal-login').classList.remove('open');
     applyAccessView();
     showPage(result.role === 'admin' ? 'admin' : 'researcher');
+    if (result.role === 'admin') loadAccessRequests();
     toast('Secure sign-in successful.');
   } catch (e) {
     console.error('Login failed:', e);
@@ -3014,18 +3072,116 @@ async function handleLogin() {
   }
 }
 
+async function completeFirstLoginPasswordChange() {
+  const password=document.getElementById('first-new-password')?.value||'';
+  const confirm=document.getElementById('first-confirm-password')?.value||'';
+  const status=document.getElementById('first-password-status'); const button=document.getElementById('first-password-submit');
+  if(password.length<12){if(status)status.textContent='Use at least 12 characters.';return;}
+  if(password!==confirm){if(status)status.textContent='The passwords do not match.';return;}
+  if(button){button.disabled=true;button.textContent='Saving…';}
+  try {
+    const res=await fetch(API_BASE+'/auth/change-password',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+AUTH_TOKEN},body:JSON.stringify({new_password:password})});
+    const data=await res.json().catch(()=>({})); if(!res.ok)throw new Error(data.detail||'Password could not be changed.');
+    AUTH_TOKEN=data.access_token;sessionStorage.setItem('anh_access_token',AUTH_TOKEN);sessionStorage.setItem('anh_role','researcher');
+    const modal=document.getElementById('modal-first-password');if(modal)modal.classList.remove('open');
+    SESSION.user={name:sessionStorage.getItem('anh_username')||data.username,role:'researcher',id:'STAFF'};SESSION.researcher=true;SESSION.admin=false;SESSION.participant=false;
+    applyAccessView();showPage('researcher');toast('Your password has been updated. Welcome to the ANHRL Research Portal.');
+    ['first-new-password','first-confirm-password'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  } catch(e){if(status)status.textContent=e.message||'Password update failed.';}
+  finally{if(button){button.disabled=false;button.textContent='Save new password and continue';}}
+}
+
 async function refreshResearchDataSummary() {
   const el = document.getElementById('research-data-summary');
   if (!el) return;
   if (!AUTH_TOKEN) { el.textContent = 'Sign in as a researcher to view the dataset summary.'; return; }
-  el.textContent = 'Loading protected research summary…';
+  el.textContent = 'Loading complete ANHRL dataset counts…';
   try {
     const res = await fetch(API_BASE + '/research/participants/summary', {headers:{'Authorization':'Bearer '+AUTH_TOKEN}});
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Could not load summary');
-    const byType = Object.entries(data.records_by_type || {}).map(([k,v]) => `${k}: ${v}`).join(' · ') || 'No saved assessment records yet';
-    el.textContent = `Participants returned: ${data.participants_returned} · Research records returned: ${data.records_returned} · Verified outcomes returned: ${data.outcomes_returned || 0} · ${byType}`;
-  } catch (e) { el.textContent = 'Summary unavailable. Confirm database tables and backend environment variables.'; }
+    const legacy = data.legacy_records_by_table || {};
+    const typed = data.records_by_type || {};
+    const countFor = (table, type) => Number(legacy[table] || 0) + Number(typed[type] || 0);
+    const allTotal = Number(data.all_anhrl_records_returned || data.records_returned || 0);
+    const byType = Object.entries(typed).map(([k,v]) => `${k}: ${v}`).join(' · ') || 'No new research records yet';
+    el.textContent = `Unique registered research IDs: ${data.participants_returned || 0} · Total ANHRL assessment records across connected tables: ${allTotal} · New research-table records: ${data.records_returned || 0} · Verified outcomes: ${data.outcomes_returned || 0} · ${byType}`+(data.legacy_sources_unavailable?.length?` · Tables unavailable: ${data.legacy_sources_unavailable.join(', ')}`:'');
+    const setText = (id, value) => { const node=document.getElementById(id); if(node) node.textContent=Number(value||0).toLocaleString(); };
+    setText('rtab-stat-stroke', countFor('stroke_predictions','stroke_predictions'));
+    setText('rtab-stat-dementia', countFor('alzheimer_predictions','alzheimer_predictions'));
+    setText('rtab-stat-stress', countFor('stress_assessments','stress_assessments'));
+    setText('rtab-stat-total', allTotal);
+    const tableCounts = document.getElementById('anhrl-table-counts');
+    if (tableCounts) {
+      const rows = [
+        ['neurohealth_research_records', data.total_rows_scanned || 0],
+        ['stroke_predictions', countFor('stroke_predictions','stroke_predictions')],
+        ['alzheimer_predictions', countFor('alzheimer_predictions','alzheimer_predictions')],
+        ['stress_assessments', countFor('stress_assessments','stress_assessments')],
+        ['nutrition_tracker', countFor('nutrition_tracker','nutrition_tracker')],
+        ['pain_stroke_study', countFor('pain_stroke_study','pain_stroke_study')],
+        ['anhrl_survey_data', countFor('anhrl_survey_data','anhrl_survey_data')]
+      ];
+      tableCounts.innerHTML = rows.map(([name,count]) => `<tr><td>${name}</td><td>${Number(count).toLocaleString()}</td><td><span class="tag tag-green">Live count</span></td><td>${name==='neurohealth_research_records' ? '<button class="btn btn-outline btn-sm" onclick="downloadResearchDataset()">CSV</button>' : `<button class="btn btn-outline btn-sm" onclick="exportSupabaseCSV('${name}')">CSV</button>`}</td></tr>`).join('');
+    }
+  } catch (e) { el.textContent = 'Summary unavailable. Check backend configuration and that the connected ANHRL tables exist.'; }
+}
+
+function openAccessRequestModal() {
+  const status=document.getElementById('access-request-status'); if(status) status.textContent='';
+  const modal=document.getElementById('modal-access-request'); if(modal) modal.classList.add('open');
+}
+
+async function submitAccessRequest() {
+  const payload = {
+    full_name:(document.getElementById('access-full-name')?.value||'').trim(),
+    email:(document.getElementById('access-email')?.value||'').trim(),
+    institution:(document.getElementById('access-institution')?.value||'').trim(),
+    requested_role:document.getElementById('access-role')?.value||'Researcher',
+    research_purpose:(document.getElementById('access-purpose')?.value||'').trim(),
+    agreement_accepted:!!document.getElementById('access-agreement')?.checked,
+    typed_signature:(document.getElementById('access-signature')?.value||'').trim()
+  };
+  const status=document.getElementById('access-request-status'); const button=document.getElementById('access-request-submit');
+  if(button){button.disabled=true;button.textContent='Submitting…';}
+  if(status) status.textContent='';
+  try {
+    const response=await fetch(API_BASE+'/auth/request-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(result.detail||'Application could not be submitted.');
+    if(status) status.textContent='Application submitted and awaiting ANHRL approval. Email notification '+(result.admin_email_notification_sent?'sent to ANHRL.':'could not be sent; your application is still saved.')+(result.applicant_confirmation_sent?' Confirmation email sent.':'');
+    ['access-full-name','access-email','access-institution','access-purpose','access-signature'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    const agree=document.getElementById('access-agreement'); if(agree)agree.checked=false;
+  } catch(e) { if(status)status.textContent=e.message||'Application submission failed.'; }
+  finally { if(button){button.disabled=false;button.textContent='Submit access application';} }
+}
+
+async function loadAccessRequests() {
+  const el=document.getElementById('access-requests-list'); if(!el)return;
+  const token=AUTH_TOKEN||sessionStorage.getItem('anh_access_token')||'';
+  if(!token){el.textContent='Administrator sign-in is required.';return;}
+  el.textContent='Loading applications…';
+  try {
+    const res=await fetch(API_BASE+'/admin/access-requests?status=pending',{headers:{'Authorization':'Bearer '+token}});
+    const data=await res.json(); if(!res.ok)throw new Error(data.detail||'Could not load applications.');
+    const items=data.requests||[];
+    if(!items.length){el.innerHTML='<p class="access-note">No pending researcher applications.</p>';return;}
+    el.innerHTML=items.map(a=>`<div class="card" style="margin:.75rem 0;padding:1rem;"><div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;"><strong>${escapeHtml(a.full_name||'Applicant')}</strong><span class="tag tag-gold">Pending review</span></div><p class="access-note">${escapeHtml(a.email||'')} · ${escapeHtml(a.institution||'')} · ${escapeHtml(a.requested_role||'Researcher')}</p><p class="access-note">Agreement accepted: ${a.agreement_accepted?'Yes':'No'} · Version: ${escapeHtml(a.agreement_version||'—')} · Signed by: ${escapeHtml(a.typed_signature||'—')}</p><p style="font-size:.84rem;margin:.65rem 0;white-space:pre-wrap;">${escapeHtml(a.research_purpose||'')}</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;"><button class="btn btn-green btn-sm" onclick="decideAccessRequest('${a.id}','approve')">Approve and issue credentials</button><button class="btn btn-outline btn-sm" onclick="decideAccessRequest('${a.id}','reject')">Reject</button></div></div>`).join('');
+  } catch(e){el.textContent=e.message||'Applications unavailable.';}
+}
+
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+
+async function decideAccessRequest(id, decision) {
+  if(!id)return;
+  const token=AUTH_TOKEN||sessionStorage.getItem('anh_access_token')||'';
+  const note=decision==='reject' ? (prompt('Optional reason for rejecting this application:')||'') : (prompt('Optional approval note:')||'');
+  try {
+    const res=await fetch(API_BASE+`/admin/access-requests/${encodeURIComponent(id)}/${decision}`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({decision_note:note})});
+    const data=await res.json().catch(()=>({})); if(!res.ok)throw new Error(data.detail||'Decision could not be saved.');
+    toast(decision==='approve'?(data.email_sent?'Approved. Credentials emailed to researcher.':'Approved, but credential email was not sent. Check SMTP configuration.'):'Application rejected.');
+    loadAccessRequests();
+  } catch(e){toast(e.message||'Could not process application.');}
 }
 
 async function downloadResearchDataset() {
@@ -3092,6 +3248,7 @@ const AFRICA_COUNTRY_REGION = {'Algeria':'North Africa','Egypt':'North Africa','
 const MAP_COUNTRY_CENTERS = {'Algeria':[28,2.6],'Angola':[-12.3,17.5],'Benin':[9.3,2.3],'Botswana':[-22,24],'Burkina Faso':[12.3,-1.6],'Burundi':[-3.4,29.9],'Cabo Verde':[15.1,-23.6],'Cameroon':[5.7,12.7],'Central African Republic':[6.6,20.9],'Chad':[15.4,18.7],'Comoros':[-11.7,43.3],'Republic of the Congo':[-1,15.8],'Democratic Republic of the Congo':[-2.9,23.7],'Côte d’Ivoire':[7.5,-5.5],'Djibouti':[11.8,42.6],'Egypt':[26.8,30.8],'Equatorial Guinea':[1.6,10.5],'Eritrea':[15.2,39],'Eswatini':[-26.5,31.5],'Ethiopia':[9.1,40.5],'Gabon':[-0.6,11.6],'Gambia':[13.4,-16.6],'Ghana':[7.9,-1.0],'Guinea':[10.4,-10.8],'Guinea-Bissau':[12,-15.2],'Kenya':[0.2,37.9],'Lesotho':[-29.6,28.2],'Liberia':[6.4,-9.4],'Libya':[26.3,17.2],'Madagascar':[-19,46.7],'Malawi':[-13.3,34.3],'Mali':[17,-3.5],'Mauritania':[20.3,-10.5],'Mauritius':[-20.2,57.5],'Morocco':[31.8,-7.1],'Mozambique':[-18.7,35.5],'Namibia':[-22.1,17.2],'Niger':[17.6,8.1],'Nigeria':[9.1,8.7],'Rwanda':[-2,29.9],'São Tomé and Príncipe':[0.2,6.6],'Senegal':[14.5,-14.5],'Seychelles':[-4.7,55.5],'Sierra Leone':[8.5,-11.8],'Somalia':[5.2,46.2],'South Africa':[-29,24],'South Sudan':[7.3,30.3],'Sudan':[15.5,32.5],'Tanzania':[-6.4,35.5],'Togo':[8.6,1.2],'Tunisia':[34,9.5],'Uganda':[1.4,32.3],'Zambia':[-13.1,27.8],'Zimbabwe':[-19,29.9]};
 const NIGERIA_STATE_CENTERS = {'Abia':[5.45,7.5],'Adamawa':[9.3,12.5],'Akwa Ibom':[5.0,7.9],'Anambra':[6.2,7.0],'Bauchi':[10.5,10.0],'Bayelsa':[4.8,6.0],'Benue':[7.3,8.8],'Borno':[11.8,13.2],'Cross River':[5.9,8.6],'Delta':[5.5,6.0],'Ebonyi':[6.3,8.1],'Edo':[6.5,5.9],'Ekiti':[7.7,5.3],'Enugu':[6.5,7.5],'FCT (Abuja)':[9.1,7.5],'Gombe':[10.3,11.2],'Imo':[5.5,7.0],'Jigawa':[12.2,9.8],'Kaduna':[10.5,7.4],'Kano':[12.0,8.5],'Katsina':[12.5,7.5],'Kebbi':[11.5,4.2],'Kogi':[7.8,6.7],'Kwara':[8.9,4.5],'Lagos':[6.5,3.4],'Nasarawa':[8.5,8.3],'Niger':[9.9,6.0],'Ogun':[7.0,3.6],'Ondo':[7.1,5.1],'Osun':[7.5,4.5],'Oyo':[8.0,3.9],'Plateau':[9.2,9.2],'Rivers':[4.9,6.9],'Sokoto':[13.0,5.2],'Taraba':[7.9,10.8],'Yobe':[12.0,11.5],'Zamfara':[12.2,6.2]};
 let _mapAggregateCache = {at:0, layer:null, rows:[]};
+async function loadNeuroMapSummary(){try{const res=await fetch(API_BASE+'/public/neuromap/summary');const data=await res.json();if(!res.ok)throw new Error(data.detail||'Summary unavailable');const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString();};set('map-total-records',data.anhrl_records_total);set('map-source-count',data.sources_available||0);const sources=data.records_by_source||{};set('map-country-count',data.countries_represented||0);const coverage=document.getElementById('map-coverage-note');if(coverage)coverage.textContent=`${Number(data.records_with_geography||0).toLocaleString()} records have country information (${Number(data.geographic_coverage_pct||0)}% coverage). ${Number(data.records_without_geography||0).toLocaleString()} records are included in the total but cannot be plotted until their source records contain geographic fields.`+(data.sources_unavailable?.length?` Data tables unavailable: ${data.sources_unavailable.join(', ')}. Check that these tables exist and are accessible in Supabase.`:'');const updated=document.getElementById('map-summary-updated');if(updated)updated.textContent='Live';}catch(e){const el=document.getElementById('map-summary-updated');if(el)el.textContent='Unavailable';console.warn('NeuroMap summary:',e);}}
 function initMap() {
   const mapEl = document.getElementById('map-el');
   if (!mapEl || mapEl._leaflet_id) return;
@@ -3100,7 +3257,8 @@ function initMap() {
   neuroMap = L.map('map-el', {zoomControl:true, scrollWheelZoom:false}).setView([1,18],3);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OpenStreetMap contributors', maxZoom:18}).addTo(neuroMap);
   mapMarkersLayer = L.layerGroup().addTo(neuroMap);
-  refreshMapMarkers('stroke', {silent:true, keepView:true});
+  refreshMapMarkers('all', {silent:true, keepView:true});
+  loadNeuroMapSummary();
   setTimeout(()=>{ if(neuroMap) neuroMap.invalidateSize(); },350);
 }
 function populateMapCountryOptions() {
@@ -3136,9 +3294,9 @@ function drawSurveyLayer(layer,sites){
   sites.forEach(d=>{const v=Number(d[cfg.key]);const color=v>=hi?'#EF4444':v>=mid?'#F59E0B':'#10B981';const sexLine=layer==='sex'?'<br>♂ hypertension: '+d.hypM+'% (n='+d.nM+') · ♀ '+d.hypF+'% (n='+d.nF+')':'';L.circleMarker([d.lat,d.lng],{radius:13,fillColor:color,color:'#3B82F6',weight:2,dashArray:'4 3',opacity:.9,fillOpacity:.58}).addTo(mapMarkersLayer).bindPopup('<div style="font-family:Outfit,sans-serif;min-width:190px"><strong>'+d.lga+'</strong> <span style="font-size:.7rem;color:#888">('+d.zone+')</span><br><b>'+v+'%</b> '+cfg.label+sexLine+'<br><span style="font-size:.72rem;color:#888">Configured Ogun field-survey summary · n='+d.n+'</span></div>');});
 }
 async function refreshMapMarkers(layer,opts){
-  if(!neuroMap||!mapMarkersLayer)return;const silent=!!(opts&&opts.silent);window._mapLayer=layer;mapMarkersLayer.clearLayers();const sites=[];const aggregates=await loadResearchMapAggregates(layer);const f=currentMapFilters();let aggregateMarkers=0;
-  aggregates.forEach(d=>{if(f.local!=='All study zones')return;if(f.country!=='All Africa'&&d.country!==f.country)return;if(f.country==='All Africa'&&f.region!=='All regions'&&AFRICA_COUNTRY_REGION[d.country]!==f.region)return;if(f.country==='Nigeria'&&f.region!=='All zones'&&d.geopolitical_zone!==f.region&&d.region!==f.region)return;const n=Number(d.n||0);if(n<10)return;let coords=null;if(d.country==='Nigeria'&&d.province)coords=NIGERIA_STATE_CENTERS[d.province]||NIGERIA_STATE_CENTERS[d.province.replace(/ State$/,'')];if(!coords)coords=MAP_COUNTRY_CENTERS[d.country];if(!coords)return;const highPct=Number(d.high_risk_pct||0);const color=highPct>=40?'#EF4444':highPct>=20?'#F59E0B':'#10B981';L.circleMarker(coords,{radius:Math.max(8,Math.min(22,7+Math.sqrt(n))),fillColor:color,color:'#c9a84c',weight:2,opacity:.9,fillOpacity:.58}).addTo(mapMarkersLayer).bindPopup('<div style="font-family:Outfit,sans-serif;min-width:190px"><strong>'+String(d.area||d.province||d.country)+'</strong><br><span style="font-size:.78rem">'+n+' anonymous application assessments (aggregated)</span><br><span style="font-size:.78rem">High-risk share among modelled records: '+Math.round(highPct)+'%</span><br><span style="font-size:.7rem;color:#888">Aggregated application assessments only; group size ≥ 10</span></div>');aggregateMarkers++;});
-  const status=document.getElementById('map-data-status');if(status){if(aggregateMarkers)status.textContent='Showing '+aggregateMarkers+' public, privacy-protected aggregate location(s). Other areas are not assigned a risk level without eligible data.';else status.textContent='No eligible public aggregate data are available for this selection yet. This means “no data”, not low risk.';}if(!silent&&typeof toast==='function')toast(aggregateMarkers?'NeuroMap updated. Only aggregate data are displayed.':'No eligible data for this selection yet.');
+  if(!neuroMap||!mapMarkersLayer)return;const silent=!!(opts&&opts.silent);window._mapLayer=layer;mapMarkersLayer.clearLayers();const aggregates=await loadResearchMapAggregates(layer);const f=currentMapFilters();let aggregateMarkers=0;
+  aggregates.forEach(d=>{if(f.local!=='All study zones')return;if(f.country!=='All Africa'&&d.country!==f.country)return;if(f.country==='All Africa'&&f.region!=='All regions'&&AFRICA_COUNTRY_REGION[d.country]!==f.region)return;if(f.country==='Nigeria'&&f.region!=='All zones'&&d.geopolitical_zone!==f.region&&d.region!==f.region)return;const n=Number(d.n||0);if(n<10)return;let coords=null;if(d.country==='Nigeria'&&d.province)coords=NIGERIA_STATE_CENTERS[d.province]||NIGERIA_STATE_CENTERS[d.province.replace(/ State$/,'')];if(!coords)coords=MAP_COUNTRY_CENTERS[d.country];if(!coords)return;const isRiskLayer=['stroke','dementia'].includes(layer);const highPct=Number(d.high_risk_pct||0);const color=isRiskLayer?(highPct>=40?'#EF4444':highPct>=20?'#F59E0B':'#10B981'):'#0EA5E9';const title=String(d.area||d.province||d.country);const typeText=(d.record_types||[]).join(', ');const detail=isRiskLayer?`<br><span style="font-size:.78rem">High-risk share among modelled records: ${Math.round(highPct)}%</span>`:'';L.circleMarker(coords,{radius:Math.max(8,Math.min(22,7+Math.sqrt(n))),fillColor:color,color:'#c9a84c',weight:2,opacity:.9,fillOpacity:.58}).addTo(mapMarkersLayer).bindPopup(`<div style="font-family:Outfit,sans-serif;min-width:190px"><strong>${escapeHtml(title)}</strong><br><b>${n.toLocaleString()}</b> ANHRL records represented${detail}<br><span style="font-size:.72rem;color:#888">Data source(s): ${escapeHtml((d.sources||[]).join(', '))}</span><br><span style="font-size:.72rem;color:#888">Record type(s): ${escapeHtml(typeText)}</span><br><span style="font-size:.7rem;color:#888">Aggregated only; group size ≥ 10</span></div>`);aggregateMarkers++;});
+  const status=document.getElementById('map-data-status');if(status){if(aggregateMarkers)status.textContent='Showing '+aggregateMarkers+' ANHRL location(s) from the selected research and legacy dataset layer. Marker size reflects record count; no individual records are displayed.';else status.textContent='No eligible ANHRL records are available for this selection yet. This means “no data”, not low risk.';}if(!silent&&typeof toast==='function')toast(aggregateMarkers?'NeuroMap updated with ANHRL records.':'No eligible data for this selection yet.');
 }
 
 function setMapLayer(btn) {
@@ -3178,7 +3336,6 @@ async function loadLiveStats() {
       const set = (id, val) => { const el = document.getElementById(id); if (el && val !== null && val !== undefined) el.setAttribute('data-count', val); };
       set('stat-stroke', d.stroke_count); set('stat-dementia', d.dementia_count);
       if (d.states_count) set('stat-states', d.states_count);
-      set('rtab-stat-stroke', d.stroke_count); set('rtab-stat-dementia', d.dementia_count);
       runCounters(document.getElementById('stats'));
       runCounters(document.getElementById('rtab-overview'));
       return;
