@@ -3248,7 +3248,34 @@ const AFRICA_COUNTRY_REGION = {'Algeria':'North Africa','Egypt':'North Africa','
 const MAP_COUNTRY_CENTERS = {'Algeria':[28,2.6],'Angola':[-12.3,17.5],'Benin':[9.3,2.3],'Botswana':[-22,24],'Burkina Faso':[12.3,-1.6],'Burundi':[-3.4,29.9],'Cabo Verde':[15.1,-23.6],'Cameroon':[5.7,12.7],'Central African Republic':[6.6,20.9],'Chad':[15.4,18.7],'Comoros':[-11.7,43.3],'Republic of the Congo':[-1,15.8],'Democratic Republic of the Congo':[-2.9,23.7],'Côte d’Ivoire':[7.5,-5.5],'Djibouti':[11.8,42.6],'Egypt':[26.8,30.8],'Equatorial Guinea':[1.6,10.5],'Eritrea':[15.2,39],'Eswatini':[-26.5,31.5],'Ethiopia':[9.1,40.5],'Gabon':[-0.6,11.6],'Gambia':[13.4,-16.6],'Ghana':[7.9,-1.0],'Guinea':[10.4,-10.8],'Guinea-Bissau':[12,-15.2],'Kenya':[0.2,37.9],'Lesotho':[-29.6,28.2],'Liberia':[6.4,-9.4],'Libya':[26.3,17.2],'Madagascar':[-19,46.7],'Malawi':[-13.3,34.3],'Mali':[17,-3.5],'Mauritania':[20.3,-10.5],'Mauritius':[-20.2,57.5],'Morocco':[31.8,-7.1],'Mozambique':[-18.7,35.5],'Namibia':[-22.1,17.2],'Niger':[17.6,8.1],'Nigeria':[9.1,8.7],'Rwanda':[-2,29.9],'São Tomé and Príncipe':[0.2,6.6],'Senegal':[14.5,-14.5],'Seychelles':[-4.7,55.5],'Sierra Leone':[8.5,-11.8],'Somalia':[5.2,46.2],'South Africa':[-29,24],'South Sudan':[7.3,30.3],'Sudan':[15.5,32.5],'Tanzania':[-6.4,35.5],'Togo':[8.6,1.2],'Tunisia':[34,9.5],'Uganda':[1.4,32.3],'Zambia':[-13.1,27.8],'Zimbabwe':[-19,29.9]};
 const NIGERIA_STATE_CENTERS = {'Abia':[5.45,7.5],'Adamawa':[9.3,12.5],'Akwa Ibom':[5.0,7.9],'Anambra':[6.2,7.0],'Bauchi':[10.5,10.0],'Bayelsa':[4.8,6.0],'Benue':[7.3,8.8],'Borno':[11.8,13.2],'Cross River':[5.9,8.6],'Delta':[5.5,6.0],'Ebonyi':[6.3,8.1],'Edo':[6.5,5.9],'Ekiti':[7.7,5.3],'Enugu':[6.5,7.5],'FCT (Abuja)':[9.1,7.5],'Gombe':[10.3,11.2],'Imo':[5.5,7.0],'Jigawa':[12.2,9.8],'Kaduna':[10.5,7.4],'Kano':[12.0,8.5],'Katsina':[12.5,7.5],'Kebbi':[11.5,4.2],'Kogi':[7.8,6.7],'Kwara':[8.9,4.5],'Lagos':[6.5,3.4],'Nasarawa':[8.5,8.3],'Niger':[9.9,6.0],'Ogun':[7.0,3.6],'Ondo':[7.1,5.1],'Osun':[7.5,4.5],'Oyo':[8.0,3.9],'Plateau':[9.2,9.2],'Rivers':[4.9,6.9],'Sokoto':[13.0,5.2],'Taraba':[7.9,10.8],'Yobe':[12.0,11.5],'Zamfara':[12.2,6.2]};
 let _mapAggregateCache = {at:0, layer:null, rows:[]};
-async function loadNeuroMapSummary(){try{const res=await fetch(API_BASE+'/public/neuromap/summary');const data=await res.json();if(!res.ok)throw new Error(data.detail||'Summary unavailable');const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString();};set('map-total-records',data.anhrl_records_total);set('map-source-count',data.sources_available||0);const sources=data.records_by_source||{};set('map-country-count',data.countries_represented||0);const coverage=document.getElementById('map-coverage-note');if(coverage)coverage.textContent=`${Number(data.records_with_geography||0).toLocaleString()} records have country information (${Number(data.geographic_coverage_pct||0)}% coverage). ${Number(data.records_without_geography||0).toLocaleString()} records are included in the total but cannot be plotted until their source records contain geographic fields.`+(data.sources_unavailable?.length?` Data tables unavailable: ${data.sources_unavailable.join(', ')}. Check that these tables exist and are accessible in Supabase.`:'');const updated=document.getElementById('map-summary-updated');if(updated)updated.textContent='Live';}catch(e){const el=document.getElementById('map-summary-updated');if(el)el.textContent='Unavailable';console.warn('NeuroMap summary:',e);}}
+async function loadNeuroMapSummary(){
+  try{
+    const res=await fetch(API_BASE+'/public/neuromap/summary');
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.detail||'Summary unavailable');
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString();};
+    set('map-total-records',data.anhrl_records_total);
+    set('map-source-count',data.sources_available||0);
+    set('map-country-count',data.countries_represented||0);
+    const coverage=document.getElementById('map-coverage-note');
+    if(coverage){
+      const basis=data.geography_basis_by_source||{};
+      const totals=Object.values(basis).reduce((acc,source)=>{Object.entries(source||{}).forEach(([key,value])=>acc[key]=(acc[key]||0)+Number(value||0));return acc;},{});
+      const documented=Number(totals.documented_dataset_site||0);
+      const stateInferred=Number(totals.country_inferred_from_nigerian_state||0);
+      const recorded=Math.max(0,Number(data.records_with_geography||0)-documented-stateInferred);
+      const errors=data.sources_unavailable||[];
+      const statuses=data.source_error_status||{};
+      coverage.textContent=Number(data.records_with_geography||0).toLocaleString()+' records have explicit or documented geography ('+Number(data.geographic_coverage_pct||0)+'% coverage): '+recorded.toLocaleString()+' from recorded location fields, '+stateInferred.toLocaleString()+' with country inferred from a recorded Nigerian state, and '+documented.toLocaleString()+' assigned to a documented dataset study site (Ogun State, Nigeria). '+Number(data.records_without_geography||0).toLocaleString()+' records remain unmapped.'+(errors.length?' Unavailable sources: '+errors.map(name=>name+(statuses[name]?' (HTTP '+statuses[name]+')':'')).join(', ')+'.':'');
+    }
+    const updated=document.getElementById('map-summary-updated');
+    if(updated)updated.textContent='Live';
+  }catch(e){
+    const el=document.getElementById('map-summary-updated');
+    if(el)el.textContent='Unavailable';
+    console.warn('NeuroMap summary:',e);
+  }
+}
 function initMap() {
   const mapEl = document.getElementById('map-el');
   if (!mapEl || mapEl._leaflet_id) return;
