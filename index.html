@@ -861,9 +861,28 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <div class="wrap">
   <button class="back-btn" onclick="showPage('journey')">&#8592; Back to shared profile</button>
   <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.75rem 0 1rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:12px;background:rgba(201,168,76,.05);">
-    <div><strong>Shared health profile</strong><div style="font-size:.8rem;color:var(--mist);">Age, sex, body measurements and other shared details are entered once.</div></div>
+    <div><strong>Shared health profile</strong><div style="font-size:.8rem;color:var(--mist);">Your age, sex and body measurements are shared with the other pathway.</div></div>
     <button class="btn btn-gold btn-sm" onclick="openANIProfile()">&#9998; Edit profile</button>
   </div>
+
+  <section class="anhi-module-hero anhi-module-hero-stroke" aria-labelledby="stroke-module-title">
+    <div class="anhi-module-hero-top"><span class="anhi-module-kicker">PATHWAY 01 · VASCULAR &amp; BRAIN HEALTH</span><span class="anhi-module-status">✓ Shared check-ins complete</span></div>
+    <div class="anhi-module-hero-main">
+      <div>
+        <h1 id="stroke-module-title">Stroke Health</h1>
+        <p>Bring your health history, measurements, everyday exposures, nutrition and stress profile into one structured screening. Your existing stroke model remains unchanged.</p>
+      </div>
+      <div class="anhi-module-hero-symbol" aria-hidden="true">🩺</div>
+    </div>
+    <div class="anhi-module-quicknav" aria-label="Stroke assessment sections">
+      <a href="#stroke-section-medical">01 · Medical history</a>
+      <a href="#stroke-section-lifestyle">02 · Lifestyle</a>
+      <a href="#stroke-section-environment">03 · Environment &amp; diet</a>
+      <a href="#btn-run-stroke">04 · Review result</a>
+    </div>
+    <div id="stroke-lifestyle-snapshot" class="anhi-module-snapshot" aria-live="polite"></div>
+    <div class="anhi-module-guidance anhi-module-guidance-urgent"><strong>Stroke emergency?</strong> Sudden facial drooping, arm weakness, speech difficulty, sudden vision loss or a sudden severe neurological problem needs emergency medical care. Do not wait to complete this form.</div>
+  </section>
 
   <!-- Quick Form (default) -->
   <div id="stroke-form-wrap">
@@ -892,7 +911,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   <div class="assess-grid">
     <div>
       <span class="section-label">// Stroke Assessment</span>
-      <h2 class="section-title" id="stroke-page-title" style="margin-bottom:2rem;">&#x1FA7A; Stroke Risk Assessment</h2>
+      <h2 class="section-title" id="stroke-page-title" style="margin-bottom:1.25rem;">Stroke health assessment</h2>
       <div class="asmt-section" id="stroke-shared-personal-section">
         <h3>Personal Information</h3>
         <div class="form-row">
@@ -914,7 +933,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
           <div class="fg"><label>Genotype</label><select id="s-geno"><option value="">Select</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option><option>SC</option></select></div>
         </div>
       </div>
-      <div class="asmt-section">
+      <div class="asmt-section" id="stroke-section-medical">
         <h3>Medical History</h3>
         <div class="form-row">
           <div class="fg"><label>Hypertension</label><select id="s-htn"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
@@ -930,7 +949,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         </div>
         <div class="fg"><label>Chronic Pain</label><select id="s-pain"><option value="">Select</option><option>None</option><option>Rheumatism</option><option>Osteoarthritis</option><option>Others</option></select></div>
       </div>
-      <div class="asmt-section">
+      <div class="asmt-section" id="stroke-section-lifestyle">
         <h3>Lifestyle Factors</h3>
         <div class="form-row">
           <div class="fg"><label>Marital Status</label><select id="s-marital"><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
@@ -950,7 +969,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         </div>
         <div class="fg"><label>Depression Level</label><select id="s-dep"><option value="">Select</option><option>None</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></div>
       </div>
-      <div class="asmt-section">
+      <div class="asmt-section" id="stroke-section-environment">
         <h3>Environmental &amp; Dietary</h3>
         <div class="form-row">
           <div class="fg"><label>Salt Intake</label><select id="s-salt"><option value="">Select</option><option>None</option><option>Little</option><option>Moderate</option><option>High</option></select></div>
@@ -1000,7 +1019,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
             <text x="166" y="114" font-family="Outfit,sans-serif" font-size="9" fill="rgba(255,255,255,.4)">High</text>
           </svg>
         </div>
-        <div id="stroke-risk-badge" class="risk-badge risk-low" style="margin:.5rem 0;">LOW RISK</div>
+        <div id="stroke-risk-badge" class="risk-badge risk-low" style="margin:.5rem 0;">MODEL SCREENING OUTPUT</div>
+        <p class="anhi-result-caveat">This is a model-generated screening estimate, not a diagnosis or a prediction that a stroke will occur. Discuss concerning results and risk factors with a qualified health professional.</p>
         <div id="stroke-risk-factors"></div>
         <div id="stroke-recommendations" style="margin-top:.75rem;"></div>
         <div id="stroke-extra-details" style="margin-top:.75rem;"></div>
@@ -1009,7 +1029,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
       </div>
       <div id="stroke-placeholder" class="result-card" style="text-align:center;padding:2.5rem 1.5rem;">
         <div style="font-size:3rem;margin-bottom:1rem;">&#x1FA7A;</div>
-        <p style="color:var(--mist);font-size:.88rem;line-height:1.7;">Complete the form and click <strong style="color:var(--gold);">Run Assessment</strong> to see your stroke risk profile.</p>
+        <p style="color:var(--mist);font-size:.88rem;line-height:1.7;">Complete the clinical and lifestyle sections, then generate your stroke screening summary. Your required Nutrition and Stress check-ins are included in the context below.</p>
       </div>
     </div>
   </div>
@@ -1051,9 +1071,29 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <div class="wrap">
   <button class="back-btn" onclick="showPage('journey')">&#8592; Back to shared profile</button>
   <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.75rem 0 1rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:12px;background:rgba(201,168,76,.05);">
-    <div><strong>Shared health profile</strong><div style="font-size:.8rem;color:var(--mist);">Age, sex, body measurements and other shared details are entered once.</div></div>
+    <div><strong>Shared health profile</strong><div style="font-size:.8rem;color:var(--mist);">Your age, sex and body measurements are shared with the other pathway.</div></div>
     <button class="btn btn-gold btn-sm" onclick="openANIProfile()">&#9998; Edit profile</button>
   </div>
+
+  <section class="anhi-module-hero anhi-module-hero-cognitive" aria-labelledby="cognitive-module-title">
+    <div class="anhi-module-hero-top"><span class="anhi-module-kicker">PATHWAY 02 · MEMORY &amp; THINKING</span><span class="anhi-module-status">✓ Shared check-ins complete</span></div>
+    <div class="anhi-module-hero-main">
+      <div>
+        <h1 id="cognitive-module-title">Cognitive Health</h1>
+        <p>Explore memory and thinking concerns alongside health history, everyday habits, nutrition and stress. Begin with this screening and use the summary to guide a conversation with a health professional.</p>
+      </div>
+      <div class="anhi-module-hero-symbol" aria-hidden="true">🧠</div>
+    </div>
+    <div class="anhi-module-quicknav" aria-label="Cognitive health assessment sections">
+      <a href="#cognitive-section-health">01 · Health history</a>
+      <a href="#cognitive-section-lifestyle">02 · Lifestyle</a>
+      <a href="#cognitive-section-environment">03 · Environment</a>
+      <a href="#cognitive-section-memory">04 · Memory &amp; thinking</a>
+      <a href="#btn-run-dementia">05 · Review result</a>
+    </div>
+    <div id="cognitive-lifestyle-snapshot" class="anhi-module-snapshot" aria-live="polite"></div>
+    <div class="anhi-module-guidance"><strong>MRI is not required to begin this screening.</strong> Imaging is a clinical decision and may be requested by a clinician when indicated. This questionnaire cannot confirm or exclude dementia; a proper clinical assessment remains important.</div>
+  </section>
 
   <!-- Quick Form (default) -->
   <div id="dementia-form-wrap">
@@ -1070,7 +1110,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   <div class="assess-grid">
     <div>
       <span class="section-label">// Dementia Assessment</span>
-      <h2 class="section-title" id="dementia-page-title" style="margin-bottom:2rem;">&#x1F9EC; Dementia Risk Assessment</h2>
+      <h2 class="section-title" id="dementia-page-title" style="margin-bottom:1.25rem;">Cognitive health screening</h2>
       <div class="asmt-section" id="dementia-shared-personal-section">
         <h3>Personal Information</h3>
         <div class="form-row">
@@ -1093,8 +1133,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         </div>
         <div class="fg"><label>Genotype</label><select id="d-geno"><option value="">Select</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option><option>SC</option></select></div>
       </div>
-      <div class="asmt-section">
-        <h3>Medical &amp; Family History</h3>
+      <div class="asmt-section" id="cognitive-section-health">
+        <h3>Health &amp; Family History</h3>
         <div class="form-row">
           <div class="fg"><label>Family History of Alzheimer's</label><select id="d-fam"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
           <div class="fg"><label>Cardiovascular Disease</label><select id="d-cardio"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
@@ -1124,7 +1164,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
           <div class="fg"><label>ADL Score (0-10)</label><input type="number" id="d-adl" value="8" min="0" max="10"></div>
         </div>
       </div>
-      <div class="asmt-section">
+      <div class="asmt-section" id="cognitive-section-lifestyle">
         <h3>Lifestyle &amp; Cognitive Markers</h3>
         <div class="form-row">
           <div class="fg"><label>Smoking</label><select id="d-smoke"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
@@ -1154,7 +1194,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
           <p id="mmse-preview" style="margin-top:.5rem; font-size:.85rem; color:var(--gold);"></p>
         </div>
       </div>
-      <div class="asmt-section">
+      <div class="asmt-section" id="cognitive-section-environment">
         <h3>Environmental &amp; Dietary Exposures</h3>
         <div class="fg"><label>Noise Sources — select all that apply</label>
           <div class="multi-check-grid">
@@ -1181,8 +1221,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
           </div>
         </div>
       </div>
-      <div class="asmt-section">
-        <h3>Cognitive Symptoms</h3>
+      <div class="asmt-section" id="cognitive-section-memory">
+        <h3>Memory &amp; Thinking Concerns</h3>
         <div class="form-row">
           <div class="fg"><label>Confusion</label><select id="d-conf"><option value="0">No</option><option value="1">Yes</option><option value="0.5">Sometimes</option></select></div>
           <div class="fg"><label>Disorientation</label><select id="d-disor"><option value="0">No</option><option value="1">Yes</option><option value="0.5">Sometimes</option></select></div>
@@ -1197,11 +1237,11 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         </div>
         <div class="fg"><label>Behavioral Problems</label><select id="d-behav"><option value="0">No</option><option value="1">Yes</option></select></div>
       </div>
-      <button class="btn btn-gold btn-full" style="font-size:1rem;padding:16px;" id="btn-run-dementia" onclick="runDementiaAssessment()">&#x1F9EC; Run Dementia Risk Assessment</button>
+      <button class="btn btn-gold btn-full" style="font-size:1rem;padding:16px;" id="btn-run-dementia" onclick="runDementiaAssessment()">Generate Cognitive Health Summary</button>
     </div>
     <div style="position:sticky;top:88px;">
       <div class="result-card" id="dementia-result-card" style="display:none;">
-        <h4>&#x1F9EC; Dementia Risk Analysis</h4>
+        <h4>Cognitive screening output</h4>
         <div style="max-width:260px;margin:0 auto;">
           <svg viewBox="0 0 200 120" style="width:100%;">
             <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="18" stroke-linecap="round"/>
@@ -1212,7 +1252,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
             <text x="166" y="114" font-family="Outfit,sans-serif" font-size="9" fill="rgba(255,255,255,.4)">High</text>
           </svg>
         </div>
-        <div id="dementia-risk-badge" class="risk-badge risk-low" style="margin:.5rem 0;">LOW RISK</div>
+        <div id="dementia-risk-badge" class="risk-badge risk-low" style="margin:.5rem 0;">MODEL SCREENING OUTPUT</div>
+        <p class="anhi-result-caveat">This model output is not a dementia diagnosis and should not be used alone to make clinical decisions. A qualified clinician must consider the person’s history, examination, functioning and other relevant investigations.</p>
         <div id="dementia-risk-factors"></div>
         <div id="dementia-recommendations" style="margin-top:.75rem;"></div>
         <div id="dementia-mmse-box" style="margin-top:.75rem;"></div>
@@ -1221,7 +1262,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
       </div>
       <div id="dementia-placeholder" class="result-card" style="text-align:center;padding:2.5rem 1.5rem;">
         <div style="font-size:3rem;margin-bottom:1rem;">&#x1F9EC;</div>
-        <p style="color:var(--mist);font-size:.88rem;line-height:1.7;">Complete the form and click Run Assessment to see your dementia risk profile.</p>
+        <p style="color:var(--mist);font-size:.88rem;line-height:1.7;">Complete the health history and memory-related sections to generate a cognitive screening summary. The result is an aid to further discussion, not a diagnosis.</p>
       </div>
     </div>
   </div>
