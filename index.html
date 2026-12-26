@@ -2159,6 +2159,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <div class="tabs" style="margin:1rem 0;">
       <button class="tab-btn active" id="anhi-auth-login-tab" onclick="setParticipantAuthTab('login')">Sign in</button>
       <button class="tab-btn" id="anhi-auth-activate-tab" onclick="setParticipantAuthTab('activate')">Activate account</button>
+      <button class="tab-btn" id="anhi-auth-register-tab" onclick="setParticipantAuthTab('register')">Create account</button>
     </div>
     <div id="anhi-participant-login-fields">
       <div class="fg"><label>ANHI Participant ID</label><input id="anhi-login-code" autocomplete="username" placeholder="ANH-XXXX-XXXX-XXXX"></div>
@@ -2170,6 +2171,19 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
       <div class="fg"><label>One-time activation code</label><input id="anhi-activation-code" autocomplete="one-time-code"></div>
       <div class="fg"><label>Create password (minimum 12 characters)</label><input id="anhi-activation-password" type="password" autocomplete="new-password"></div>
       <button class="btn btn-gold btn-full" id="anhi-activate-submit" onclick="handleANHIParticipantActivate()">Activate account</button>
+    </div>
+    <div id="anhi-participant-register-fields" style="display:none;">
+      <p class="access-note">Register with an email address you control. Email verification creates an account request, not research consent or pathway enrolment.</p>
+      <div class="fg"><label>Email address</label><input id="anhi-self-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div style="border:1px solid var(--border);border-radius:10px;padding:.8rem;margin:.6rem 0 1rem;">
+        <strong>Pathways of interest</strong>
+        <label style="display:flex;gap:.5rem;margin-top:.55rem;"><input type="checkbox" id="anhi-self-stroke" checked> Stroke Health</label>
+        <label style="display:flex;gap:.5rem;margin-top:.4rem;"><input type="checkbox" id="anhi-self-cognitive" checked> Cognitive Health</label>
+      </div>
+      <button class="btn btn-outline btn-full" id="anhi-self-request" onclick="handleANHISelfRegistrationRequest()">Send email verification code</button>
+      <div class="fg" style="margin-top:1rem;"><label>Six-digit verification code</label><input id="anhi-self-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+      <button class="btn btn-gold btn-full" id="anhi-self-verify" onclick="handleANHISelfRegistrationVerify()">Verify email and create account</button>
+      <div id="anhi-self-result" class="access-note" role="status" aria-live="polite" style="margin-top:.7rem;"></div>
     </div>
     <p id="anhi-participant-auth-status" class="access-note" role="status" aria-live="polite" style="margin-top:.8rem;"></p>
   </div>
