@@ -187,6 +187,7 @@ async function loadANHIParticipantAccount() {
     const code = me.participant?.participant_code || sessionStorage.getItem('anhi_participant_code') || '';
     document.getElementById('anhi-account-code').textContent = 'ANHI Participant ID: ' + code;
     const profile = me.profile?.profile_data || {};
+    if (Object.keys(profile).length) applyANHIProfileToDashboard(profile);
     const rows = (visits.visits || []).map(v =>
       '<tr><td>' + escapeHtml(v.visit_sequence) + '</td><td>' + escapeHtml(v.visit_date) +
       '</td><td>' + escapeHtml((v.pathways || []).map(p => p.pathway_code + ' · ' + p.pathway_assessment_type).join(', ')) +
@@ -198,6 +199,73 @@ async function loadANHIParticipantAccount() {
       (rows || '<tr><td colspan="4">No completed visits yet.</td></tr>') + '</tbody></table></div>';
   } catch (error) { if (panel) panel.textContent = error.message || 'Account information unavailable.'; }
 }
+
+function applyANHIProfileToDashboard(profileData) {
+  if (!profileData || typeof profileData !== 'object') return;
+  window.ANI_PROFILE = {
+    demographics: profileData.demographics || {},
+    bodyMeasurements: profileData.bodyMeasurements || {},
+    education: profileData.education ?? null,
+    educationChoice: profileData.educationChoice || '',
+    location: profileData.location || {},
+    language: profileData.language || 'en'
+  };
+  if (profileData.nutritionCheckin) window._lastNutrition = profileData.nutritionCheckin;
+  if (profileData.stressCheckin) window._lastStress = profileData.stressCheckin;
+  const p = window.ANI_PROFILE;
+  const values = {
+    'ani-profile-age': p.demographics.age,
+    'ani-profile-sex': p.demographics.sex,
+    'ani-profile-height': p.bodyMeasurements.height,
+    'ani-profile-weight': p.bodyMeasurements.weight,
+    'ani-profile-blood': p.demographics.bloodGroup,
+    'ani-profile-genotype': p.demographics.genotype,
+    'ani-profile-education': p.educationChoice,
+    'ani-profile-language': p.language,
+    'ani-profile-country': p.location.country,
+    'ani-profile-region': p.location.region
+  };
+  Object.entries(values).forEach(([id, value]) => {
+    const el = document.getElementById(id);
+    if (el && value !== undefined && value !== null) el.value = String(value);
+  });
+  if (p.location.country && typeof updateProvinces === 'function') {
+    updateProvinces('ani-profile');
+    const province = document.getElementById('ani-profile-province');
+    if (province) province.value = p.location.province || '';
+  }
+  if (p.location.region && typeof updateEthnicities === 'function') {
+    updateEthnicities('ani-profile');
+    const ethnicity = document.getElementById('ani-profile-ethnicity');
+    if (ethnicity) ethnicity.value = p.location.ethnicity || '';
+  }
+  if (typeof syncANILocationToAssessments === 'function') syncANILocationToAssessments();
+  if (typeof updateANIJourney === 'function') updateANIJourney();
+}
+async function persistANHISharedProfile() {
+  const token = currentANHIParticipantToken();
+  if (!token || !window.ANI_PROFILE) return;
+  const profile = {
+    ...window.ANI_PROFILE,
+    nutritionCheckin: window._lastNutrition || null,
+    stressCheckin: window._lastStress || null
+  };
+  const status = document.getElementById('ani-profile-status');
+  try {
+    const response = await fetch(API_BASE + '/participants/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ profile_data: profile, update_reason: 'Shared Stroke and Cognitive health profile update' })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'The shared profile could not be saved to your ANHI account.');
+    if (status) status.textContent = 'Shared profile saved to your ANHI account and applied to both assessment pathways.';
+  } catch (error) {
+    if (status) status.textContent = error.message || 'Shared profile could not be synchronised. Your current session still has the entered values.';
+    toast(error.message || 'Shared profile synchronisation failed.');
+  }
+}
+
 async function saveANHIRegistryVisit(table, payload) {
   const token = currentANHIParticipantToken();
   if (!token) throw new Error('Please sign in to your ANHI participant account.');
