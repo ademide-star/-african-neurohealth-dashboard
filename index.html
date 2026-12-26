@@ -1200,7 +1200,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
           </div>
         </div>
         <div class="form-row">
-          <input type="hidden" id="d-edu" value="2">
+          <input type="hidden" id="d-edu" value="1">
           <div class="fg"><label>Blood Group</label><select id="d-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
         </div>
         <div class="fg"><label>Genotype</label><select id="d-geno"><option value="">Select</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option><option>SC</option></select></div>
@@ -4283,7 +4283,10 @@ function runDementiaAssessment() {
   if (!age) { toast('⚠️ Please enter Age to continue.'); return; }
 
   const bmi    = parseFloat(document.getElementById('d-bmi').value) || 25;
-  const edu    = parseInt(document.getElementById('d-edu').value) || 12;
+  const eduRaw = document.getElementById('d-edu')?.value ?? '';
+  const edu    = eduRaw !== '' && Number.isFinite(Number(eduRaw)) ? Number(eduRaw) : 1;
+  const educationLabels = {'0':'None / Primary','1':'Secondary','undergraduate':"Undergraduate / Bachelor's",'masters':"Master's",'phd':'PhD'};
+  const educationLabel = educationLabels[window.ANI_PROFILE?.educationChoice] || (eduRaw === '' ? 'Secondary (default)' : 'Not specified');
   const fam    = document.getElementById('d-fam').value || 'No';
   const cardio = document.getElementById('d-cardio').value || 'No';
   const dep    = document.getElementById('d-dep').value || 'No';
@@ -4435,7 +4438,7 @@ function runDementiaAssessment() {
       extras: [
         { label: 'Model', value: model_used === 'trained' ? 'HistGradientBoosting dementia model' : 'Model unavailable' },
         { label: 'MMSE Score', value: mmse + '/30 — ' + mmse_label },
-        { label: 'Education', value: edu + ' years' },
+        { label: 'Education Level', value: educationLabel },
         { label: 'Blood Pressure', value: sbp + '/' + dbp + ' mmHg' },
         { label: 'Total Cholesterol', value: chol + ' mg/dL | LDL: ' + ldl + ' | HDL: ' + hdl + ' | Trig: ' + trig },
         { label: 'Activity', value: activity + ' hrs/week' },
@@ -4468,7 +4471,7 @@ function runDementiaScoreOffline(age, bmi, edu, fam, cardio, dep, htn, head, sbp
   if (cardio === 'Yes')  { score += 0.7; factors.push('Cardiovascular disease'); }
   if (dep === 'Yes')     { score += 0.6; factors.push('Depression'); recos.push('Mental health support'); }
   if (head > 0)          { score += 0.5; factors.push('History of head injury'); }
-  if (edu < 8)           { score += 0.5; factors.push('Lower formal education (' + edu + ' yrs)'); }
+  if (edu === 0)         { score += 0.5; factors.push('No formal / primary education reported'); }
   if (activity < 2)      { score += 0.4; factors.push('Low physical activity'); recos.push('150 min/week moderate exercise'); }
   if (diet < 4)          { score += 0.3; factors.push('Lower diet quality'); recos.push('Mediterranean-style diet'); }
   if (sleep < 5)         { score += 0.3; factors.push('Poor sleep quality'); recos.push('Improve sleep hygiene'); }
