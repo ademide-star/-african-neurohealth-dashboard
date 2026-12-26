@@ -169,6 +169,24 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .fg textarea{resize:vertical;min-height:100px;}
 input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:rgba(255,255,255,.12);border-radius:3px;outline:none;}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 8px rgba(201,168,76,.5);}
+/* Unified public shared-profile workspace */
+.ani-unified-profile-modal{width:min(980px,calc(100vw - 28px));max-height:92vh;overflow:auto;padding:clamp(1rem,3vw,2rem);}
+.ani-profile-intro,.ani-accordion-intro{font-size:.84rem;line-height:1.65;color:var(--mist);margin:.25rem 0 1rem;}
+.ani-profile-accordion{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:13px;padding:0 1rem;margin:0 0 .85rem;scroll-margin-top:1rem;}
+.ani-profile-accordion>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;font-weight:700;color:var(--white);}
+.ani-profile-accordion>summary::-webkit-details-marker{display:none;}
+.ani-profile-accordion>summary::after{content:'+';font-size:1.2rem;color:var(--gold);}
+.ani-profile-accordion[open]>summary::after{content:'−';}
+.ani-profile-accordion>summary small{font-size:.72rem;font-weight:500;color:var(--mint);text-align:right;}
+.ani-profile-accordion>.ani-shared-fields{margin-bottom:.6rem;}
+.ani-profile-accordion .assess-grid{display:block!important;grid-template-columns:1fr!important;gap:1rem!important;}
+.ani-profile-accordion .assess-grid>div{min-width:0;}
+.ani-profile-accordion .assess-grid>div[style*="position:sticky"]{position:static!important;top:auto!important;}
+.ani-profile-accordion .asmt-section{padding:1.1rem;margin-bottom:.85rem;}
+.ani-profile-accordion .asmt-section h3{font-size:1rem;}
+.ani-profile-continue{padding:1rem 0 .25rem;text-align:center;}
+.ani-profile-continue p{font-size:.75rem;color:var(--mist);margin-top:.55rem;}
+@media(max-width:640px){.ani-unified-profile-modal{max-height:94vh;padding:1rem;}.ani-profile-accordion{padding:0 .8rem}.ani-profile-accordion>summary{align-items:flex-start}.ani-profile-accordion>summary small{max-width:42%;}}
 /* ASSESSMENT PAGES */
 .asmt-section{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;}
 .asmt-section h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid rgba(255,255,255,.07);}
@@ -797,11 +815,9 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
    <div class="ani-dashboard-head"><div><div class="ani-eyebrow">Your journey at a glance</div><h3>Brain Health Journey</h3><p>Your progress updates as you explore each part of the platform. Nothing here is a diagnosis.</p></div><div class="ani-progress-ring"><strong id="ani-journey-percent">0%</strong><span>journey<br>started</span></div></div>
    <div class="ani-progress-track"><div id="ani-journey-progress" class="ani-progress-fill"></div></div>
    <div class="ani-milestone-grid">
-    <article class="ani-milestone" id="ani-milestone-profile"><span>👤</span><div><strong>Shared profile</strong><small id="ani-progress-profile">Not completed</small></div><b>01</b></article>
-    <article class="ani-milestone" id="ani-milestone-nutrition"><span>🥗</span><div><strong>Nutrition check-in</strong><small id="ani-progress-nutrition">Ready to explore</small></div><b>02</b></article>
-    <article class="ani-milestone" id="ani-milestone-stress"><span>🌿</span><div><strong>Stress reflection</strong><small id="ani-progress-stress">Ready to explore</small></div><b>03</b></article>
-    <article class="ani-milestone" id="ani-milestone-stroke"><span>🩺</span><div><strong>Stroke assessment</strong><small id="ani-progress-stroke">Ready when you are</small></div><b>04</b></article>
-    <article class="ani-milestone" id="ani-milestone-dementia"><span>🧠</span><div><strong>Dementia assessment</strong><small id="ani-progress-dementia">Ready when you are</small></div><b>05</b></article>
+    <article class="ani-milestone" id="ani-milestone-profile"><span>👤</span><div><strong>Shared profile + check-ins</strong><small id="ani-progress-profile">Not completed</small></div><b>01</b></article>
+    <article class="ani-milestone" id="ani-milestone-stroke"><span>🩺</span><div><strong>Stroke Health</strong><small id="ani-progress-stroke">Ready when you are</small></div><b>02</b></article>
+    <article class="ani-milestone" id="ani-milestone-dementia"><span>🧠</span><div><strong>Cognitive Health</strong><small id="ani-progress-dementia">Ready when you are</small></div><b>03</b></article>
    </div>
    <div class="ani-dashboard-foot"><span>🔒</span><span>Progress is held in this active page session. Your detailed profile and assessment answers are not newly saved in browser storage by this dashboard.</span></div>
   </section>
@@ -811,14 +827,17 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 
 </div>
 
-<!-- SHARED HEALTH PROFILE: all shared details are entered once and reused by both assessments -->
+<!-- SHARED HEALTH PROFILE: one compact workspace for profile, nutrition and stress -->
 <div class="modal-bg" id="ani-profile-modal" onclick="if(event.target===this)closeANIProfile()">
- <div class="modal" style="max-width:760px;max-height:88vh;overflow:auto;">
+ <div class="modal ani-unified-profile-modal">
   <button class="modal-close" onclick="closeANIProfile()">&#x2715;</button>
-  <span class="section-label">// MY BRAIN HEALTH PROFILE</span>
-  <h2 style="margin:.5rem 0 1rem;">Your shared health profile</h2>
-  <p style="font-size:.85rem;color:var(--mist);margin-bottom:1rem;">Complete your details once. Your language, demographic and broad location information will be reused in the Stroke and Dementia assessments. You can update this profile at any time.</p>
-  <div class="ani-shared-fields"><h3>01 · Language and location</h3>
+  <span class="section-label">// MY SHARED BRAIN-HEALTH PROFILE</span>
+  <h2 style="margin:.5rem 0 .45rem;">Your shared health profile</h2>
+  <p class="ani-profile-intro">Complete these three sections once. Your information will be available to both Stroke Health and Cognitive Health. You can return later to update it.</p>
+
+  <details class="ani-profile-accordion" id="ani-profile-basic" open>
+   <summary><span>01 · Basic health profile</span><small id="ani-profile-basic-state">Not saved</small></summary>
+   <div class="ani-shared-fields"><h3>01 · Language and location</h3>
    <div class="form-row"><div class="fg"><label for="ani-profile-language">Preferred language</label><select id="ani-profile-language"><option value="en">English</option><option value="yo">Yorùbá</option><option value="ha">Hausa</option><option value="ig">Igbo</option><option value="fr">Français</option><option value="ar">العربية</option><option value="sw">Kiswahili</option></select></div>
    <div class="fg"><label for="ani-profile-country">Country</label><select id="ani-profile-country" onchange="updateProvinces('ani-profile')"><option value="">-- Select Country --</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>Uganda</option><option>Tanzania</option><option>Ethiopia</option><option>Egypt</option><option>Morocco</option><option>Cameroon</option><option>Zimbabwe</option><option>Zambia</option><option>Rwanda</option><option>Algeria</option></select></div></div>
    <div class="form-row"><div class="fg"><label for="ani-profile-province">State / Province</label><select id="ani-profile-province"><option value="">Select Country First</option></select></div>
@@ -831,8 +850,28 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
    <div class="form-row"><div class="fg"><label for="ani-profile-blood">Blood group</label><select id="ani-profile-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div class="fg"><label for="ani-profile-genotype">Genotype</label><select id="ani-profile-genotype"><option value="">Select</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option><option>SC</option></select></div></div>
    <div class="fg"><label for="ani-profile-education">Education level (for dementia assessment)</label><select id="ani-profile-education"><option value="">Not specified</option><option value="0">None / Primary</option><option value="1">Secondary</option><option value="2">Master's</option><option value="3">PhD</option></select></div>
   </div>
-  <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap;"><button class="btn btn-outline" onclick="closeANIProfile()">Cancel</button><button class="btn btn-gold" onclick="saveANIProfile()">Save shared profile</button></div>
-  <p id="ani-profile-status" role="status" style="font-size:.8rem;color:var(--gold);margin-top:.7rem;"></p>
+   <div style="display:flex;justify-content:flex-end;margin-top:.8rem;">
+    <button class="btn btn-outline btn-sm" type="button" onclick="saveANIProfile()">Save basic profile</button>
+   </div>
+   <p id="ani-profile-status" role="status" style="font-size:.8rem;color:var(--gold);margin-top:.7rem;"></p>
+  </details>
+
+  <details class="ani-profile-accordion" id="ani-profile-nutrition-accordion">
+   <summary><span>02 · Nutrition and salt habits</span><small id="ani-profile-nutrition-state">Not completed</small></summary>
+   <p class="ani-accordion-intro">Tell us about your usual food pattern and everyday sources of salt. Complete the questions, review your answers, and generate your nutrition summary.</p>
+   <div id="ani-profile-nutrition-slot"></div>
+  </details>
+
+  <details class="ani-profile-accordion" id="ani-profile-stress-accordion">
+   <summary><span>03 · Stress and wellbeing</span><small id="ani-profile-stress-state">Not completed</small></summary>
+   <p class="ani-accordion-intro">Reflect on the eight areas of life below. Your responses are a descriptive check-in, not a clinical diagnosis.</p>
+   <div id="ani-profile-stress-slot"></div>
+  </details>
+
+  <div class="ani-profile-continue">
+   <button class="btn btn-gold btn-full" type="button" onclick="finishSharedProfileAndContinue()">Save shared profile and continue →</button>
+   <p>After these shared check-ins, choose Stroke Health, Cognitive Health, or complete both.</p>
+  </div>
  </div>
 </div>
 
@@ -1576,7 +1615,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <!-- ASSESSMENT CHOICE HUB -->
 <div id="page-assessment-hub" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
  <div class="wrap">
-  <button class="back-btn" onclick="showPage('stress')">← Back to stress check-in</button>
+  <button class="back-btn" onclick="startANIJourney()">← Back to shared profile</button>
   <section class="assessment-hub-hero">
    <span class="learning-kicker">YOUR BRAIN-HEALTH PATHWAYS</span>
    <h1 class="learning-title">Your shared lifestyle check-ins are complete.</h1>
@@ -3400,6 +3439,30 @@ function logoutSession() {
 ══════════════════════════════════════════════ */
 // appState defined above
 
+function mountSharedCheckinsInProfile(){
+ const nIntro=document.getElementById('nutrition-assessment-start'),nGrid=nIntro&&nIntro.nextElementSibling;
+ const nSlot=document.getElementById('ani-profile-nutrition-slot');
+ if(nIntro&&nGrid&&nGrid.classList.contains('assess-grid')&&nSlot&&!nSlot.contains(nIntro)){
+  nSlot.appendChild(nIntro);nSlot.appendChild(nGrid);
+  nGrid.style.display='block';nGrid.style.gridTemplateColumns='1fr';nGrid.style.gap='1rem';
+  const nResult=nGrid.children[1];if(nResult)nResult.style.position='static';
+ }
+ const sIntro=document.getElementById('stress-assessment-start'),sGrid=sIntro&&sIntro.nextElementSibling;
+ const sSlot=document.getElementById('ani-profile-stress-slot');
+ if(sIntro&&sGrid&&sGrid.classList.contains('assess-grid')&&sSlot&&!sSlot.contains(sIntro)){
+  sSlot.appendChild(sIntro);sSlot.appendChild(sGrid);
+  sGrid.style.display='block';sGrid.style.gridTemplateColumns='1fr';sGrid.style.gap='1rem';
+  const sResult=sGrid.children[1];if(sResult)sResult.style.position='static';
+ }
+ refreshSharedCheckinStatus();
+}
+function finishSharedProfileAndContinue(){
+ if(!window._lastNutrition){const n=document.getElementById('ani-profile-nutrition-accordion');if(n)n.open=true;toast('Please complete the Nutrition and salt-habit section first.');return;}
+ if(!window._lastStress){const st=document.getElementById('ani-profile-stress-accordion');if(st)st.open=true;toast('Please complete the Stress and wellbeing section first.');return;}
+ window._aniUnifiedJourneyActive=true;
+ saveANIProfile(true);
+}
+
 function ensureLifestylePrerequisites() {
   if (!window._lastNutrition) {
     toast('Please complete the required Nutrition Check-in first.');
@@ -3447,8 +3510,13 @@ function showPage(id) {
   // in a separate anonymous application table; secondary research access remains gated.
   if (restrictedPages.has(id) && !SESSION.researcher && !SESSION.admin) { openLoginModal('researcher'); return; }
   if (['assessment-hub','stroke','dementia'].includes(id)) {
-    if (!window._lastNutrition) { toast('Nutrition is the first required check-in.'); id = 'nutrition'; }
-    else if (!window._lastStress) { toast('Please complete the required Stress Check-in.'); id = 'stress'; }
+    const p=window.ANI_PROFILE||{},basic=!!(p.demographics&&p.demographics.age&&p.demographics.sex);
+    if (!basic || !window._lastNutrition || !window._lastStress) {
+      toast('Complete your shared profile, Nutrition and Stress check-ins first.');
+      window._aniUnifiedJourneyActive=true;
+      openANIProfile();
+      return;
+    }
   }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const pg = document.getElementById('page-' + id);
@@ -4034,15 +4102,11 @@ function openANIProfile() {
  const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.add('open');
 }
 
-function getNextANIJourneyPage(){
- if(!window._lastNutrition) return 'nutrition';
- if(!window._lastStress) return 'stress';
- return 'assessment-hub';
-}
+function getNextANIJourneyPage(){return 'assessment-hub';}
 function startANIJourney(){
- const p=window.ANI_PROFILE;
- if(!(p&&p.demographics&&p.demographics.age&&p.demographics.sex)){window._aniContinueAfterProfile=true;openANIProfile();return;}
- showPage(getNextANIJourneyPage());
+ window._aniUnifiedJourneyActive=true;
+ window._aniContinueAfterProfile=false;
+ openANIProfile();
 }
 function closeANIProfile(){const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.remove('open')}
 function setANIField(id,value){const el=document.getElementById(id);if(!el||value===undefined||value===null||value==='')return;el.value=String(value);el.readOnly=el.tagName==='INPUT'&&el.type!=='hidden';if(el.tagName==='SELECT')el.disabled=true;el.title='Managed through the shared health profile';el.setAttribute('aria-label',(el.getAttribute('aria-label')||el.previousElementSibling?.textContent||id)+' (from shared health profile)')}
@@ -4054,13 +4118,25 @@ function syncANILocationToAssessments(){
  const ls=document.getElementById('lang-sel');if(ls)ls.value=lang;const gl=document.getElementById('global-lang-sel');if(gl)gl.value=lang;
 }
 function updateANIJourney(){
- const p=window.ANI_PROFILE,profile=!!(p&&p.demographics&&p.demographics.age&&p.demographics.sex),nutrition=!!window._lastNutrition,stress=!!window._lastStress;
- const stroke=!!window._lastStroke,dementia=!!window._lastDementia,done=[profile,nutrition,stress,stroke,dementia].filter(Boolean).length,pct=Math.round(done/5*100),pctEl=document.getElementById('ani-journey-percent'),bar=document.getElementById('ani-journey-progress');
- if(pctEl)pctEl.textContent=pct+'%';if(bar)bar.style.width=pct+'%';const ring=document.querySelector('.ani-progress-ring');if(ring)ring.style.background='radial-gradient(circle at center,#11131a 55%,transparent 57%),conic-gradient(#c6a646 '+(pct*3.6)+'deg,rgba(255,255,255,.1) '+(pct*3.6)+'deg)';
- [['profile',profile,profile?'Profile ready':'Not completed'],['nutrition',nutrition,nutrition?'Check-in completed':'Ready to explore'],['stress',stress,stress?'Reflection completed':'Ready to explore'],['stroke',stroke,stroke?'Assessment completed':'Ready when you are'],['dementia',dementia,dementia?'Assessment completed':'Ready when you are']].forEach(([k,ok,label])=>{const e=document.getElementById('ani-milestone-'+k),t=document.getElementById('ani-progress-'+k);if(e)e.classList.toggle('done',ok);if(t)t.textContent=label});
- const hs=document.getElementById('ani-home-profile-status');if(hs)hs.textContent=profile?'Profile saved · shared details ready for assessments':'Profile not yet completed';
+ const p=window.ANI_PROFILE,profile=!!(p&&p.demographics&&p.demographics.age&&p.demographics.sex),
+ nutrition=!!window._lastNutrition,stress=!!window._lastStress,shared=profile&&nutrition&&stress;
+ const stroke=!!window._lastStroke,dementia=!!window._lastDementia,done=[shared,stroke,dementia].filter(Boolean).length,pct=Math.round(done/3*100);
+ const pctEl=document.getElementById('ani-journey-percent'),bar=document.getElementById('ani-journey-progress');
+ if(pctEl)pctEl.textContent=pct+'%';if(bar)bar.style.width=pct+'%';
+ const ring=document.querySelector('.ani-progress-ring');if(ring)ring.style.background='radial-gradient(circle at center,#11131a 55%,transparent 57%),conic-gradient(#c6a646 '+(pct*3.6)+'deg,rgba(255,255,255,.1) '+(pct*3.6)+'deg)';
+ const sharedStatus=!profile?'Basic profile needed':!nutrition?'Nutrition check-in needed':!stress?'Stress check-in needed':'Profile and check-ins complete';
+ [['profile',shared,sharedStatus],['stroke',stroke,stroke?'Assessment completed':'Ready when you are'],['dementia',dementia,dementia?'Assessment completed':'Ready when you are']].forEach(([k,ok,label])=>{const e=document.getElementById('ani-milestone-'+k),t=document.getElementById('ani-progress-'+k);if(e)e.classList.toggle('done',ok);if(t)t.textContent=label});
+ const hs=document.getElementById('ani-home-profile-status');if(hs)hs.textContent=shared?'Shared profile and both check-ins complete':sharedStatus;
+ refreshSharedCheckinStatus();
 }
-function saveANIProfile(){
+function refreshSharedCheckinStatus(){
+ const p=window.ANI_PROFILE||{},basic=!!(p.demographics&&p.demographics.age&&p.demographics.sex);
+ const b=document.getElementById('ani-profile-basic-state'),n=document.getElementById('ani-profile-nutrition-state'),st=document.getElementById('ani-profile-stress-state');
+ if(b)b.textContent=basic?'Saved':'Not saved';
+ if(n)n.textContent=window._lastNutrition?'Complete':'Not completed';
+ if(st)st.textContent=window._lastStress?'Complete':'Not completed';
+}
+function saveANIProfile(continueToHub=false){
  const val=id=>document.getElementById(id)?.value||'',age=Number(val('ani-profile-age')),sex=val('ani-profile-sex'),height=Number(val('ani-profile-height')),weight=Number(val('ani-profile-weight'));
  if(!Number.isFinite(age)||age<18||age>120||!sex){toast('Please enter a valid age and select gender.');return}
  if((height&&(height<100||height>250))||(weight&&(weight<25||weight>300))){toast('Please check the height and weight values.');return}
@@ -4070,7 +4146,7 @@ function saveANIProfile(){
  [['s-age',age],['d-age',age],['s-gender',sex],['d-gender',sex],['s-height',height],['d-height',height],['s-weight',weight],['d-weight',weight],['s-blood',blood],['d-blood',blood],['s-geno',genotype],['d-geno',genotype],['d-edu',education]].forEach(([id,v])=>setANIField(id,v));
  ['s','d'].forEach(calcBMI);syncANILocationToAssessments();
  const status=document.getElementById('ani-profile-status');if(status)status.textContent='Shared profile saved for this active session and applied to both assessment pathways.';
- toast('Shared health profile saved and applied to both assessments.');updateANIJourney();closeANIProfile();if(window._aniContinueAfterProfile){window._aniContinueAfterProfile=false;showPage(getNextANIJourneyPage());}
+ toast('Shared health profile saved and applied to both assessments.');updateANIJourney();if(continueToHub){window._aniUnifiedJourneyActive=false;closeANIProfile();showPage('assessment-hub');return;}if(window._aniUnifiedJourneyActive){return;}closeANIProfile();if(window._aniContinueAfterProfile){window._aniContinueAfterProfile=false;showPage(getNextANIJourneyPage());}
 }
 
 /* ══════════════════════════════════════════════
@@ -4715,6 +4791,7 @@ function runNutrition() {
     saltTotal: saltRisk.total, saltCategory: saltRisk.category, saltTag: saltRisk.tag, saltModelCategory,
     responses: { vegfreq, grain, protein, meals, junk } };
   updateANIJourney();
+  refreshSharedCheckinStatus();
   toast('Nutrition score: ' + total + '/13 — ' + level + ' | Salt risk: ' + saltRisk.total + '/22 — ' + saltRisk.category);
 }
 
@@ -4783,6 +4860,7 @@ function runStress() {
   window._lastStress = { total, pct, advice, category, modelStressLevel,
     domains: { financial: fin, family: fam, work, communitySafety: safe, caregiving: care, migration: mig, familyExpectations: trad, spiritual: spir } };
   updateANIJourney();
+  refreshSharedCheckinStatus();
   toast('Stress Score: ' + total + '/32');
 }
 
@@ -6001,6 +6079,7 @@ function downloadCinnamonCSV() {
 
 // Initialise everything on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', function() {
+  mountSharedCheckinsInProfile();
   refreshProtocolGate();
   resumeSavedPublicFollowup();
   setTimeout(initCinnamonPanelTrigger, 600);
