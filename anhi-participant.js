@@ -37,6 +37,10 @@ async function handleANHIRegistryRegister() {
   if (age !== null && (!Number.isInteger(age) || age < 1 || age > 120)) { status.textContent = 'Enter a valid age or leave it blank.'; return; }
   if (!pathways.length) { status.textContent = 'Select at least one requested pathway.'; return; }
   if (site && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(site)) { status.textContent = 'The study site must be a registered site UUID.'; return; }
+  const paperConsentVerified = !!document.getElementById('anhi-reg-paper-consent')?.checked;
+  const consentVersion = (document.getElementById('anhi-reg-consent-version')?.value || '').trim();
+  const consentDate = (document.getElementById('anhi-reg-consent-date')?.value || '').trim();
+  if (paperConsentVerified && (!consentVersion || !consentDate)) { status.textContent = 'Enter the approved consent version and paper consent date, or leave the paper-consent verification box unticked.'; return; }
   button.disabled = true; button.textContent = 'Creating account…';
   status.textContent = 'Checking the participant registry…';
   try {
@@ -64,13 +68,10 @@ async function handleANHIRegistryRegister() {
       return;
     }
     let enrolmentMessages = [];
-    const paperConsentVerified = !!document.getElementById('anhi-reg-paper-consent')?.checked;
     if (paperConsentVerified) {
-      const consentVersion = (document.getElementById('anhi-reg-consent-version')?.value || '').trim();
-      const consentDate = (document.getElementById('anhi-reg-consent-date')?.value || '').trim();
-      if (!consentVersion || !consentDate || !result.participant_id) {
-        throw new Error('Account created, but pathway enrolment needs the approved consent version, paper consent date and participant reference. Do not repeat registration. Contact the data administrator to complete enrolment.');
-      }
+      if (!result.participant_id) {
+        enrolmentMessages.push('Account created; pathway enrolment could not start because the backend did not return its staff-only participant reference. Contact the data administrator.');
+      } else {
       for (const pathway of pathways) {
         const enrolResponse = await fetch(API_BASE + '/research/participants/' + encodeURIComponent(result.participant_id) + '/enrol-pathway', {
           method: 'POST',
@@ -87,6 +88,7 @@ async function handleANHIRegistryRegister() {
         });
         const enrolResult = await enrolResponse.json().catch(() => ({}));
         enrolmentMessages.push(enrolResponse.ok ? pathway + ' enrolled' : pathway + ' not enrolled: ' + (enrolResult.detail || 'server rejected enrolment'));
+      }
       }
     } else {
       enrolmentMessages.push('Account created; pathway enrolment is pending external paper-consent verification.');
