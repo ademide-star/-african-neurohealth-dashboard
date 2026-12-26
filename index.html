@@ -803,14 +803,11 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
    <div class="ani-profile-actions"><button class="btn btn-gold btn-full" onclick="openANIProfile()">👤 Create / update profile</button><button class="btn btn-outline btn-full" onclick="startANIJourney()">Continue guided journey →</button></div>
   </div>
   <div class="ani-journey-choice" style="margin:1.25rem 0;padding:1.1rem;border:1px solid rgba(201,168,76,.35);border-radius:16px;background:linear-gradient(135deg,rgba(201,168,76,.09),rgba(255,255,255,.02));">
-   <div class="ani-eyebrow">Choose how you would like to continue</div><h3 style="margin:.35rem 0;">Follow the full brain-health journey</h3><p style="color:var(--mist);font-size:.86rem;">Complete each stage in sequence: shared profile, nutrition, stress, stroke and dementia. You can move forward or return to an earlier stage.</p>
-   <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.8rem;"><button class="btn btn-gold" onclick="startANIJourney()">Begin guided journey →</button><button class="btn btn-outline" onclick="showPage('assessments')">Go directly to Stroke / Dementia</button></div>
+   <div class="ani-eyebrow">Choose how you would like to continue</div><h3 style="margin:.35rem 0;">Follow the full brain-health journey</h3><p style="color:var(--mist);font-size:.86rem;">Start with one shared profile that brings together your basic details, Nutrition and Stress check-ins. Once complete, choose Stroke Health, Cognitive Health, or both.</p>
+   <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.8rem;"><button class="btn btn-gold" onclick="startANIJourney()">Start assessment →</button></div>
   </div>
-  <div class="ani-step-label"><span>02</span> Explore your everyday brain-health factors</div>
-  <div class="ani-path-grid">
-   <button class="ani-path-card" type="button" onclick="showPage('nutrition')"><span class="ani-path-icon">🥗</span><strong>Nutrition Intelligence</strong><small>Explore African foods, balanced plates, dietary patterns and hidden sources of sodium before completing the nutrition check-in.</small><span class="ani-path-arrow">↗</span></button>
-   <button class="ani-path-card" type="button" onclick="showPage('stress')"><span class="ani-path-icon">🌿</span><strong>African Stress Intelligence</strong><small>Understand the pressures that shape daily life, explore eight stress domains and discover practical reflection tools.</small><span class="ani-path-arrow">↗</span></button>
-  </div>
+  <div class="ani-step-label"><span>02</span> Your brain-health assessments</div>
+  <p class="ani-profile-foot" style="margin:.5rem 0 1rem;">Nutrition and Stress are now included in the shared profile above, so you only complete them once before selecting either assessment.</p>
   <section class="ani-dashboard" aria-label="Your brain health journey overview">
    <div class="ani-dashboard-head"><div><div class="ani-eyebrow">Your journey at a glance</div><h3>Brain Health Journey</h3><p>Your progress updates as you explore each part of the platform. Nothing here is a diagnosis.</p></div><div class="ani-progress-ring"><strong id="ani-journey-percent">0%</strong><span>journey<br>started</span></div></div>
    <div class="ani-progress-track"><div id="ani-journey-progress" class="ani-progress-fill"></div></div>
@@ -1366,7 +1363,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <span class="learning-kicker">01 / Nourish the brain</span>
     <h1 class="learning-title" id="nutrition-learning-title">Food is more than fuel. It is part of your brain-health story.</h1>
     <p class="learning-copy">Explore everyday food choices, understand hidden sources of salt, and discover how balanced eating patterns support cardiovascular and overall health. Then complete a guided nutrition self-assessment shaped around familiar African foods and food practices.</p>
-    <div class="learning-actions"><button class="btn btn-gold" onclick="document.getElementById('nutrition-assessment-start').scrollIntoView({behavior:'smooth'})">🥗 Explore my nutrition profile</button><button class="btn btn-outline" onclick="document.getElementById('nutrition-learning-guide').open=true;document.getElementById('nutrition-learning-guide').scrollIntoView({behavior:'smooth'})">📚 Learn the essentials</button></div>
+    <div class="learning-actions"><button class="btn btn-gold" onclick="openSharedProfileSection('nutrition')">🥗 Complete my nutrition check-in</button><button class="btn btn-outline" onclick="document.getElementById('nutrition-learning-guide').open=true;document.getElementById('nutrition-learning-guide').scrollIntoView({behavior:'smooth'})">📚 Learn the essentials</button></div>
   </section>
   <div class="learn-grid">
     <article class="learn-card"><span class="learn-icon">🥬</span><h3>Build dietary variety</h3><p>Combine vegetables, fruits, legumes, whole grains and suitable protein sources. Local options can make balanced choices practical and culturally familiar.</p></article>
@@ -1540,7 +1537,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <span class="learning-kicker">02 / Understand the pressure around you</span>
     <h1 class="learning-title" id="stress-learning-title">Stress has many sources. Your story deserves more than one question.</h1>
     <p class="learning-copy">Stress can arise from personal, family, work and wider social circumstances. This African-context assessment explores eight domains that may shape daily wellbeing. Reflect at your own pace. You may skip an item that feels uncomfortable.</p>
-    <div class="learning-actions"><button class="btn btn-gold" onclick="document.getElementById('stress-assessment-start').scrollIntoView({behavior:'smooth'})">🧭 Begin my stress check-in</button><button class="btn btn-outline" onclick="document.getElementById('stress-learning-guide').open=true;document.getElementById('stress-learning-guide').scrollIntoView({behavior:'smooth'})">📖 Understand the eight domains</button></div>
+    <div class="learning-actions"><button class="btn btn-gold" onclick="openSharedProfileSection('stress')">🧭 Complete my stress check-in</button><button class="btn btn-outline" onclick="document.getElementById('stress-learning-guide').open=true;document.getElementById('stress-learning-guide').scrollIntoView({behavior:'smooth'})">📖 Understand the eight domains</button></div>
   </section>
   <div class="learn-grid">
     <article class="learn-card"><span class="learn-icon">🧠</span><h3>Notice your patterns</h3><p>Recognising recurring pressures can help you identify what support, boundaries or practical changes may be useful.</p></article>
@@ -4102,6 +4099,14 @@ function openANIProfile() {
  const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.add('open');
 }
 
+function openSharedProfileSection(section){
+ window._aniUnifiedJourneyActive=true;
+ openANIProfile();
+ const map={basic:'ani-profile-basic',nutrition:'ani-profile-nutrition-accordion',stress:'ani-profile-stress-accordion'};
+ const target=document.getElementById(map[section]||map.basic);
+ document.querySelectorAll('.ani-profile-accordion').forEach(el=>{el.open=el===target;});
+ if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'nearest'}),80);
+}
 function getNextANIJourneyPage(){return 'assessment-hub';}
 function startANIJourney(){
  window._aniUnifiedJourneyActive=true;
