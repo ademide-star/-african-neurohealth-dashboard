@@ -1273,17 +1273,17 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <h3>🥗 Your everyday food pattern</h3>
         <p class="section-intro-line" style="margin:0 0 1rem">Think about your usual routine rather than one unusual day. There are no perfect answers.</p>
         <div class="form-row">
-          <div class="fg"><label>Fruit Intake (servings/day)</label><input type="number" id="n-fruit" min="0" max="20" value="2"></div>
-          <div class="fg"><label>Vegetable Intake (servings/day)</label><input type="number" id="n-veg" min="0" max="20" value="3"></div>
+          <div class="fg"><label>Fruit Intake (servings/day)</label><input type="number" id="n-fruit" min="0" max="20" value="" required></div>
+          <div class="fg"><label>Vegetable Intake (servings/day)</label><input type="number" id="n-veg" min="0" max="20" value="" required></div>
         </div>
         <div class="fg"><label>How often do you eat vegetables?</label>
-          <select id="n-vegfreq"><option value="3">Daily</option><option value="2">4-6 times/week</option><option value="1">2-3 times/week</option><option value="0">Rarely/Never</option></select>
+          <select id="n-vegfreq" required><option value="" selected disabled>Choose frequency</option><option value="3">Daily</option><option value="2">4-6 times/week</option><option value="1">2-3 times/week</option><option value="0">Rarely/Never</option></select>
         </div>
-        <div class="fg"><label>Water Intake (litres/day)</label><input type="number" id="n-water" min="0" max="10" value="2" step="0.5"></div>
-        <div class="fg"><label>Whole Grains / Complex Carbs</label><select id="n-grain"><option value="2">Regular (daily)</option><option value="1">Occasional</option><option value="0">Rarely/Never</option></select></div>
-        <div class="fg"><label>Protein Sources</label><select id="n-protein"><option value="2">Lean (fish, beans, eggs daily)</option><option value="1">Moderate (mixed)</option><option value="0">Mostly red/processed meat</option></select></div>
-        <div class="fg"><label>Meal Frequency</label><select id="n-meals"><option value="2">3 balanced meals/day</option><option value="1">2 meals</option><option value="0">1 or irregular</option></select></div>
-        <div class="fg"><label>Sugary Drinks / Junk Food</label><select id="n-junk"><option value="2">Rarely/Never</option><option value="1">Weekly</option><option value="0">Daily</option></select></div>
+        <div class="fg"><label>Water Intake (litres/day)</label><input type="number" id="n-water" min="0" max="10" value="" step="0.5" required></div>
+        <div class="fg"><label>Whole Grains / Complex Carbs</label><select id="n-grain" required><option value="" selected disabled>Choose an answer</option><option value="2">Regular (daily)</option><option value="1">Occasional</option><option value="0">Rarely/Never</option></select></div>
+        <div class="fg"><label>Protein Sources</label><select id="n-protein" required><option value="" selected disabled>Choose an answer</option><option value="2">Lean (fish, beans, eggs daily)</option><option value="1">Moderate (mixed)</option><option value="0">Mostly red/processed meat</option></select></div>
+        <div class="fg"><label>Meal Frequency</label><select id="n-meals" required><option value="" selected disabled>Choose an answer</option><option value="2">3 balanced meals/day</option><option value="1">2 meals</option><option value="0">1 or irregular</option></select></div>
+        <div class="fg"><label>Sugary Drinks / Junk Food</label><select id="n-junk" required><option value="" selected disabled>Choose frequency</option><option value="2">Rarely/Never</option><option value="1">Weekly</option><option value="0">Daily</option></select></div>
       </div>
       <div class="asmt-section">
         <h3>&#x1F9C2; Find the hidden salt</h3>
@@ -1291,38 +1291,38 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 
         <div style="font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .5rem;">Part 1 &middot; Cooking &amp; Discretionary Salt</div>
         <div class="fg"><label>1. How often is table salt added to the family pot when cooking meals at home?</label>
-          <select id="salt-q1"><option value="0">Never</option><option value="1">Sometimes (only in certain dishes)</option><option value="2">Always / In almost every meal</option></select>
+          <select id="salt-q1" required><option value="" selected disabled>Choose an answer</option><option value="0">Never</option><option value="1">Sometimes (only in certain dishes)</option><option value="2">Always / In almost every meal</option></select>
         </div>
         <div class="fg"><label>2. Do you add raw table salt directly to your plate of food before eating?</label>
-          <select id="salt-q2"><option value="0">Never</option><option value="1">Rarely (only if the food tastes completely fresh)</option><option value="2">Frequently / Always (before even tasting the food)</option></select>
+          <select id="salt-q2" required><option value="" selected disabled>Choose an answer</option><option value="0">Never</option><option value="1">Rarely (only if the food tastes completely fresh)</option><option value="2">Frequently / Always (before even tasting the food)</option></select>
         </div>
         <div class="fg"><label>3. How many bouillon cubes (e.g., Maggi, Knorr, Royco) are typically added to a single family cooking pot?</label>
-          <select id="salt-q3"><option value="0">None / We do not use them</option><option value="1">1 to 2 cubes per pot</option><option value="3">3 or more cubes per pot</option></select>
+          <select id="salt-q3" required><option value="" selected disabled>Choose an answer</option><option value="0">None / We do not use them</option><option value="1">1 to 2 cubes per pot</option><option value="3">3 or more cubes per pot</option></select>
         </div>
 
         <div style="font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin:1.25rem 0 .5rem;">Part 2 &middot; Processed &amp; High-Sodium Local Foods</div>
         <div class="fg"><label>4. How often do you eat instant noodles (e.g., Indomie, Chikki) including the spice seasoning packet?</label>
-          <select id="salt-q4"><option value="0">Never or less than once a month</option><option value="1">1 to 2 times per week</option><option value="3">3 or more times per week</option></select>
+          <select id="salt-q4" required><option value="" selected disabled>Choose an answer</option><option value="0">Never or less than once a month</option><option value="1">1 to 2 times per week</option><option value="3">3 or more times per week</option></select>
         </div>
         <div class="fg"><label>5. How often do you eat salted/dried fish, stockfish (panla, eja kika), or dried meats (suya, kilishi)?</label>
-          <select id="salt-q5"><option value="0">Never or less than once a month</option><option value="1">1 to 2 times per week</option><option value="2">3 or more times per week</option></select>
+          <select id="salt-q5" required><option value="" selected disabled>Choose an answer</option><option value="0">Never or less than once a month</option><option value="1">1 to 2 times per week</option><option value="2">3 or more times per week</option></select>
         </div>
         <div class="fg"><label>6. How often do you eat commercial savory snacks (e.g., chin-chin, plantain chips, puff-puff, salted peanuts)?</label>
-          <select id="salt-q6"><option value="0">Never or less than once a month</option><option value="1">1 to 2 times per week</option><option value="2">3 or more times per week</option></select>
+          <select id="salt-q6" required><option value="" selected disabled>Choose an answer</option><option value="0">Never or less than once a month</option><option value="1">1 to 2 times per week</option><option value="2">3 or more times per week</option></select>
         </div>
         <div class="fg"><label>7. How often do you use traditional fermented condiments that contain added salt (e.g., commercial iru, dawadawa, ogiri)?</label>
-          <select id="salt-q7"><option value="0">Never / We use salt-free versions</option><option value="1">1 to 2 times per week</option><option value="2">3 or more times per week</option></select>
+          <select id="salt-q7" required><option value="" selected disabled>Choose an answer</option><option value="0">Never / We use salt-free versions</option><option value="1">1 to 2 times per week</option><option value="2">3 or more times per week</option></select>
         </div>
         <div class="fg"><label>8. How often do you eat meals prepared outside the home (e.g., from bukkas, local restaurants, or fast-food vendors)?</label>
-          <select id="salt-q8"><option value="0">Never / Rarely (mostly home-cooked meals)</option><option value="1">1 to 3 times per week</option><option value="2">4 or more times per week</option></select>
+          <select id="salt-q8" required><option value="" selected disabled>Choose an answer</option><option value="0">Never / Rarely (mostly home-cooked meals)</option><option value="1">1 to 3 times per week</option><option value="2">4 or more times per week</option></select>
         </div>
 
         <div style="font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin:1.25rem 0 .5rem;">Part 3 &middot; Consumer Knowledge &amp; Habits</div>
         <div class="fg"><label>9. When purchasing packaged or canned foods, how often do you read the nutritional label for sodium or salt content?</label>
-          <select id="salt-q9"><option value="2">Never / I do not look at labels</option><option value="1">Sometimes</option><option value="0">Always</option></select>
+          <select id="salt-q9" required><option value="" selected disabled>Choose an answer</option><option value="2">Never / I do not look at labels</option><option value="1">Sometimes</option><option value="0">Always</option></select>
         </div>
         <div class="fg"><label>10. How much salt do you personally think you consume on a daily basis?</label>
-          <select id="salt-q10"><option value="0">Too little / Just the right amount</option><option value="1">A bit too much</option><option value="2">Far too much</option></select>
+          <select id="salt-q10" required><option value="" selected disabled>Choose an answer</option><option value="0">Too little / Just the right amount</option><option value="1">A bit too much</option><option value="2">Far too much</option></select>
         </div>
       </div>
       <div class="asmt-section">
@@ -4537,6 +4537,16 @@ function computeSaltRiskScore() {
 }
 
 function runNutrition() {
+  const requiredNutritionFields = ['n-fruit','n-veg','n-vegfreq','n-water','n-grain','n-protein','n-meals','n-junk',
+    'salt-q1','salt-q2','salt-q3','salt-q4','salt-q5','salt-q6','salt-q7','salt-q8','salt-q9','salt-q10'];
+  const unansweredNutrition = requiredNutritionFields.filter(id => {
+    const field = document.getElementById(id);
+    return !field || field.value === '';
+  });
+  if (unansweredNutrition.length) {
+    toast('Please answer every nutrition and salt-habit question before continuing.');
+    return;
+  }
   if (!document.getElementById('nutrition-review-confirm')?.checked) {
     toast('Please review your answers and confirm before continuing.');
     return;
