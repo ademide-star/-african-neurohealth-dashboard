@@ -3602,6 +3602,7 @@ async function handleLogin() {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.detail || 'Login failed.');
+    if (currentANHIParticipantToken() && typeof logoutANHIParticipant === 'function') await logoutANHIParticipant();
     if (result.role === 'researcher' && result.must_change_password) {
       AUTH_TOKEN = result.access_token;
       sessionStorage.removeItem('anh_access_token');
