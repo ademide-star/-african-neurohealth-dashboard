@@ -1,0 +1,39 @@
+name: Validate ANHI dashboard scripts
+
+on:
+  push:
+    branches:
+      - feature/anhi-public-followup-return-flow
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Parse inline JavaScript
+        run: |
+          node <<'JS'
+          const fs = require('fs');
+          const vm = require('vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
+          let parsed = 0;
+          scripts.forEach((match, index) => {
+            const source = match[1].trim();
+            if (!source) return;
+            new vm.Script(source, { filename: 'inline-script-' + index + '.js' });
+            parsed += 1;
+          });
+          if (!parsed) throw new Error('No inline scripts were found.');
+          if (!html.includes('/public/followup/enrol')) throw new Error('Public follow-up enrolment call missing.');
+          if (!html.includes('/public/followup/visits')) throw new Error('Public follow-up visit call missing.');
+          if (!html.includes('resumeSavedPublicFollowup();')) throw new Error('Saved follow-up restoration is not called.');
+          if ((html.match(/class="public-followup-panel"/g) || []).length < 3) throw new Error('Follow-up controls are missing from one or more public pathways.');
+          console.log('Parsed ' + parsed + ' inline script block(s) and verified public follow-up integration.');
+          JS
