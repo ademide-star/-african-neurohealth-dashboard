@@ -423,6 +423,29 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 .multi-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .75rem;margin-top:.55rem;padding:.75rem;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.025)}
 .multi-check-grid label{display:flex;align-items:flex-start;gap:.45rem;font-weight:400!important;font-size:.82rem!important;line-height:1.4;color:var(--smoke)}
 .multi-check-grid input{margin-top:.15rem;accent-color:var(--mint);flex:0 0 auto}
+.journey-confirm{display:flex;align-items:flex-start;gap:.65rem;padding:.85rem 1rem;margin:1rem 0;border:1px solid rgba(198,166,70,.32);border-radius:11px;background:rgba(198,166,70,.065);color:var(--smoke);font-size:.82rem;line-height:1.55}
+.journey-confirm input{margin-top:.2rem;accent-color:var(--mint);flex:0 0 auto}
+.assessment-hub-hero{border:1px solid rgba(198,166,70,.28);border-radius:22px;padding:clamp(1.4rem,3vw,2.4rem);margin:1rem 0 1.6rem;background:radial-gradient(circle at 90% 12%,rgba(78,203,130,.15),transparent 35%),linear-gradient(135deg,rgba(198,166,70,.09),rgba(255,255,255,.02))}
+.assessment-hub-status{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(198,166,70,.18);color:#e2c36f;font-size:.78rem}
+.assessment-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.assessment-path-card{border:1px solid rgba(198,166,70,.25);border-radius:18px;padding:1.5rem;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.018))}
+.assessment-path-card h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin:.7rem 0}
+.assessment-path-card p{color:var(--mist);font-size:.87rem;line-height:1.7;min-height:5.2rem;margin-bottom:1.2rem}
+.assessment-path-icon{font-size:2.4rem;margin-bottom:.8rem}
+.assessment-hub-note{max-width:900px;margin:1.5rem auto 0;color:var(--mist);font-size:.8rem;line-height:1.7;border-left:3px solid var(--gold);padding:.7rem 1rem;background:rgba(198,166,70,.04)}
+.lifestyle-result-context{margin-top:1rem;padding:1.1rem;border:1px solid rgba(198,166,70,.26);border-radius:14px;background:linear-gradient(145deg,rgba(198,166,70,.07),rgba(255,255,255,.02))}
+.lifestyle-result-context h4{font-family:'Playfair Display',serif;color:var(--amber);font-size:1rem;margin-bottom:.8rem}
+.lifestyle-result-context p,.lifestyle-result-context li{color:var(--smoke);font-size:.78rem;line-height:1.65}
+.lifestyle-result-context ul{padding-left:1.1rem;margin:.35rem 0 .8rem}
+.lifestyle-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.9rem}
+.lifestyle-result-grid>div{padding:.8rem;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(0,0,0,.15)}
+.lifestyle-result-grid strong,.lifestyle-result-grid b,.lifestyle-result-grid small{display:block}
+.lifestyle-result-grid strong{font-size:.7rem;color:var(--mist);text-transform:uppercase;letter-spacing:.05em}
+.lifestyle-result-grid b{font-size:.92rem;color:#e2c36f;margin:.2rem 0}
+.lifestyle-result-grid small{font-size:.7rem;color:var(--mist)}
+.lifestyle-context-label{font-size:.69rem!important;text-transform:uppercase;letter-spacing:.06em;color:#e2c36f!important;margin:.7rem 0 .25rem}
+.lifestyle-model-note{border-top:1px solid rgba(255,255,255,.1);padding-top:.7rem;margin-top:.9rem;color:#b9c3bc!important;font-size:.7rem!important}
+@media(max-width:700px){.assessment-hub-grid,.lifestyle-result-grid{grid-template-columns:1fr}.assessment-path-card p{min-height:0}}
 @media(max-width:560px){.multi-check-grid{grid-template-columns:1fr}}
 
 </style>
@@ -451,6 +474,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <div class="nav-brand-text">African <em>NeuroHealth</em><br><span data-i18n="navSubtitle">Intelligence</span></div>
   </div>
   <ul class="nav-links">
+    <li><a onclick="showPage('journey')">My health journey</a></li>
+    <li><a onclick="showPage('assessment-hub')">Stroke &amp; cognitive health</a></li>
     <li><a onclick="gotoSection('brain-games')">Brain games</a></li>
     <li><a onclick="gotoSection('brain-health-tips')">Health tips</a></li>
     <li><a onclick="gotoSection('neuromap')">NeuroMap</a></li>
@@ -696,8 +721,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
  <section class="ani-intro-panel" aria-labelledby="ani-intro-title">
   <div class="ani-eyebrow">NEUROMATRIX BIOSYSTEMS · AFRICAN NEUROHEALTH RESEARCH</div>
   <h1 id="ani-intro-title">AI-Powered Brain Health Screening,<br><span style="color:#d9bc67">Built for African Communities</span></h1>
-  <p>The <strong>African NeuroHealth Dashboard</strong> is a free, AI-driven platform that predicts your risk of stroke and dementia in minutes. Our machine learning models — externally validated on an independent African cohort — combine biomedical measurements, lifestyle habits, environmental exposures, and cognitive testing to give you a personalised risk score with clear, actionable next steps.</p>
-  <p>Beyond risk prediction, the platform includes a nutrition tracker, a stress assessment built around African stress domains, a memory recall game, and an instant PDF report generated in your language — English, Yorùbá, Hausa, Igbo, French, Arabic, or Swahili. No login is required to get started.</p>
+  <p>The <strong>African NeuroHealth Intelligence platform</strong> brings together community-facing stroke and cognitive-health screening, nutrition and stress check-ins, brain-health education and follow-up tools. Its existing machine-learning models use selected clinical, demographic and lifestyle inputs to generate screening outputs that can support awareness and conversations with health professionals.</p>
+  <p>Before opening either brain-health pathway, every visitor completes the shared nutrition and stress check-ins. Their responses are carried into the assessment experience and displayed alongside the results. These tools are for screening and health awareness, not diagnosis or a replacement for clinical assessment. Model performance and suitability must continue to be evaluated across diverse African settings.</p>
   <p>For researchers, the same platform doubles as live research infrastructure: upload and export datasets, visualise stroke and dementia hotspots across Africa on NeuroMap, and browse a documented ethnobotanical database of herbal remedies — all built on real field data collected through community assessments.</p>
   <div class="ani-intro-meta"><span><strong>Developed by:</strong> Adebimpe-John Omolola E</span><span><strong>Principal Investigator:</strong> Prof. Mayowa Owolabi</span><span><strong>Collaborative Program:</strong> GRASP / NIH / DSI Collaborative Program</span></div>
  </section>
@@ -979,6 +1004,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <div id="stroke-risk-factors"></div>
         <div id="stroke-recommendations" style="margin-top:.75rem;"></div>
         <div id="stroke-extra-details" style="margin-top:.75rem;"></div>
+        <div id="stroke-lifestyle-context" class="lifestyle-result-context" aria-live="polite"></div>
         <button class="btn btn-green btn-full btn-sm" style="margin-top:1rem;" onclick="doStrokePDF()">&#x1F4C4; Download PDF Report</button>
       </div>
       <div id="stroke-placeholder" class="result-card" style="text-align:center;padding:2.5rem 1.5rem;">
@@ -991,7 +1017,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 </div>
 </div>
 
-<div id="ani-nav-nutrition" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('stress')">← Back: Stress</button><div style="color:var(--mist);font-size:.8rem;">Stage 4 of 5 · Stroke</div><button class="btn btn-gold" onclick="showPage('dementia')">Next: Dementia Assessment →</button></div>
+<div id="ani-nav-nutrition" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('assessment-hub')">← Back to pathways</button><div style="color:var(--mist);font-size:.8rem;">Stroke Health pathway</div><button class="btn btn-gold" onclick="showPage('assessment-hub')">Other assessment →</button></div>
 <!-- DEMENTIA PAGE -->
 <div id="page-dementia" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
   <div class="access-note public-data-note" style="border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;margin:.5rem 0 1.25rem;"><strong>Privacy note:</strong> You can use this assessment without an account. Selected assessment responses, model outputs and some demographic or broad location fields you provide may be stored in the application database for service analytics and privacy-protected aggregate summaries. These records are stored without your name, contact details, account ID, research ID or precise street address. They are separate from the protocol-gated research dataset, and individual records are not public. Researcher access to approved secondary research data is separately controlled.</div>
@@ -1190,6 +1216,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <div id="dementia-risk-factors"></div>
         <div id="dementia-recommendations" style="margin-top:.75rem;"></div>
         <div id="dementia-mmse-box" style="margin-top:.75rem;"></div>
+        <div id="dementia-lifestyle-context" class="lifestyle-result-context" aria-live="polite"></div>
         <button class="btn btn-green btn-full btn-sm" style="margin-top:1rem;" onclick="doDementiaPDF()">&#x1F4C4; Download PDF Report</button>
       </div>
       <div id="dementia-placeholder" class="result-card" style="text-align:center;padding:2.5rem 1.5rem;">
@@ -1202,7 +1229,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 </div>
 </div>
 
-<div id="ani-nav-stress" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('stroke')">← Back: Stroke</button><div style="color:var(--mist);font-size:.8rem;">Stage 5 of 5 · Dementia</div><button class="btn btn-gold" onclick="showPage('home')">Finish journey ✓</button></div>
+<div id="ani-nav-stress" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('assessment-hub')">← Back to pathways</button><div style="color:var(--mist);font-size:.8rem;">Cognitive Health pathway</div><button class="btn btn-gold" onclick="showPage('assessment-hub')">Other assessment →</button></div>
 <!-- NUTRITION PAGE -->
 <div id="page-nutrition" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
   <div class="access-note public-data-note" style="border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;margin:.5rem 0 1.25rem;"><strong>Privacy note:</strong> You can use this assessment without an account. Selected assessment responses, model outputs and some demographic or broad location fields you provide may be stored in the application database for service analytics and privacy-protected aggregate summaries. These records are stored without your name, contact details, account ID, research ID or precise street address. They are separate from the protocol-gated research dataset, and individual records are not public. Researcher access to approved secondary research data is separately controlled.</div>
@@ -1348,6 +1375,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         </div>
       </div>
       <div class="assessment-note">This tool summarises the answers you provide. It does not diagnose nutritional deficiency, estimate an individual's clinical sodium intake, or replace advice from a dietitian or clinician.</div>
+      <label class="journey-confirm"><input type="checkbox" id="nutrition-review-confirm"> <span>I have reviewed these questions and the answers reflect my usual food and salt habits.</span></label>
       <button class="btn btn-gold btn-full" style="font-size:1rem;padding:16px;" onclick="runNutrition()">&#x1F957; Generate my nutrition insights</button>
     </div>
     <div style="position:sticky;top:88px;">
@@ -1375,7 +1403,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 </div>
 </div>
 
-<div id="ani-nav-stroke" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('journey')">← Back to journey</button><div style="color:var(--mist);font-size:.8rem;">Stage 2 of 5 · Nutrition</div><button class="btn btn-gold" onclick="showPage('stress')">Next: Stress Intelligence →</button></div>
+<div id="ani-nav-stroke" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('journey')">← Back to journey</button><div style="color:var(--mist);font-size:.8rem;">Required step 1 of 2 · Nutrition</div><button class="btn btn-gold" onclick="showPage('stress')">Next: Stress Check-in →</button></div>
 <!-- STRESS PAGE -->
 <div id="page-stress" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
   <div class="access-note public-data-note" style="border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;margin:.5rem 0 1.25rem;"><strong>Privacy note:</strong> You can use this assessment without an account. Selected assessment responses, model outputs and some demographic or broad location fields you provide may be stored in the application database for service analytics and privacy-protected aggregate summaries. These records are stored without your name, contact details, account ID, research ID or precise street address. They are separate from the protocol-gated research dataset, and individual records are not public. Researcher access to approved secondary research data is separately controlled.</div>
@@ -1432,6 +1460,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <div class="fg"><label>Spiritual / religious conflicts: <span id="st-spir-v" style="color:var(--gold);font-weight:700;">2</span> / 4</label><input type="range" id="st-spir" min="0" max="4" value="2" oninput="document.getElementById('st-spir-v').textContent=this.value"></div>
       </div>
       <div class="assessment-note">You are in control of what you share. If answering raises distress, pause and seek support from someone you trust or a qualified professional. If you feel in immediate danger, contact local emergency services.</div>
+      <label class="journey-confirm"><input type="checkbox" id="stress-review-confirm"> <span>I have reviewed all eight domains and the ratings reflect how much these pressures have affected me recently.</span></label>
       <button class="btn btn-gold btn-full" style="font-size:1rem;padding:16px;" onclick="runStress()">&#x1F60C; Generate my stress profile</button>
     </div>
     <div style="position:sticky;top:88px;">
@@ -1455,7 +1484,38 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 </div>
 </div>
 
-<div id="ani-nav-dementia" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('nutrition')">← Back: Nutrition</button><div style="color:var(--mist);font-size:.8rem;">Stage 3 of 5 · Stress</div><button class="btn btn-gold" onclick="showPage('stroke')">Next: Stroke Assessment →</button></div>
+<div id="ani-nav-dementia" class="ani-stage-nav" style="max-width:1100px;margin:2rem auto 0;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;"><button class="btn btn-outline" onclick="showPage('nutrition')">← Back: Nutrition</button><div style="color:var(--mist);font-size:.8rem;">Required step 2 of 2 · Stress</div><button class="btn btn-gold" onclick="showPage('assessment-hub')">Choose an assessment →</button></div>
+
+<!-- ASSESSMENT CHOICE HUB -->
+<div id="page-assessment-hub" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
+ <div class="wrap">
+  <button class="back-btn" onclick="showPage('stress')">← Back to stress check-in</button>
+  <section class="assessment-hub-hero">
+   <span class="learning-kicker">YOUR BRAIN-HEALTH PATHWAYS</span>
+   <h1 class="learning-title">Your shared lifestyle check-ins are complete.</h1>
+   <p class="learning-copy">Choose the pathway you want to explore. You may complete one assessment now and return for the other later. Your nutrition and stress profile will accompany both pathways.</p>
+   <div class="assessment-hub-status" id="assessment-hub-status" aria-live="polite"></div>
+  </section>
+  <div class="assessment-hub-grid">
+   <article class="assessment-path-card">
+    <div class="assessment-path-icon">🩺</div>
+    <span class="tag tag-gold">Pathway 01</span>
+    <h2>Stroke Health</h2>
+    <p>Review vascular and clinical factors, including blood pressure, glucose, relevant history, lifestyle patterns and the stress band from your shared check-in.</p>
+    <button class="btn btn-gold btn-full" type="button" onclick="showPage('stroke')">Continue to Stroke Health →</button>
+   </article>
+   <article class="assessment-path-card">
+    <div class="assessment-path-icon">🧠</div>
+    <span class="tag tag-green">Pathway 02</span>
+    <h2>Cognitive Health</h2>
+    <p>Explore memory and thinking concerns, relevant health history and the existing cognitive screening output, with your nutrition and stress profile shown alongside.</p>
+    <button class="btn btn-gold btn-full" type="button" onclick="showPage('dementia')">Continue to Cognitive Health →</button>
+   </article>
+  </div>
+  <p class="assessment-hub-note">You can complete both pathways. If you have sudden facial drooping, arm weakness, speech difficulty or another possible stroke emergency, do not wait to finish a questionnaire. Seek emergency medical care immediately.</p>
+ </div>
+</div>
+
 <!-- PAIN-STROKE STUDY PAGE -->
 <div id="page-painstudy" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
 <div class="wrap">
@@ -3253,6 +3313,41 @@ function logoutSession() {
 ══════════════════════════════════════════════ */
 // appState defined above
 
+function ensureLifestylePrerequisites() {
+  if (!window._lastNutrition) {
+    toast('Please complete the required Nutrition Check-in first.');
+    showPage('nutrition');
+    return false;
+  }
+  if (!window._lastStress) {
+    toast('Please complete the required Stress Check-in next.');
+    showPage('stress');
+    return false;
+  }
+  return true;
+}
+
+function syncLifestyleProfileToAssessments() {
+  const nutrition = window._lastNutrition;
+  const stress = window._lastStress;
+  if (stress) {
+    const stressField = document.getElementById('s-stress');
+    if (stressField) {
+      stressField.value = String(stress.modelStressLevel);
+      stressField.disabled = true;
+      stressField.title = 'Mapped from the required shared stress check-in.';
+    }
+  }
+  if (nutrition) {
+    const saltField = document.getElementById('s-salt');
+    if (saltField) {
+      saltField.value = nutrition.saltModelCategory;
+      saltField.disabled = true;
+      saltField.title = 'Mapped from the required detailed salt-habit check-in.';
+    }
+  }
+}
+
 function showPage(id) {
   const researcherPages = new Set(['researcher']);
   const adminPages = new Set(['admin']);
@@ -3263,14 +3358,19 @@ function showPage(id) {
   // Public assessments do not require research enrolment. The backend stores them
   // in a separate anonymous application table; secondary research access remains gated.
   if (restrictedPages.has(id) && !SESSION.researcher && !SESSION.admin) { openLoginModal('researcher'); return; }
+  if (['assessment-hub','stroke','dementia'].includes(id)) {
+    if (!window._lastNutrition) { toast('Nutrition is the first required check-in.'); id = 'nutrition'; }
+    else if (!window._lastStress) { toast('Please complete the required Stress Check-in.'); id = 'stress'; }
+  }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const pg = document.getElementById('page-' + id);
   if (pg) pg.classList.add('active');
   appState.page = id;
-  if (id === 'stroke' || id === 'dementia') { const p=window.ANI_PROFILE; if(p && p.demographics && p.demographics.age) { syncANILocationToAssessments(); const vals=[['s-age',p.demographics.age],['d-age',p.demographics.age],['s-gender',p.demographics.sex],['d-gender',p.demographics.sex],['s-height',p.bodyMeasurements.height],['d-height',p.bodyMeasurements.height],['s-weight',p.bodyMeasurements.weight],['d-weight',p.bodyMeasurements.weight],['s-blood',p.demographics.bloodGroup],['d-blood',p.demographics.bloodGroup],['s-geno',p.demographics.genotype],['d-geno',p.demographics.genotype],['d-edu',p.education]]; vals.forEach(([field,value])=>setANIField(field,value)); ['s','d'].forEach(calcBMI); } }
+  if (id === 'stroke' || id === 'dementia') { const p=window.ANI_PROFILE; if(p && p.demographics && p.demographics.age) { syncANILocationToAssessments(); const vals=[['s-age',p.demographics.age],['d-age',p.demographics.age],['s-gender',p.demographics.sex],['d-gender',p.demographics.sex],['s-height',p.bodyMeasurements.height],['d-height',p.bodyMeasurements.height],['s-weight',p.bodyMeasurements.weight],['d-weight',p.bodyMeasurements.weight],['s-blood',p.demographics.bloodGroup],['d-blood',p.demographics.bloodGroup],['s-geno',p.demographics.genotype],['d-geno',p.demographics.genotype],['d-edu',p.education]]; vals.forEach(([field,value])=>setANIField(field,value)); ['s','d'].forEach(calcBMI); } syncLifestyleProfileToAssessments(); }
   window.scrollTo(0, 0);
   if (id === 'home') { applyAccessView(); updateANIJourney(); setTimeout(initHomeCharts, 300); }
   if (id === 'journey') { updateANIJourney(); }
+  if (id === 'assessment-hub') { updateAssessmentHub(); }
   if (id === 'researcher') { refreshFieldStatus(); setTimeout(loadResearcherChart, 300); runCounters(document.getElementById('page-researcher')); loadLiveStats(); refreshResearchDataSummary(); }
   if (id === 'admin' && SESSION.admin) { loadAccessRequests(); }
   if (id === 'herbs') { loadHerbGallery(); }
@@ -3846,10 +3946,15 @@ function openANIProfile() {
  const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.add('open');
 }
 
+function getNextANIJourneyPage(){
+ if(!window._lastNutrition) return 'nutrition';
+ if(!window._lastStress) return 'stress';
+ return 'assessment-hub';
+}
 function startANIJourney(){
  const p=window.ANI_PROFILE;
  if(!(p&&p.demographics&&p.demographics.age&&p.demographics.sex)){window._aniContinueAfterProfile=true;openANIProfile();return;}
- showPage('nutrition');
+ showPage(getNextANIJourneyPage());
 }
 function closeANIProfile(){const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.remove('open')}
 function setANIField(id,value){const el=document.getElementById(id);if(!el||value===undefined||value===null||value==='')return;el.value=String(value);el.readOnly=el.tagName==='INPUT'&&el.type!=='hidden';if(el.tagName==='SELECT')el.disabled=true;el.title='Managed through the shared health profile';el.setAttribute('aria-label',(el.getAttribute('aria-label')||el.previousElementSibling?.textContent||id)+' (from shared health profile)')}
@@ -3877,7 +3982,7 @@ function saveANIProfile(){
  [['s-age',age],['d-age',age],['s-gender',sex],['d-gender',sex],['s-height',height],['d-height',height],['s-weight',weight],['d-weight',weight],['s-blood',blood],['d-blood',blood],['s-geno',genotype],['d-geno',genotype],['d-edu',education]].forEach(([id,v])=>setANIField(id,v));
  ['s','d'].forEach(calcBMI);syncANILocationToAssessments();
  const status=document.getElementById('ani-profile-status');if(status)status.textContent='Shared profile saved for this active session and applied to both assessment pathways.';
- toast('Shared health profile saved and applied to both assessments.');updateANIJourney();closeANIProfile();if(window._aniContinueAfterProfile){window._aniContinueAfterProfile=false;showPage('nutrition');}
+ toast('Shared health profile saved and applied to both assessments.');updateANIJourney();closeANIProfile();if(window._aniContinueAfterProfile){window._aniContinueAfterProfile=false;showPage(getNextANIJourneyPage());}
 }
 
 /* ══════════════════════════════════════════════
@@ -3930,6 +4035,7 @@ function gv(id, fallback) {
    STROKE ASSESSMENT
 ══════════════════════════════════════════════ */
 function runStrokeAssessment() {
+  if (!ensureLifestylePrerequisites()) return;
   const age    = parseFloat(document.getElementById('s-age').value) || 0;
   const gender = document.getElementById('s-gender').value;
   if (!age || !gender) { toast('⚠️ Please enter Age and Gender to continue.'); return; }
@@ -3944,12 +4050,14 @@ function runStrokeAssessment() {
   const height   = parseFloat(document.getElementById('s-height').value) || 170;
   const weight   = parseFloat(document.getElementById('s-weight').value) || 70;
   const smoke    = document.getElementById('s-smoke').value || 'Never smoked';
-  const stress   = parseInt(document.getElementById('s-stress').value) || 0;
+  const stressData = window._lastStress;
+  const stress   = stressData ? stressData.modelStressLevel : (parseInt(document.getElementById('s-stress').value) || 0);
   const ptsd     = document.getElementById('s-ptsd').value === 'Yes' ? 1 : 0;
   const dep      = document.getElementById('s-dep').value || 'None';
   const depNum   = dep === 'Severe' ? 3 : dep === 'Moderate' ? 2 : dep === 'Mild' ? 1 : 0;
   const sleep    = parseFloat(document.getElementById('s-sleep').value) || 7;
-  const salt     = document.getElementById('s-salt').value || 'None';
+  const nutritionData    = window._lastNutrition || null;
+  const salt     = nutritionData ? nutritionData.saltModelCategory : (document.getElementById('s-salt').value || 'None');
   const htntx    = document.getElementById('s-htntx').value || 'None';
   const noiseSelected = Array.from(document.querySelectorAll('.s-noise-option:checked')).map(el => el.value);
   const noise = noiseSelected.length ? noiseSelected[0] : 'None';
@@ -3967,8 +4075,8 @@ function runStrokeAssessment() {
   const region   = document.getElementById('stroke-region').value || '';
   const ethnicity= document.getElementById('stroke-ethnicity').value || '';
 
-  // Pull in Nutrition Tracker results (including the detailed Salt Intake score) if completed
-  const nutritionData    = window._lastNutrition || null;
+  // Composite nutrition scores are retained for reporting; the trained model
+  // receives the matching food-pattern and salt-category fields below.
   const nutritionScore   = nutritionData ? nutritionData.total : null;     // out of 13
   const saltRiskScore    = nutritionData ? nutritionData.saltTotal : null; // out of 22
 
@@ -4001,6 +4109,10 @@ function runStrokeAssessment() {
     chronic_pain_None:             1,
     nutritional_score: nutritionScore,
     salt_risk_score: saltRiskScore,
+    nutritional_lifestyle_Fast_Foods: nutritionData?.lifestyleSelections?.includes('Fast Foods') ? 1 : 0,
+    nutritional_lifestyle_Homemade_Food: nutritionData?.lifestyleSelections?.includes('Homemade Food') ? 1 : 0,
+    nutritional_lifestyle_Junk_Food: nutritionData?.lifestyleSelections?.includes('Junk Food') ? 1 : 0,
+    nutritional_lifestyle_Local_Bukka: nutritionData?.lifestyleSelections?.includes('Local Street Food') ? 1 : 0,
     noise_sources_selected: noiseSelected,
     dietary_patterns_selected: dietaryPatterns,
     country, province, region, ethnicity
@@ -4013,6 +4125,7 @@ function runStrokeAssessment() {
   document.getElementById('stroke-risk-badge').className = 'risk-badge risk-medium';
   document.getElementById('stroke-risk-factors').innerHTML = '<p style="color:var(--mist);text-align:center;padding:1rem;">⏳ Calling published AI model...</p>';
   document.getElementById('stroke-recommendations').innerHTML = '';
+  document.getElementById('stroke-lifestyle-context').innerHTML = buildLifestyleContextHTML('stroke');
 
   toast('🤖 Sending data to your published AI model...');
 
@@ -4169,6 +4282,7 @@ function estimateCulturalMMSE(age) {
 }
 
 function runDementiaAssessment() {
+  if (!ensureLifestylePrerequisites()) return;
   const age = parseInt(document.getElementById('d-age').value) || 0;
   if (!age) { toast('⚠️ Please enter Age to continue.'); return; }
 
@@ -4214,6 +4328,7 @@ function runDementiaAssessment() {
 
   // Pull in Nutrition Tracker results (including the detailed Salt Intake score) if completed
   const nutritionData  = window._lastNutrition || null;
+  const stressData = window._lastStress || null;
   const nutritionScore = nutritionData ? nutritionData.total : null;     // out of 13
   const saltRiskScore  = nutritionData ? nutritionData.saltTotal : null; // out of 22
 
@@ -4259,7 +4374,8 @@ function runDementiaAssessment() {
     PollutionCategoryHigh: pollHigh,
     country_name: country, province_name: province,
     region_name: region, ethnicity_name: ethnicity,
-    NutritionalScore: nutritionScore, SaltRiskScore: saltRiskScore
+    NutritionalScore: nutritionScore, SaltRiskScore: saltRiskScore,
+    CustomStressScore: stressData ? stressData.total : stress
   };
 
   // Show loading
@@ -4268,6 +4384,7 @@ function runDementiaAssessment() {
   document.getElementById('dementia-risk-badge').textContent = 'Running AI Model...';
   document.getElementById('dementia-risk-badge').className = 'risk-badge risk-medium';
   document.getElementById('dementia-risk-factors').innerHTML = '<p style="color:var(--mist);text-align:center;padding:1rem;">⏳ Calling published AI model...</p>';
+  document.getElementById('dementia-lifestyle-context').innerHTML = buildLifestyleContextHTML('cognitive');
 
   toast('🤖 Sending data to your published dementia model...');
 
@@ -4419,6 +4536,10 @@ function computeSaltRiskScore() {
 }
 
 function runNutrition() {
+  if (!document.getElementById('nutrition-review-confirm')?.checked) {
+    toast('Please review your answers and confirm before continuing.');
+    return;
+  }
   const fruit   = parseInt(gv('n-fruit','0'))  || 0;
   const veg     = parseInt(gv('n-veg','0'))    || 0;
   const water   = parseFloat(gv('n-water','0'))|| 0;
@@ -4436,7 +4557,8 @@ function runNutrition() {
   const lifestyleChecks = [...document.querySelectorAll('.life-cb')];
   const lifestylePos = lifestyleChecks.filter(c => c.checked && c.dataset.positive).length;
   const lifestyleNeg = lifestyleChecks.filter(c => c.checked && c.dataset.negative).length;
-  const lifestyleList = lifestyleChecks.filter(c => c.checked).map(c => c.value).join(', ');
+  const lifestyleSelections = lifestyleChecks.filter(c => c.checked).map(c => c.value);
+  const lifestyleList = lifestyleSelections.join(', ');
 
   let total = grain + protein + meals + salt + junk + vegfreq;
   if (fruit + veg >= 7) total += 3; else if (fruit + veg >= 4) total += 2; else if (fruit + veg >= 2) total += 1;
@@ -4490,8 +4612,10 @@ function runNutrition() {
     assessment_date: new Date().toISOString().split('T')[0]
   });
 
-  window._lastNutrition = { total, pct, level, suppChecks, herbChecks, lifestyleList, advice, fruit, veg, water,
-    saltTotal: saltRisk.total, saltCategory: saltRisk.category, saltTag: saltRisk.tag };
+  const saltModelCategory = saltRisk.total <= 7 ? 'Little' : saltRisk.total <= 14 ? 'Moderate' : 'High';
+  window._lastNutrition = { total, pct, level, suppChecks, herbChecks, lifestyleList, lifestyleSelections, advice, fruit, veg, water,
+    saltTotal: saltRisk.total, saltCategory: saltRisk.category, saltTag: saltRisk.tag, saltModelCategory,
+    responses: { vegfreq, grain, protein, meals, junk } };
   updateANIJourney();
   toast('Nutrition score: ' + total + '/13 — ' + level + ' | Salt risk: ' + saltRisk.total + '/22 — ' + saltRisk.category);
 }
@@ -4500,6 +4624,10 @@ function runNutrition() {
    STRESS ASSESSMENT
 ══════════════════════════════════════════════ */
 function runStress() {
+  if (!document.getElementById('stress-review-confirm')?.checked) {
+    toast('Please review all eight domains and confirm before continuing.');
+    return;
+  }
   const fin  = parseInt(gv('st-fin','0'))  || 0;
   const fam  = parseInt(gv('st-fam','0'))  || 0;
   const work = parseInt(gv('st-work','0')) || 0;
@@ -4552,7 +4680,10 @@ function runStress() {
     total_score:total, stress_level:cat?cat.textContent:'',
     assessment_date: new Date().toISOString().split('T')[0]
   });
-  window._lastStress = { total, pct, advice, category: cat ? cat.textContent : '' };
+  const category = cat ? cat.textContent : '';
+  const modelStressLevel = total <= 12 ? 0 : total <= 20 ? 1 : total <= 28 ? 2 : 3;
+  window._lastStress = { total, pct, advice, category, modelStressLevel,
+    domains: { financial: fin, family: fam, work, communitySafety: safe, caregiving: care, migration: mig, familyExpectations: trad, spiritual: spir } };
   updateANIJourney();
   toast('Stress Score: ' + total + '/32');
 }
@@ -4560,6 +4691,45 @@ function runStress() {
 /* ══════════════════════════════════════════════
    ANI LEARNING LAB INTERACTIONS
 ══════════════════════════════════════════════ */
+function updateAssessmentHub() {
+  const n = window._lastNutrition, st = window._lastStress;
+  const el = document.getElementById('assessment-hub-status');
+  if (!el) return;
+  if (!n || !st) {
+    el.textContent = 'Complete both shared check-ins before continuing.';
+    return;
+  }
+  el.innerHTML = '<span>✓ Nutrition: ' + n.level + ' (' + n.total + '/13)</span><span>✓ Salt habits: ' + n.saltCategory + ' (' + n.saltTotal + '/22)</span><span>✓ Stress: ' + st.category + ' (' + st.total + '/32)</span>';
+}
+
+function buildLifestyleContextHTML(moduleType) {
+  const n = window._lastNutrition, st = window._lastStress;
+  if (!n || !st) return '<p>Please complete the shared Nutrition and Stress check-ins before using this assessment.</p>';
+  const selections = (n.lifestyleSelections || []).filter(Boolean);
+  const domainNames = { financial: 'Financial', family: 'Family / relationships', work: 'Work / employment', communitySafety: 'Community safety', caregiving: 'Caregiving', migration: 'Migration / displacement', familyExpectations: 'Family expectations', spiritual: 'Spiritual / religious' };
+  const domains = Object.entries(st.domains || {}).sort((a,b) => b[1] - a[1]).slice(0,3);
+  const topDomains = domains.map(([k,v]) => '<li>' + (domainNames[k] || k) + ': ' + v + '/4</li>').join('');
+  const advice = [];
+  if (n.total < 8) advice.push('Consider one affordable way to increase dietary variety, fibre-rich foods or fruit and vegetables.');
+  if (n.saltTotal > 14) advice.push('Review frequent sources of sodium such as seasoning cubes, packaged foods and added table salt.');
+  else if (n.saltTotal > 7) advice.push('Keep an eye on sodium from seasonings, sauces and foods prepared outside the home.');
+  if (st.total > 20) advice.push('Your reported pressures are relatively high. Consider a practical support step and speak with a qualified professional if the strain is affecting daily life.');
+  else if (st.total > 12) advice.push('Consider which pressure domain could be eased with a realistic support step.');
+  if (!advice.length) advice.push('Continue the habits and support routines that are working for you.');
+  const modelNote = moduleType === 'stroke'
+    ? 'The existing Stroke model receives the mapped 0–3 stress band and the selected food-pattern indicators that match its trained input fields. The nutrition and salt composite scores remain descriptive context; this does not change the model architecture.'
+    : 'The existing Cognitive/Dementia model does not currently use this separate nutrition score or the eight-domain stress score to calculate its probability. They are shown here as additional context and to guide discussion and next steps.';
+  return '<section><h4>Shared Lifestyle Profile</h4>' +
+    '<div class="lifestyle-result-grid">' +
+    '<div><strong>Nutrition profile</strong><b>' + n.level + ' · ' + n.total + '/13</b><small>Salt habits: ' + n.saltCategory + ' · ' + n.saltTotal + '/22</small></div>' +
+    '<div><strong>Stress profile</strong><b>' + st.category + '</b><small>Reported pressure score: ' + st.total + '/32</small></div>' +
+    '</div>' +
+    '<p class="lifestyle-context-label">Food patterns selected</p><p>' + (selections.length ? selections.join(', ') : 'No additional pattern selected') + '</p>' +
+    '<p class="lifestyle-context-label">Highest reported pressure domains</p><ul>' + (topDomains || '<li>No domain detail available</li>') + '</ul>' +
+    '<p class="lifestyle-context-label">Practical points to consider</p><ul>' + advice.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+    '<p class="lifestyle-model-note">' + modelNote + '</p></section>';
+}
+
 function buildPlateFeedback(){
   const veg=gv('plate-veg','ugu / efo and tomato'), staple=gv('plate-staple','brown rice or ofada rice'), protein=gv('plate-protein','beans or moi-moi');
   const notes=[];
