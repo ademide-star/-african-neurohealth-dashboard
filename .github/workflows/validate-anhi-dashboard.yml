@@ -43,5 +43,11 @@ jobs:
           if (!html.includes('nutrition-review-confirm') || !html.includes('stress-review-confirm')) throw new Error('Nutrition and stress completion confirmations are missing.');
           if (!html.includes('function buildLifestyleContextHTML(moduleType)')) throw new Error('Shared lifestyle result summary is missing.');
           if (!html.includes('nutritional_lifestyle_Fast_Foods') || !html.includes('nutritional_lifestyle_Local_Bukka')) throw new Error('Supported Stroke nutrition inputs are missing.');
-          console.log('Parsed ' + parsed + ' inline script block(s) and verified follow-up plus required lifestyle-gate integration.');
+          if (!html.includes('id="stroke-module-title"') || !html.includes('id="cognitive-module-title"')) throw new Error('Redesigned assessment module heroes are missing.');
+          if (!html.includes('id="stroke-section-medical"') || !html.includes('id="cognitive-section-memory"')) throw new Error('Assessment section navigation anchors are missing.');
+          if (!html.includes('MRI is not required to begin this screening.')) throw new Error('MRI-optional screening guidance is missing.');
+          if (!html.includes('Stroke emergency?')) throw new Error('Stroke emergency guidance is missing.');
+          if (!html.includes('function renderModuleLifestyleSnapshot(moduleId)')) throw new Error('Shared lifestyle snapshot is missing.');
+          if (!html.includes("fetch(API_BASE + '/predict/stroke'") || !html.includes("fetch(API_BASE + '/predict/dementia'")) throw new Error('Existing model API routes are missing.');
+          console.log('Parsed ' + parsed + ' inline script block(s) and verified lifestyle gates, module redesign, follow-up and model route integration.');
           JS
