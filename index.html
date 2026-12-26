@@ -565,7 +565,6 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     <button class="btn btn-outline btn-sm" id="nav-btn-logout" onclick="logoutSession()" style="display:none;">Sign out</button>
     <a href="https://neuromatrixbiosystems.com" target="_blank" class="btn btn-outline btn-sm" style="font-size:.75rem;padding:6px 14px;">NeuroMatrix ↗</a>
     <button class="btn btn-outline btn-sm" onclick="showPage('herbs')">🌿 Herbal Remedies</button>
-    <button class="btn btn-outline btn-sm" onclick="showPage('painstudy')">🩹 Pain Profile</button>
   </div></nav>
 
 <!-- ══ PAGE HOME ══ -->
@@ -1639,165 +1638,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
  </div>
 </div>
 
-<!-- PAIN-STROKE STUDY PAGE -->
-<div id="page-painstudy" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
-<div class="wrap">
-  <button class="back-btn" onclick="showPage('journey')">&#8592; Back to shared profile</button>
-  <span class="section-label">// Personal Health Profile</span>
-  <h2 class="section-title" style="margin-bottom:.5rem;">🩹 Pain Profile &amp; Relief History</h2>
-  <p style="color:var(--mist);font-size:.88rem;max-width:680px;margin-bottom:2rem;line-height:1.7;">
-    Record the kinds of pain experienced, when they began, where they occur and the medicines,
-    herbal preparations or other approaches used for relief. Select every option that applies.
-    This is a health-information profile, not a diagnosis.
-  </p>
-
-  <div class="assess-grid">
-    <div>
-      <div class="asmt-section">
-        <h3>Basic Information</h3>
-        <div class="fg"><label>Age</label><input type="number" id="ps-age" min="0" max="120"></div>
-        <div class="fg"><label>Sex</label><select id="ps-sex"><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
-        <div class="fg"><label>Location (optional)</label><input type="text" id="ps-region" placeholder="Town / LGA / State"></div>
-      </div>
-
-      <div class="asmt-section">
-        <h3>Pain Profile</h3>
-        <div class="fg"><label>Types of Pain — select all that apply</label>
-          <div class="multi-check-grid">
-            <label><input type="checkbox" class="ps-pain-type" value="Headache"> Headache</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Migraine"> Migraine</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Neck pain"> Neck pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Back pain"> Back pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Joint pain"> Joint pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Muscle pain"> Muscle pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Nerve / burning pain"> Nerve / burning pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Abdominal pain"> Abdominal pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Chest pain"> Chest pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Menstrual / pelvic pain"> Menstrual / pelvic pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Dental pain"> Dental pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Generalised body pain"> Generalised body pain</label>
-            <label><input type="checkbox" class="ps-pain-type" value="Other / unspecified"> Other / unspecified</label>
-          </div>
-        </div>
-        <div class="fg"><label>When did the pain begin?</label>
-          <select id="ps-onset"><option value="">Select</option><option>Today</option><option>Within the past 7 days</option><option>1–4 weeks ago</option><option>1–3 months ago</option><option>3–6 months ago</option><option>More than 6 months ago</option><option>More than 1 year ago</option><option>Cannot remember</option></select>
-        </div>
-        <div class="fg"><label>How did it begin?</label>
-          <select id="ps-onset-pattern"><option value="">Select</option><option>Suddenly</option><option>Gradually</option><option>After injury / accident</option><option>After illness</option><option>Recurrent episodes</option><option>Not sure</option></select>
-        </div>
-        <div class="fg"><label>Pain Intensity (right now, or typical): <span id="ps-intensity-v" style="color:var(--gold);font-weight:700;">0</span> / 10</label>
-          <input type="range" id="ps-intensity" min="0" max="10" value="0" oninput="document.getElementById('ps-intensity-v').textContent=this.value">
-        </div>
-        <div class="fg">
-          <label>Pain Location(s) — select all that apply</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.4rem;">
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Head/Neck"> Head / Neck</label>
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Chest"> Chest</label>
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Back"> Back</label>
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Abdomen"> Abdomen</label>
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Arms"> Arms</label>
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Legs"> Legs</label>
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Joints"> Joints</label>
-            <label style="font-weight:400;"><input type="checkbox" class="ps-location" value="Generalized"> Generalized / Whole body</label>
-          </div>
-        </div>
-        <div class="fg">
-          <label>Pain Duration</label>
-          <select id="ps-duration">
-            <option value="">Select</option>
-            <option>Acute (&lt;1 month)</option>
-            <option>Subacute (1-3 months)</option>
-            <option>Chronic (&gt;3 months)</option>
-          </select>
-        </div>
-        <div class="fg">
-          <label>Headache Frequency</label>
-          <select id="ps-headache-freq">
-            <option value="">Select</option>
-            <option>Never</option><option>Rarely</option><option>Occasionally</option>
-            <option>Weekly</option><option>Daily</option>
-          </select>
-        </div>
-        <div class="fg">
-          <label>Analgesic / Pain-relief Medication Use</label>
-          <select id="ps-analgesic-freq">
-            <option value="">Select</option>
-            <option>Never</option><option>Occasionally</option><option>Weekly</option><option>Daily</option>
-          </select>
-        </div>
-        <div class="fg"><label>Medicines Used — select all that apply</label>
-          <div class="multi-check-grid">
-            <label><input type="checkbox" class="ps-drug" value="Paracetamol"> Paracetamol</label>
-            <label><input type="checkbox" class="ps-drug" value="Ibuprofen"> Ibuprofen</label>
-            <label><input type="checkbox" class="ps-drug" value="Diclofenac"> Diclofenac</label>
-            <label><input type="checkbox" class="ps-drug" value="Aspirin"> Aspirin</label>
-            <label><input type="checkbox" class="ps-drug" value="Naproxen"> Naproxen</label>
-            <label><input type="checkbox" class="ps-drug" value="Tramadol"> Tramadol</label>
-            <label><input type="checkbox" class="ps-drug" value="Other prescribed medicine"> Other prescribed medicine</label>
-            <label><input type="checkbox" class="ps-drug" value="Other over-the-counter medicine"> Other over-the-counter medicine</label>
-          </div>
-        </div>
-        <div class="fg"><label>Herbal / Traditional Preparations Used — select all that apply</label>
-          <div class="multi-check-grid">
-            <label><input type="checkbox" class="ps-herbal" value="Herbal mixture / concoction"> Herbal mixture / concoction</label>
-            <label><input type="checkbox" class="ps-herbal" value="Herbal tea / infusion"> Herbal tea / infusion</label>
-            <label><input type="checkbox" class="ps-herbal" value="Herbal powder"> Herbal powder</label>
-            <label><input type="checkbox" class="ps-herbal" value="Herbal balm / topical preparation"> Herbal balm / topical preparation</label>
-            <label><input type="checkbox" class="ps-herbal" value="Traditional healer preparation"> Traditional healer preparation</label>
-            <label><input type="checkbox" class="ps-herbal" value="Other herbal preparation"> Other herbal preparation</label>
-          </div>
-        </div>
-        <div class="fg"><label>Other Pain-Relief Approaches — select all that apply</label>
-          <div class="multi-check-grid">
-            <label><input type="checkbox" class="ps-treatment" value="Physiotherapy"> Physiotherapy</label>
-            <label><input type="checkbox" class="ps-treatment" value="Massage"> Massage</label>
-            <label><input type="checkbox" class="ps-treatment" value="Heat / cold application"> Heat / cold application</label>
-            <label><input type="checkbox" class="ps-treatment" value="Rest"> Rest</label>
-            <label><input type="checkbox" class="ps-treatment" value="Exercise / stretching"> Exercise / stretching</label>
-            <label><input type="checkbox" class="ps-treatment" value="Spiritual / faith-based practice"> Spiritual / faith-based practice</label>
-            <label><input type="checkbox" class="ps-treatment" value="No treatment"> No treatment</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="asmt-section">
-        <h3>Vascular & Lifestyle Factors</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-          <div class="fg"><label>Systolic BP</label><input type="number" id="ps-sbp" min="60" max="260" value="120"></div>
-          <div class="fg"><label>Diastolic BP</label><input type="number" id="ps-dbp" min="40" max="160" value="80"></div>
-        </div>
-        <div class="fg"><label>Glucose Level (mg/dL)</label><input type="number" id="ps-glucose" min="40" max="500" value="100"></div>
-        <div class="fg"><label>Sleep Quality: <span id="ps-sleep-v" style="color:var(--gold);font-weight:700;">3</span> / 5</label>
-          <input type="range" id="ps-sleep" min="1" max="5" value="3" oninput="document.getElementById('ps-sleep-v').textContent=this.value">
-        </div>
-        <div class="fg"><label>Stress Level: <span id="ps-stress-v" style="color:var(--gold);font-weight:700;">0</span> / 10</label>
-          <input type="range" id="ps-stress" min="0" max="10" value="0" oninput="document.getElementById('ps-stress-v').textContent=this.value">
-        </div>
-        <div class="fg">
-          <label>Physical Activity</label>
-          <select id="ps-activity"><option value="">Select</option><option>Sedentary</option><option>Light</option><option>Moderate</option><option>Active</option><option>Very Active</option></select>
-        </div>
-        <div class="fg"><label>Notes</label><textarea id="ps-notes" rows="2"></textarea></div>
-      </div>
-
-      <button class="btn btn-gold btn-full" style="font-size:1rem;padding:16px;" onclick="submitPainStudy()">💾 Save Pain Profile</button>
-      <div id="ps-submit-status" style="margin-top:1rem;font-size:.85rem;color:var(--mist);text-align:center;"></div>
-
-<div class="assessment-note" style="margin-top:1rem;">Your pain profile is for personal health information and does not diagnose the cause of pain. Seek urgent medical care for sudden severe pain, chest pain, new weakness, difficulty speaking or other alarming symptoms.</div>
-
-    </div>
-
-    <div style="position:sticky;top:88px;">
-      <div class="result-card" style="text-align:center;padding:2.5rem 1.5rem;">
-        <div style="font-size:3rem;margin-bottom:1rem;">🩹</div>
-        <p style="color:var(--mist);font-size:.88rem;line-height:1.7;">
-          Record pain symptoms and relief approaches in one place. This profile does not diagnose the cause of pain or calculate a validated stroke-risk score.
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
+<!-- Standalone Pain Profile retired. Pain modelling will be developed as a dedicated pathway. -->
 
 <!-- MEMORY PAGE -->
 <div id="page-memory" class="page z1" style="padding-top:100px;padding-bottom:4rem;">
@@ -3501,12 +3342,15 @@ function showPage(id) {
   const researcherPages = new Set(['researcher']);
   const adminPages = new Set(['admin']);
   const assessmentPages = new Set(['stroke','dementia','nutrition','stress','memory']);
-  const restrictedPages = new Set(['painstudy']);
+  if (id === 'painstudy') {
+    toast('The standalone Pain Profile has been retired. Pain assessment will return as a dedicated model pathway.');
+    showPage('journey');
+    return;
+  }
   if (researcherPages.has(id) && !SESSION.researcher && !SESSION.admin) { openLoginModal('researcher'); return; }
   if (adminPages.has(id) && !SESSION.admin) { openLoginModal('admin'); return; }
   // Public assessments do not require research enrolment. The backend stores them
   // in a separate anonymous application table; secondary research access remains gated.
-  if (restrictedPages.has(id) && !SESSION.researcher && !SESSION.admin) { openLoginModal('researcher'); return; }
   if (['assessment-hub','stroke','dementia'].includes(id)) {
     const p=window.ANI_PROFILE||{},basic=!!(p.demographics&&p.demographics.age&&p.demographics.sex);
     if (!basic || !window._lastNutrition || !window._lastStress) {
@@ -5703,160 +5547,8 @@ function openHerbDetail(idx) {
   document.getElementById('modal-herb-detail').classList.add('open');
 }
 
-/* ══════════════════════════════════════════════
-   PAIN-STROKE STUDY — data collection form
-══════════════════════════════════════════════ */
-async function submitPainStudy() {
-  const statusEl = document.getElementById('ps-submit-status');
-  const selected = cls => Array.from(document.querySelectorAll('.' + cls + ':checked')).map(el => el.value);
-  const painTypes = selected('ps-pain-type');
-  const locations = selected('ps-location');
-  const drugs = selected('ps-drug');
-  const herbs = selected('ps-herbal');
-  const treatments = selected('ps-treatment');
-  if (!painTypes.length && !locations.length) {
-    statusEl.innerHTML = '<span style="color:#F59E0B;">Please select at least one pain type or pain location.</span>';
-    return;
-  }
-  const payload = {
-    age: safeParseInt(document.getElementById('ps-age').value),
-    sex: document.getElementById('ps-sex').value || null,
-    region: document.getElementById('ps-region').value.trim() || null,
-    pain_types: painTypes,
-    pain_intensity: parseInt(document.getElementById('ps-intensity').value, 10),
-    pain_locations: locations,
-    pain_onset: document.getElementById('ps-onset').value || null,
-    pain_onset_pattern: document.getElementById('ps-onset-pattern').value || null,
-    pain_duration: document.getElementById('ps-duration').value || null,
-    headache_frequency: document.getElementById('ps-headache-freq').value || null,
-    analgesic_use_frequency: document.getElementById('ps-analgesic-freq').value || null,
-    medicines_used: drugs,
-    herbal_preparations_used: herbs,
-    other_treatments_used: treatments,
-    systolic_bp: safeParseInt(document.getElementById('ps-sbp').value),
-    diastolic_bp: safeParseInt(document.getElementById('ps-dbp').value),
-    glucose_level: parseFloat(document.getElementById('ps-glucose').value) || null,
-    sleep_quality: parseInt(document.getElementById('ps-sleep').value, 10),
-    stress_level: parseInt(document.getElementById('ps-stress').value, 10),
-    physical_activity: document.getElementById('ps-activity').value || null,
-    notes: document.getElementById('ps-notes').value.trim() || null,
-    created_at: new Date().toISOString()
-  };
-  statusEl.innerHTML = '<span style="color:var(--mist);">Saving your pain profile…</span>';
-  try {
-    const saved = await saveRecord('pain_assessments', payload);
-    if (!saved) {
-      statusEl.innerHTML = '<span style="color:#EF4444;">The profile could not be saved right now. You can still review the information entered.</span>';
-      return;
-    }
-    statusEl.innerHTML = '<span style="color:var(--mint);">✓ Your pain profile has been saved.</span>';
-    toast('Pain profile saved');
-  } catch (e) {
-    console.error(e);
-    statusEl.innerHTML = '<span style="color:#EF4444;">Could not save the profile. Please try again later.</span>';
-  }
-}
+/* Standalone pain-profile submission and legacy stroke-score adapter retired. */
 
-/* ═══════════════════════════════════════════════════════════════
-   PAIN STUDY — STROKE RISK INTEGRATION
-   Feeds pain form vitals into stroke prediction API after save
-   ═══════════════════════════════════════════════════════════════ */
-
-async function runPainStrokeRisk(payload) {
-  // Build a stroke-model-compatible payload from pain form data
-  const strokePayload = {
-    age:              payload.age || 40,
-    gender:           payload.sex === 'Male' ? 'Male' : payload.sex === 'Female' ? 'Female' : 'Male',
-    bmi:              25,  // not collected in pain form — use default
-    hypertension:     (payload.systolic_bp && payload.systolic_bp >= 140) ? 1 : 0,
-    heart_disease:    0,
-    avg_glucose_level: payload.glucose_level || 100,
-    systolic_bp:      payload.systolic_bp || 120,
-    diastolic_bp:     payload.diastolic_bp || 80,
-    stress_level:     payload.stress_level || 0,
-    sleep_hours:      payload.sleep_quality ? payload.sleep_quality + 4 : 6,
-    smoking_status:   'Never smoked',
-    physical_activity: payload.physical_activity || 'Moderate',
-    depression_level: 0,
-    ptsd: 0,
-    salt_intake: 'Moderate',
-    hypertension_treatment: 'None',
-    noise_exposure: 'None',
-    diabetes: 'None',
-    work_type: 'Private',
-    marital_status: 'Single',
-    residence_type: 'Urban',
-    blood_type: 'O+',
-    genotype: 'AA',
-    country: payload.region || '',
-    nutrition_score: null,
-    salt_risk_score: null
-  };
-
-  const resultEl = document.getElementById('ps-stroke-result');
-  const scoreEl  = document.getElementById('psr-score-text');
-  const barEl    = document.getElementById('psr-bar');
-  const catEl    = document.getElementById('psr-category');
-  const factorsEl= document.getElementById('psr-factors');
-
-  if (!resultEl) return null;
-  resultEl.classList.add('visible');
-  scoreEl.textContent  = 'Calculating…';
-  catEl.textContent    = '';
-  factorsEl.textContent= '';
-  barEl.style.width    = '0%';
-
-  try {
-    const res = await fetch(API_BASE + '/predict/stroke', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(strokePayload)
-    });
-    const data = await res.json();
-    const prob = data.probability ?? data.risk_score ?? data.score ?? null;
-
-    if (prob !== null) {
-      const pct = Math.round(prob * 100);
-      const isHigh = pct >= 60;
-      const isMed  = pct >= 30;
-      const color  = isHigh ? '#EF4444' : isMed ? '#F59E0B' : '#22C55E';
-      const cat    = isHigh ? '⚠️ Elevated Risk' : isMed ? '⚡ Moderate Risk' : '✅ Lower Risk';
-
-      scoreEl.textContent     = `${pct}% estimated stroke risk`;
-      scoreEl.style.color     = color;
-      barEl.style.width       = `${pct}%`;
-      barEl.style.background  = color;
-      catEl.textContent       = cat;
-      catEl.style.color       = color;
-
-      // Build contributing factors text
-      const factors = [];
-      if (payload.systolic_bp >= 140) factors.push('Elevated systolic BP (' + payload.systolic_bp + ' mmHg)');
-      if (payload.stress_level >= 7)  factors.push('High stress level (' + payload.stress_level + '/10)');
-      if (payload.glucose_level >= 126) factors.push('Elevated glucose (' + payload.glucose_level + ' mg/dL)');
-      if (payload.sleep_quality <= 2) factors.push('Poor sleep quality (' + payload.sleep_quality + '/5)');
-      if (payload.pain_intensity >= 7) factors.push('High pain intensity (' + payload.pain_intensity + '/10)');
-      if (payload.headache_frequency === 'Daily') factors.push('Daily headaches');
-      if (payload.analgesic_use_frequency === 'Daily') factors.push('Daily analgesic use');
-
-      factorsEl.innerHTML = factors.length
-        ? '<strong style="color:#7a9cb8;">Contributing vascular factors detected:</strong><br>' + factors.map(f => '• ' + f).join('<br>')
-        : '<span style="color:#22C55E;">No major vascular risk flags detected in this entry.</span>';
-
-      return { prob, risk_category: cat.replace(/[⚠️⚡✅]/g,'').trim() };
-    } else {
-      scoreEl.textContent = 'Risk score unavailable.';
-    return null;
-    }
-  } catch (err) {
-    scoreEl.textContent = 'Could not connect to risk model.';
-    scoreEl.style.color = '#9E7D5A';
-    factorsEl.textContent = 'Risk estimate unavailable. The study record can still be reviewed before saving.';
-    return null;
-  }
-}
-
-/* ── Cinnamon Evidence Data (embedded from AD_model_verified_data.xlsx) ── */
 const CINNAMON_EVIDENCE = [
   { key:'Nrf2', name:'Nrf2/ARE Pathway', domain:'Signalling', unit:'rel. units', dir:'higher_better',
     clinical:'Master antioxidant regulator. Suppressed in AD. Cinnamaldehyde activates via Keap1 interaction — the same pathway targeted by sulforaphane.',
