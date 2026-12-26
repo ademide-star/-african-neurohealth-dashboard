@@ -2410,9 +2410,12 @@ async function savePublicFollowupAssessment(table, payload) {
   if (!visitResponse.ok) throw new Error(visitResult.detail || 'Your screening could not be added to your follow-up history.');
   if (window._publicFollowupSubmissionIds) delete window._publicFollowupSubmissionIds[table];
 
+  const moduleCount = Array.isArray(visitResult.modules_completed) ? visitResult.modules_completed.length : 1;
   const message = visitResult.visit_type === 'baseline'
-    ? 'Your first screening is saved as your baseline. Keep your private return key for your next visit.'
-    : 'Welcome back. This is saved as follow-up visit ' + visitResult.visit_number + ' and linked to your previous screening.';
+    ? (moduleCount > 1
+        ? 'Your additional assessment has been added to today’s baseline visit. Your next visit on a later date will be Follow-up 1.'
+        : 'Your first screening is saved as your baseline. Keep your private return key for your next visit.')
+    : 'Welcome back. This assessment is saved within Follow-up ' + visitResult.visit_number + ' and linked to your previous screening.';
   setPublicFollowupStatus(message, newlyCreatedToken);
   toast(message);
   return { handled:true, saved:true, visit:visitResult };
