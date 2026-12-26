@@ -1,0 +1,197 @@
+/* ANHI participant account interface. Loaded after the main dashboard script. */
+function currentANHIParticipantToken() {
+  return sessionStorage.getItem('anhi_participant_account_token') || '';
+}
+function openANHIRegistryRegistration() {
+  if (!SESSION.researcher && !SESSION.admin) { openLoginModal('researcher'); return; }
+  if (!navigator.onLine) { toast('Connect to the internet before registering an ANHI participant.'); return; }
+  document.getElementById('modal-anhi-registry')?.classList.add('open');
+}
+function openParticipantAuthModal() {
+  document.getElementById('modal-participant-auth')?.classList.add('open');
+  setParticipantAuthTab('login');
+}
+function setParticipantAuthTab(tab) {
+  const login = tab === 'login';
+  document.getElementById('anhi-participant-login-fields').style.display = login ? 'block' : 'none';
+  document.getElementById('anhi-participant-activate-fields').style.display = login ? 'none' : 'block';
+  document.getElementById('anhi-auth-login-tab').classList.toggle('active', login);
+  document.getElementById('anhi-auth-activate-tab').classList.toggle('active', !login);
+  document.getElementById('anhi-participant-auth-status').textContent = '';
+}
+async function handleANHIRegistryRegister() {
+  const ageText = (document.getElementById('anhi-reg-age')?.value || '').trim();
+  const age = ageText ? Number(ageText) : null;
+  const sex = document.getElementById('anhi-reg-sex')?.value || null;
+  const existing = (document.getElementById('anhi-reg-existing')?.value || '').trim();
+  const legacy = (document.getElementById('anhi-reg-legacy')?.value || '').trim();
+  const site = (document.getElementById('anhi-reg-site')?.value || '').trim() || null;
+  const pathways = [];
+  if (document.getElementById('anhi-reg-stroke')?.checked) pathways.push('stroke');
+  if (document.getElementById('anhi-reg-cognitive')?.checked) pathways.push('cognitive');
+  const status = document.getElementById('anhi-reg-status');
+  const button = document.getElementById('anhi-reg-submit');
+  if (!AUTH_TOKEN) { status.textContent = 'Researcher login is required.'; return; }
+  if (!document.getElementById('anhi-reg-duplicate-check')?.checked) { status.textContent = 'Complete the duplicate check before continuing.'; return; }
+  if (existing && legacy) { status.textContent = 'Enter an existing ANHI ID or a legacy research ID, not both.'; return; }
+  if (age !== null && (!Number.isInteger(age) || age < 1 || age > 120)) { status.textContent = 'Enter a valid age or leave it blank.'; return; }
+  if (!pathways.length) { status.textContent = 'Select at least one requested pathway.'; return; }
+  if (site && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(site)) { status.textContent = 'The study site must be a registered site UUID.'; return; }
+  button.disabled = true; button.textContent = 'Creating account…';
+  status.textContent = 'Checking the participant registry…';
+  try {
+    const response = await fetch(API_BASE + '/research/participants/accounts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AUTH_TOKEN },
+      body: JSON.stringify({
+        age, sex, site_id: site,
+        existing_participant_code: existing || null,
+        legacy_research_id: legacy || null,
+        duplicate_check_completed: true,
+        requested_pathways: pathways
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'Participant account could not be created.');
+    status.replaceChildren();
+    const note = document.createElement('p');
+    note.textContent = result.message || 'Participant account created. Hand over the credentials privately.';
+    status.appendChild(note);
+    if (result.existing_account) {
+      const existingNote = document.createElement('strong');
+      existingNote.textContent = 'Existing ID: ' + result.participant_code + ' · Status: ' + result.account_status;
+      status.appendChild(existingNote);
+      return;
+    }
+    const id = document.createElement('strong');
+    id.textContent = 'ANHI Participant ID: ' + result.participant_code;
+    id.style.display = 'block'; id.style.marginTop = '.6rem';
+    status.appendChild(id);
+    const code = document.createElement('strong');
+    code.textContent = 'One-time activation code: ' + result.activation_code;
+    code.style.display = 'block'; code.style.marginTop = '.4rem';
+    status.appendChild(code);
+    const warning = document.createElement('p');
+    warning.textContent = 'This code is shown once. Give it directly to the participant through the approved private handover. Do not copy it into research notes.';
+    warning.style.color = 'var(--amber)'; warning.style.marginTop = '.5rem';
+    status.appendChild(warning);
+    toast('ANHI participant account created. Complete the private activation handover.');
+  } catch (error) {
+    status.textContent = error.message || 'Registration failed.';
+  } finally {
+    button.disabled = false; button.textContent = 'Create participant account';
+  }
+}
+async function handleANHIParticipantActivate() {
+  const participant_code = (document.getElementById('anhi-activate-code')?.value || '').trim().toUpperCase();
+  const activation_code = (document.getElementById('anhi-activation-code')?.value || '').trim();
+  const password = document.getElementById('anhi-activation-password')?.value || '';
+  const status = document.getElementById('anhi-participant-auth-status');
+  const button = document.getElementById('anhi-activate-submit');
+  if (password.length < 12) { status.textContent = 'Choose a password of at least 12 characters.'; return; }
+  button.disabled = true; button.textContent = 'Activating…';
+  try {
+    const response = await fetch(API_BASE + '/participants/activate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ participant_code, activation_code, password })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'Account activation failed.');
+    establishANHIParticipantSession(result, participant_code);
+    document.getElementById('modal-participant-auth').classList.remove('open');
+    await loadANHIParticipantAccount();
+    toast('Your ANHI participant account is active.');
+  } catch (error) { status.textContent = error.message || 'Activation failed.'; }
+  finally { button.disabled = false; button.textContent = 'Activate account'; }
+}
+async function handleANHIParticipantLogin() {
+  const participant_code = (document.getElementById('anhi-login-code')?.value || '').trim().toUpperCase();
+  const password = document.getElementById('anhi-login-password')?.value || '';
+  const status = document.getElementById('anhi-participant-auth-status');
+  const button = document.getElementById('anhi-login-submit');
+  if (!participant_code || !password) { status.textContent = 'Enter your ANHI Participant ID and password.'; return; }
+  button.disabled = true; button.textContent = 'Signing in…';
+  try {
+    const response = await fetch(API_BASE + '/participants/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ participant_code, password })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'Participant sign-in failed.');
+    establishANHIParticipantSession(result, participant_code);
+    document.getElementById('modal-participant-auth').classList.remove('open');
+    await loadANHIParticipantAccount();
+    toast('Welcome back to ANHI.');
+  } catch (error) { status.textContent = error.message || 'Sign-in failed.'; }
+  finally { button.disabled = false; button.textContent = 'Sign in'; }
+}
+function establishANHIParticipantSession(result, fallbackCode) {
+  const code = result.participant?.participant_code || fallbackCode;
+  sessionStorage.setItem('anhi_participant_account_token', result.access_token);
+  sessionStorage.setItem('anhi_participant_code', code);
+  SESSION.user = { id: code, role: 'participant' };
+  SESSION.participant = true;
+  SESSION.registryParticipant = true;
+  applyAccessView();
+}
+async function loadANHIParticipantAccount() {
+  const token = currentANHIParticipantToken();
+  if (!token) return;
+  const panel = document.getElementById('anhi-account-profile');
+  const modal = document.getElementById('modal-participant-account');
+  if (modal) modal.classList.add('open');
+  if (panel) panel.textContent = 'Loading your saved profile and visit history…';
+  try {
+    const [meResponse, visitsResponse] = await Promise.all([
+      fetch(API_BASE + '/participants/me', { headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' }),
+      fetch(API_BASE + '/participants/visits/history', { headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' })
+    ]);
+    const me = await meResponse.json().catch(() => ({}));
+    const visits = await visitsResponse.json().catch(() => ({}));
+    if (!meResponse.ok) throw new Error(me.detail || 'Participant profile could not be loaded.');
+    if (!visitsResponse.ok) throw new Error(visits.detail || 'Visit history could not be loaded.');
+    const code = me.participant?.participant_code || sessionStorage.getItem('anhi_participant_code') || '';
+    document.getElementById('anhi-account-code').textContent = 'ANHI Participant ID: ' + code;
+    const profile = me.profile?.profile_data || {};
+    const rows = (visits.visits || []).map(v =>
+      '<tr><td>' + escapeHtml(v.visit_sequence) + '</td><td>' + escapeHtml(v.visit_date) +
+      '</td><td>' + escapeHtml((v.pathways || []).map(p => p.pathway_code + ' · ' + p.pathway_assessment_type).join(', ')) +
+      '</td><td>' + escapeHtml(v.visit_completion_status) + '</td></tr>'
+    ).join('');
+    panel.innerHTML = '<p><strong>Saved shared profile:</strong> ' + (Object.keys(profile).length ? 'Available' : 'Not yet completed') +
+      '</p><p><strong>Enrolled pathways:</strong> ' + escapeHtml((me.pathways || []).map(p => p.pathway_code).join(', ') || 'Not yet enrolled') +
+      '</p><h3 style="margin:.8rem 0;">Visit history</h3><div style="overflow:auto;"><table class="data-table"><thead><tr><th>Visit</th><th>Date</th><th>Pathways</th><th>Status</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="4">No completed visits yet.</td></tr>') + '</tbody></table></div>';
+  } catch (error) { if (panel) panel.textContent = error.message || 'Account information unavailable.'; }
+}
+async function saveANHIRegistryVisit(table, payload) {
+  const token = currentANHIParticipantToken();
+  if (!token) throw new Error('Please sign in to your ANHI participant account.');
+  const pathway = table === 'stroke_predictions' ? 'stroke' : table === 'alzheimer_predictions' ? 'cognitive' : null;
+  if (!pathway) return { handled: false };
+  const assessment = { ...(payload || {}) };
+  const response = await fetch(API_BASE + '/participants/visits', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+    body: JSON.stringify({
+      visit_date: assessment.assessment_date || new Date().toISOString().slice(0, 10),
+      pathways: [pathway],
+      assessments: { [pathway]: assessment }
+    })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.detail || 'Your ANHI assessment could not be saved to your visit history.');
+  return { handled: true, saved: true, visit: result };
+}
+async function logoutANHIParticipant() {
+  const token = currentANHIParticipantToken();
+  if (token) {
+    try { await fetch(API_BASE + '/participants/logout', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } }); }
+    catch (error) { console.warn('Participant logout could not reach the server:', error); }
+  }
+  ['anhi_participant_account_token', 'anhi_participant_code'].forEach(key => sessionStorage.removeItem(key));
+  SESSION.registryParticipant = false;
+  SESSION.participant = false;
+  SESSION.user = null;
+  applyAccessView();
+}
