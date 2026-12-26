@@ -2220,12 +2220,19 @@ function syncPublicFollowupPreferences() {
   }
 }
 
-function setPublicFollowupStatus(message, tokenToShow) {
+function setPublicFollowupStatus(message, tokenToShow, publicCode) {
   document.querySelectorAll('.public-followup-status').forEach(box => {
     box.replaceChildren();
     const note = document.createElement('p');
     note.textContent = message;
     box.appendChild(note);
+    if (publicCode) {
+      const codeLabel = document.createElement('strong');
+      codeLabel.textContent = 'Your ANHI return ID: ' + publicCode;
+      codeLabel.style.display = 'block';
+      codeLabel.style.marginTop = '.55rem';
+      box.appendChild(codeLabel);
+    }
     if (tokenToShow) {
       const label = document.createElement('strong');
       label.textContent = 'Your private return key. Save it now:';
@@ -2316,11 +2323,14 @@ async function resumeSavedPublicFollowup() {
     });
     const profile = await response.json().catch(() => ({}));
     if (!response.ok) {
-      localStorage.removeItem(PUBLIC_FOLLOWUP_LOCAL_KEY);
-      sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY);
-      publicFollowupProfile = null;
-      setPublicFollowupStatus('The saved return key is no longer active. Enter a valid key or begin a new one-time screening.');
-      return;
+      if (response.status === 401 || response.status === 403) {
+        localStorage.removeItem(PUBLIC_FOLLOWUP_LOCAL_KEY);
+        sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY);
+        publicFollowupProfile = null;
+        setPublicFollowupStatus('The saved return key is no longer active. Enter a valid key or begin a new one-time screening.');
+        return;
+      }
+      throw new Error(profile.detail || 'The follow-up service is temporarily unavailable. Your saved return key has been kept.');
     }
     publicFollowupProfile = profile;
     const timelineResponse = await fetch(API_BASE + '/public/followup/timeline', {
@@ -2357,6 +2367,7 @@ async function savePublicFollowupAssessment(table, payload) {
 
   let token = getPublicFollowupToken();
   let newlyCreatedToken = '';
+  let newlyCreatedPublicCode = '';
   if (!token && !publicFollowupOptedIn()) return { handled:false, saved:false };
 
   if (!token) {
@@ -2381,6 +2392,7 @@ async function savePublicFollowupAssessment(table, payload) {
     token = enrolResult.return_access_token || '';
     if (!token) throw new Error('The follow-up service did not issue a private return key.');
     newlyCreatedToken = token;
+    newlyCreatedPublicCode = enrolResult.public_code || '';
     setPublicFollowupToken(token, publicFollowupRememberOnDevice());
   }
 
@@ -2388,26 +2400,38 @@ async function savePublicFollowupAssessment(table, payload) {
   const resultData = {};
   ['risk_level','risk_score','risk_pct','prediction_result','mmse','model_used','model_name']
     .forEach(key => { if (payload[key] !== undefined) resultData[key] = payload[key]; });
-  const visitResponse = await fetch(API_BASE + '/public/followup/visits', {
-    method:'POST',
-    headers:{
-      'Content-Type':'application/json',
-      'Authorization':'Bearer ' + token
-    },
-    body:JSON.stringify({
-      assessment_type:type,
-      visit_date:visitDate,
-      screening_data:payload,
-      result_data:resultData,
-      instrument_name:type === 'cognitive' ? 'Current ANHI cognitive screening workflow' : null,
-      instrument_version:type === 'cognitive' ? 'Existing workflow; validation status under review' : null,
-      model_name:type === 'stroke' ? 'Existing ANHI stroke model' : 'Existing ANHI cognitive model',
-      model_version:payload.model_version || 'deployed-version-not-recorded-in-client',
-      submission_id:newPublicSubmissionId(table)
-    })
-  });
-  const visitResult = await visitResponse.json().catch(() => ({}));
-  if (!visitResponse.ok) throw new Error(visitResult.detail || 'Your screening could not be added to your follow-up history.');
+  let visitResponse, visitResult;
+  try {
+    visitResponse = await fetch(API_BASE + '/public/followup/visits', {
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer ' + token
+      },
+      body:JSON.stringify({
+        assessment_type:type,
+        visit_date:visitDate,
+        screening_data:payload,
+        result_data:resultData,
+        instrument_name:type === 'cognitive' ? 'Current ANHI cognitive screening workflow' : null,
+        instrument_version:type === 'cognitive' ? 'Existing workflow; validation status under review' : null,
+        model_name:type === 'stroke' ? 'Existing ANHI stroke model' : 'Existing ANHI cognitive model',
+        model_version:payload.model_version || 'deployed-version-not-recorded-in-client',
+        submission_id:newPublicSubmissionId(table)
+      })
+    });
+    visitResult = await visitResponse.json().catch(() => ({}));
+    if (!visitResponse.ok) throw new Error(visitResult.detail || 'Your screening could not be added to your follow-up history.');
+  } catch (visitError) {
+    if (newlyCreatedToken) {
+      setPublicFollowupStatus(
+        'Your private follow-up profile was created, but this screening was not saved. Keep the key below and try saving again when the service is available.',
+        newlyCreatedToken,
+        newlyCreatedPublicCode
+      );
+    }
+    throw visitError;
+  }
   if (window._publicFollowupSubmissionIds) delete window._publicFollowupSubmissionIds[table];
 
   const moduleCount = Array.isArray(visitResult.modules_completed) ? visitResult.modules_completed.length : 1;
@@ -2416,7 +2440,7 @@ async function savePublicFollowupAssessment(table, payload) {
         ? 'Your additional assessment has been added to today’s baseline visit. Your next visit on a later date will be Follow-up 1.'
         : 'Your first screening is saved as your baseline. Keep your private return key for your next visit.')
     : 'Welcome back. This assessment is saved within Follow-up ' + visitResult.visit_number + ' and linked to your previous screening.';
-  setPublicFollowupStatus(message, newlyCreatedToken);
+  setPublicFollowupStatus(message, newlyCreatedToken, newlyCreatedPublicCode);
   toast(message);
   return { handled:true, saved:true, visit:visitResult };
 }
