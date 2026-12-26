@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - feature/anhi-public-followup-return-flow
+      - feature/anhi-lifestyle-gated-redesign
   pull_request:
     branches:
       - main
+      - feature/anhi-public-followup-return-flow
 
 jobs:
   validate-dashboard:
@@ -36,5 +38,10 @@ jobs:
           if (!html.includes('resumeSavedPublicFollowup();')) throw new Error('Saved follow-up restoration is not called.');
           if (!html.includes('function syncPublicFollowupPreferences(source)')) throw new Error('Opt-in/opt-out state is not synchronized.');
           if ((html.match(/class="public-followup-panel"/g) || []).length < 3) throw new Error('Follow-up controls are missing from one or more public pathways.');
-          console.log('Parsed ' + parsed + ' inline script block(s) and verified public follow-up integration.');
+          if (!html.includes('function ensureLifestylePrerequisites()')) throw new Error('Lifestyle prerequisite guard is missing.');
+          if (!html.includes("['assessment-hub','stroke','dementia'].includes(id)")) throw new Error('Direct access to brain-health modules is not gated.');
+          if (!html.includes('nutrition-review-confirm') || !html.includes('stress-review-confirm')) throw new Error('Nutrition and stress completion confirmations are missing.');
+          if (!html.includes('function buildLifestyleContextHTML(moduleType)')) throw new Error('Shared lifestyle result summary is missing.');
+          if (!html.includes('nutritional_lifestyle_Fast_Foods') || !html.includes('nutritional_lifestyle_Local_Bukka')) throw new Error('Supported Stroke nutrition inputs are missing.');
+          console.log('Parsed ' + parsed + ' inline script block(s) and verified follow-up plus required lifestyle-gate integration.');
           JS
