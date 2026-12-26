@@ -4049,6 +4049,7 @@ function saveANIProfile(continueToHub=false){
  const blood=val('ani-profile-blood'),genotype=val('ani-profile-genotype'),educationChoice=val('ani-profile-education'),educationCode={ '0':0,'1':1,undergraduate:2,masters:2,phd:3 },education=educationChoice===''?null:educationCode[educationChoice],language=val('ani-profile-language')||'en';
  window.ANI_PROFILE.demographics={age,sex,bloodGroup:blood,genotype};window.ANI_PROFILE.bodyMeasurements={height:height||null,weight:weight||null,bmi:height&&weight?Number((weight/Math.pow(height/100,2)).toFixed(1)):null};window.ANI_PROFILE.education=education;window.ANI_PROFILE.educationChoice=educationChoice;window.ANI_PROFILE.language=language;
  window.ANI_PROFILE.location={country:val('ani-profile-country'),province:val('ani-profile-province'),region:val('ani-profile-region'),ethnicity:val('ani-profile-ethnicity'),language};
+ if(typeof persistANHISharedProfile==='function') persistANHISharedProfile();
  [['s-age',age],['d-age',age],['s-gender',sex],['d-gender',sex],['s-height',height],['d-height',height],['s-weight',weight],['d-weight',weight],['s-blood',blood],['d-blood',blood],['s-geno',genotype],['d-geno',genotype],['d-edu',education]].forEach(([id,v])=>setANIField(id,v));
  ['s','d'].forEach(calcBMI);syncANILocationToAssessments();
  const status=document.getElementById('ani-profile-status');if(status)status.textContent='Shared profile saved for this active session and applied to both assessment pathways.';
