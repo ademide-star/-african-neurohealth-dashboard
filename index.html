@@ -778,11 +778,11 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   </div>
  </div>
  <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.83rem;color:#eff8f1;margin:.65rem 0;">
-  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences(this)" style="margin-top:.2rem;">
   <span><strong>Yes, create my private follow-up record.</strong><br><small style="color:#b7cfc3;">I have read the privacy notice and agree to link my future ANHI screening visits.</small></span>
  </label>
  <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:#b7cfc3;margin:.55rem 0;">
-  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences(this)" style="margin-top:.2rem;">
   <span>Remember my private key on this device. Do not select this on a shared phone or computer.</span>
  </label>
  <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:.85rem;padding-top:.85rem;">
@@ -815,11 +815,11 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   </div>
  </div>
  <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.83rem;color:#eff8f1;margin:.65rem 0;">
-  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences(this)" style="margin-top:.2rem;">
   <span><strong>Yes, create my private follow-up record.</strong><br><small style="color:#b7cfc3;">I have read the privacy notice and agree to link my future ANHI screening visits.</small></span>
  </label>
  <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:#b7cfc3;margin:.55rem 0;">
-  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences(this)" style="margin-top:.2rem;">
   <span>Remember my private key on this device. Do not select this on a shared phone or computer.</span>
  </label>
  <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:.85rem;padding-top:.85rem;">
@@ -1004,11 +1004,11 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   </div>
  </div>
  <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.83rem;color:#eff8f1;margin:.65rem 0;">
-  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences(this)" style="margin-top:.2rem;">
   <span><strong>Yes, create my private follow-up record.</strong><br><small style="color:#b7cfc3;">I have read the privacy notice and agree to link my future ANHI screening visits.</small></span>
  </label>
  <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:#b7cfc3;margin:.55rem 0;">
-  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences(this)" style="margin-top:.2rem;">
   <span>Remember my private key on this device. Do not select this on a shared phone or computer.</span>
  </label>
  <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:.85rem;padding-top:.85rem;">
@@ -2204,18 +2204,43 @@ function setPublicFollowupToken(token, remember) {
   syncPublicFollowupPreferences();
 }
 
-function syncPublicFollowupPreferences() {
-  const opted = publicFollowupOptedIn();
-  const remembered = publicFollowupRememberOnDevice();
-  document.querySelectorAll('.public-followup-optin').forEach(el => { el.checked = opted; });
-  document.querySelectorAll('.public-followup-remember').forEach(el => {
+function syncPublicFollowupPreferences(source) {
+  const optedBoxes = Array.from(document.querySelectorAll('.public-followup-optin'));
+  const rememberBoxes = Array.from(document.querySelectorAll('.public-followup-remember'));
+  const sourceIsOptin = !!(source && source.classList && source.classList.contains('public-followup-optin'));
+  const sourceIsRemember = !!(source && source.classList && source.classList.contains('public-followup-remember'));
+  const opted = sourceIsOptin ? !!source.checked : optedBoxes.some(el => el.checked);
+  const remembered = sourceIsRemember ? !!source.checked : rememberBoxes.some(el => el.checked);
+
+  optedBoxes.forEach(el => { el.checked = opted; });
+  rememberBoxes.forEach(el => {
     el.disabled = !opted;
     el.checked = opted && remembered;
   });
-  if (opted && remembered) {
-    const token = getPublicFollowupToken();
+
+  const token = getPublicFollowupToken();
+  if (!opted) {
     if (token) {
-      try { localStorage.setItem(PUBLIC_FOLLOWUP_LOCAL_KEY, token); sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY); } catch (e) {}
+      // Stop linking this browser/session without deleting the server-side
+      // record. The person can resume later by re-entering their saved key.
+      localStorage.removeItem(PUBLIC_FOLLOWUP_LOCAL_KEY);
+      sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY);
+      setPublicFollowupStatus('This device is no longer linked to your previous screening. Your earlier record remains available if you saved your private return key.');
+    }
+    return;
+  }
+
+  if (token) {
+    try {
+      if (remembered) {
+        localStorage.setItem(PUBLIC_FOLLOWUP_LOCAL_KEY, token);
+        sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY);
+      } else {
+        sessionStorage.setItem(PUBLIC_FOLLOWUP_SESSION_KEY, token);
+        localStorage.removeItem(PUBLIC_FOLLOWUP_LOCAL_KEY);
+      }
+    } catch (e) {
+      console.warn('Could not update local follow-up key preference:', e);
     }
   }
 }
