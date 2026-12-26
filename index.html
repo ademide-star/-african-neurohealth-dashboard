@@ -769,6 +769,33 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <div id="page-assessments" class="page z1 ani-assessment-page">
  <div class="ani-page-back"><button class="back-btn" onclick="showPage('journey')">← Back to my brain-health journey</button></div>
  <header class="ani-assessment-head"><div class="ani-eyebrow" style="justify-content:center">Stage 2 · Brain health assessments</div><h1>Choose your assessment pathway</h1><p>Your shared profile can prefill relevant information. Complete either assessment independently. Results are screening outputs, not a substitute for clinical evaluation.</p></header>
+<div class="public-followup-panel" role="region" aria-label="Optional private follow-up">
+ <div style="display:flex;align-items:flex-start;gap:.8rem;">
+  <span style="font-size:1.6rem;">🔁</span>
+  <div style="flex:1;min-width:0;">
+   <h3 style="font-size:1rem;margin:0 0 .35rem;color:#fff;">Would you like to follow your brain health over time?</h3>
+   <p style="font-size:.8rem;line-height:1.6;color:#b7cfc3;margin:0 0 .75rem;">Choose private follow-up to link your next screening to this one. Your first completed screening becomes your baseline. When you return with your private key, the next screening is automatically recorded as a follow-up. You do not need to give your name, email or phone number.</p>
+  </div>
+ </div>
+ <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.83rem;color:#eff8f1;margin:.65rem 0;">
+  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <span><strong>Yes, create my private follow-up record.</strong><br><small style="color:#b7cfc3;">I have read the privacy notice and agree to link my future ANHI screening visits.</small></span>
+ </label>
+ <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:#b7cfc3;margin:.55rem 0;">
+  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <span>Remember my private key on this device. Do not select this on a shared phone or computer.</span>
+ </label>
+ <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:.85rem;padding-top:.85rem;">
+  <label style="display:block;font-size:.8rem;color:#eff8f1;margin-bottom:.4rem;">Returning visitor? Enter your private return key.</label>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+   <input class="public-followup-return-key" type="password" autocomplete="off" placeholder="Paste your private return key" style="flex:1;min-width:200px;padding:.7rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#071a13;color:#fff;">
+   <button class="btn btn-outline btn-sm" type="button" onclick="resumePublicFollowupFromField(this)">Resume my history</button>
+  </div>
+  <small style="display:block;color:#9ab3a4;margin-top:.4rem;">Your public code alone cannot open your record. Keep the private return key safe.</small>
+ </div>
+ <div class="public-followup-status" aria-live="polite" style="margin-top:.7rem;font-size:.82rem;color:#cde6d6;"></div>
+ <button class="btn btn-outline btn-sm public-followup-withdraw" type="button" onclick="withdrawPublicFollowup()" style="display:none;margin-top:.6rem;">Stop private follow-up</button>
+</div>
  <div class="ani-assessment-grid">
   <article class="ani-assessment-card"><span class="big-icon">🩺</span><h2>Stroke Assessment</h2><p>Explore selected vascular, metabolic and lifestyle factors associated with stroke risk.</p><ul><li>Blood pressure and body measurements</li><li>Health history and lifestyle factors</li><li>Model-generated screening summary</li></ul><button class="btn btn-gold btn-full" onclick="showPage('stroke')">Begin stroke assessment →</button></article>
   <article class="ani-assessment-card"><span class="big-icon">🧠</span><h2>Dementia Assessment</h2><p>Review selected cognitive, health and lifestyle information relevant to dementia screening.</p><ul><li>Health and demographic information</li><li>Cognitive screening components</li><li>Model-generated screening summary</li></ul><button class="btn btn-gold btn-full" onclick="showPage('dementia')">Begin dementia assessment →</button></article>
@@ -779,6 +806,33 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <!-- STROKE PAGE -->
 <div id="page-stroke" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
   <div class="access-note public-data-note" style="border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;margin:.5rem 0 1.25rem;"><strong>Privacy note:</strong> You can use this assessment without an account. Selected assessment responses and model outputs may be stored in the application database to operate the service and produce privacy-protected aggregate summaries. These records are not displayed individually on NeuroMap.</div>
+<div class="public-followup-panel" role="region" aria-label="Optional private follow-up">
+ <div style="display:flex;align-items:flex-start;gap:.8rem;">
+  <span style="font-size:1.6rem;">🔁</span>
+  <div style="flex:1;min-width:0;">
+   <h3 style="font-size:1rem;margin:0 0 .35rem;color:#fff;">Would you like to follow your brain health over time?</h3>
+   <p style="font-size:.8rem;line-height:1.6;color:#b7cfc3;margin:0 0 .75rem;">Choose private follow-up to link your next screening to this one. Your first completed screening becomes your baseline. When you return with your private key, the next screening is automatically recorded as a follow-up. You do not need to give your name, email or phone number.</p>
+  </div>
+ </div>
+ <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.83rem;color:#eff8f1;margin:.65rem 0;">
+  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <span><strong>Yes, create my private follow-up record.</strong><br><small style="color:#b7cfc3;">I have read the privacy notice and agree to link my future ANHI screening visits.</small></span>
+ </label>
+ <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:#b7cfc3;margin:.55rem 0;">
+  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <span>Remember my private key on this device. Do not select this on a shared phone or computer.</span>
+ </label>
+ <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:.85rem;padding-top:.85rem;">
+  <label style="display:block;font-size:.8rem;color:#eff8f1;margin-bottom:.4rem;">Returning visitor? Enter your private return key.</label>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+   <input class="public-followup-return-key" type="password" autocomplete="off" placeholder="Paste your private return key" style="flex:1;min-width:200px;padding:.7rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#071a13;color:#fff;">
+   <button class="btn btn-outline btn-sm" type="button" onclick="resumePublicFollowupFromField(this)">Resume my history</button>
+  </div>
+  <small style="display:block;color:#9ab3a4;margin-top:.4rem;">Your public code alone cannot open your record. Keep the private return key safe.</small>
+ </div>
+ <div class="public-followup-status" aria-live="polite" style="margin-top:.7rem;font-size:.82rem;color:#cde6d6;"></div>
+ <button class="btn btn-outline btn-sm public-followup-withdraw" type="button" onclick="withdrawPublicFollowup()" style="display:none;margin-top:.6rem;">Stop private follow-up</button>
+</div>
 <div class="wrap">
   <button class="back-btn" onclick="showPage('journey')">&#8592; Back to shared profile</button>
   <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.75rem 0 1rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:12px;background:rgba(201,168,76,.05);">
@@ -941,6 +995,33 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <!-- DEMENTIA PAGE -->
 <div id="page-dementia" class="page z1" style="padding-top:88px;padding-bottom:4rem;">
   <div class="access-note public-data-note" style="border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;margin:.5rem 0 1.25rem;"><strong>Privacy note:</strong> You can use this assessment without an account. Selected assessment responses, model outputs and some demographic or broad location fields you provide may be stored in the application database for service analytics and privacy-protected aggregate summaries. These records are stored without your name, contact details, account ID, research ID or precise street address. They are separate from the protocol-gated research dataset, and individual records are not public. Researcher access to approved secondary research data is separately controlled.</div>
+<div class="public-followup-panel" role="region" aria-label="Optional private follow-up">
+ <div style="display:flex;align-items:flex-start;gap:.8rem;">
+  <span style="font-size:1.6rem;">🔁</span>
+  <div style="flex:1;min-width:0;">
+   <h3 style="font-size:1rem;margin:0 0 .35rem;color:#fff;">Would you like to follow your brain health over time?</h3>
+   <p style="font-size:.8rem;line-height:1.6;color:#b7cfc3;margin:0 0 .75rem;">Choose private follow-up to link your next screening to this one. Your first completed screening becomes your baseline. When you return with your private key, the next screening is automatically recorded as a follow-up. You do not need to give your name, email or phone number.</p>
+  </div>
+ </div>
+ <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.83rem;color:#eff8f1;margin:.65rem 0;">
+  <input type="checkbox" class="public-followup-optin" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <span><strong>Yes, create my private follow-up record.</strong><br><small style="color:#b7cfc3;">I have read the privacy notice and agree to link my future ANHI screening visits.</small></span>
+ </label>
+ <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;color:#b7cfc3;margin:.55rem 0;">
+  <input type="checkbox" class="public-followup-remember" onchange="syncPublicFollowupPreferences()" style="margin-top:.2rem;">
+  <span>Remember my private key on this device. Do not select this on a shared phone or computer.</span>
+ </label>
+ <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:.85rem;padding-top:.85rem;">
+  <label style="display:block;font-size:.8rem;color:#eff8f1;margin-bottom:.4rem;">Returning visitor? Enter your private return key.</label>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+   <input class="public-followup-return-key" type="password" autocomplete="off" placeholder="Paste your private return key" style="flex:1;min-width:200px;padding:.7rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#071a13;color:#fff;">
+   <button class="btn btn-outline btn-sm" type="button" onclick="resumePublicFollowupFromField(this)">Resume my history</button>
+  </div>
+  <small style="display:block;color:#9ab3a4;margin-top:.4rem;">Your public code alone cannot open your record. Keep the private return key safe.</small>
+ </div>
+ <div class="public-followup-status" aria-live="polite" style="margin-top:.7rem;font-size:.82rem;color:#cde6d6;"></div>
+ <button class="btn btn-outline btn-sm public-followup-withdraw" type="button" onclick="withdrawPublicFollowup()" style="display:none;margin-top:.6rem;">Stop private follow-up</button>
+</div>
 <div class="wrap">
   <button class="back-btn" onclick="showPage('journey')">&#8592; Back to shared profile</button>
   <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.75rem 0 1rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:12px;background:rgba(201,168,76,.05);">
@@ -2085,6 +2166,281 @@ try {
 
 const IDENTITY_FIELD_NAMES = new Set(['name','full_name','patient_name','participant_name','email','phone','phone_number','address','hospital_number','national_id','passport_number','date_of_birth','contact_details']);
 function currentSessionToken() { return sessionStorage.getItem('anh_participant_token') || sessionStorage.getItem('anh_access_token') || ''; }
+
+/* ═════════════════════════════════════════════════════════════════════
+   PUBLIC RETURNING-USER FOLLOW-UP
+   A person may opt into a pseudonymous longitudinal record. The browser
+   stores the private bearer key only in sessionStorage by default. Durable
+   localStorage persistence requires the separate "remember" choice.
+═════════════════════════════════════════════════════════════════════ */
+const PUBLIC_FOLLOWUP_PRIVACY_VERSION = 'ANHI-PUBLIC-FOLLOWUP-v1';
+const PUBLIC_FOLLOWUP_SESSION_KEY = 'anhi_public_followup_token';
+const PUBLIC_FOLLOWUP_LOCAL_KEY = 'anhi_public_followup_token_remembered';
+let publicFollowupProfile = null;
+
+function getPublicFollowupToken() {
+  return localStorage.getItem(PUBLIC_FOLLOWUP_LOCAL_KEY) ||
+         sessionStorage.getItem(PUBLIC_FOLLOWUP_SESSION_KEY) || '';
+}
+
+function publicFollowupOptedIn() {
+  return Array.from(document.querySelectorAll('.public-followup-optin')).some(el => el.checked);
+}
+
+function publicFollowupRememberOnDevice() {
+  return Array.from(document.querySelectorAll('.public-followup-remember')).some(el => el.checked);
+}
+
+function setPublicFollowupToken(token, remember) {
+  if (remember) {
+    localStorage.setItem(PUBLIC_FOLLOWUP_LOCAL_KEY, token);
+    sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY);
+  } else {
+    sessionStorage.setItem(PUBLIC_FOLLOWUP_SESSION_KEY, token);
+    localStorage.removeItem(PUBLIC_FOLLOWUP_LOCAL_KEY);
+  }
+  Array.from(document.querySelectorAll('.public-followup-optin')).forEach(el => { el.checked = true; });
+  Array.from(document.querySelectorAll('.public-followup-remember')).forEach(el => { el.checked = !!remember; });
+  syncPublicFollowupPreferences();
+}
+
+function syncPublicFollowupPreferences() {
+  const opted = publicFollowupOptedIn();
+  const remembered = publicFollowupRememberOnDevice();
+  document.querySelectorAll('.public-followup-optin').forEach(el => { el.checked = opted; });
+  document.querySelectorAll('.public-followup-remember').forEach(el => {
+    el.disabled = !opted;
+    el.checked = opted && remembered;
+  });
+  if (opted && remembered) {
+    const token = getPublicFollowupToken();
+    if (token) {
+      try { localStorage.setItem(PUBLIC_FOLLOWUP_LOCAL_KEY, token); sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY); } catch (e) {}
+    }
+  }
+}
+
+function setPublicFollowupStatus(message, tokenToShow) {
+  document.querySelectorAll('.public-followup-status').forEach(box => {
+    box.replaceChildren();
+    const note = document.createElement('p');
+    note.textContent = message;
+    box.appendChild(note);
+    if (tokenToShow) {
+      const label = document.createElement('strong');
+      label.textContent = 'Your private return key. Save it now:';
+      label.style.display = 'block';
+      label.style.marginTop = '.6rem';
+      box.appendChild(label);
+      const key = document.createElement('textarea');
+      key.readOnly = true;
+      key.rows = 2;
+      key.value = tokenToShow;
+      key.style.cssText = 'display:block;width:100%;margin-top:.35rem;padding:.65rem;border-radius:8px;background:#071a13;color:#fff;border:1px solid rgba(255,255,255,.25);font-size:.72rem;overflow-wrap:anywhere;';
+      box.appendChild(key);
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'btn btn-outline btn-sm';
+      copy.textContent = 'Copy private return key';
+      copy.style.marginTop = '.4rem';
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(tokenToShow);
+          copy.textContent = 'Copied';
+        } catch (e) {
+          key.focus();
+          key.select();
+          copy.textContent = 'Select and copy the key above';
+        }
+      });
+      box.appendChild(copy);
+      const warning = document.createElement('small');
+      warning.textContent = 'This key is shown only now. ANHI cannot recover it by your name or public code. Do not share it with anyone.';
+      warning.style.cssText = 'display:block;margin-top:.4rem;color:#efc98a;';
+      box.appendChild(warning);
+    }
+  });
+  document.querySelectorAll('.public-followup-withdraw').forEach(btn => {
+    btn.style.display = getPublicFollowupToken() ? 'inline-flex' : 'none';
+  });
+}
+
+async function resumePublicFollowupFromField(button) {
+  const panel = button.closest('.public-followup-panel');
+  const input = panel ? panel.querySelector('.public-followup-return-key') : null;
+  const token = input ? input.value.trim() : '';
+  if (!token) { toast('Enter your private return key to continue.'); return; }
+  button.disabled = true;
+  button.textContent = 'Checking…';
+  try {
+    const response = await fetch(API_BASE + '/public/followup/me', {
+      headers: { 'Authorization': 'Bearer ' + token },
+      cache: 'no-store'
+    });
+    const profile = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(profile.detail || 'The private return key could not be verified.');
+    const remember = publicFollowupRememberOnDevice();
+    setPublicFollowupToken(token, remember);
+    publicFollowupProfile = profile;
+    const timelineResponse = await fetch(API_BASE + '/public/followup/timeline', {
+      headers: { 'Authorization': 'Bearer ' + token },
+      cache: 'no-store'
+    });
+    const timeline = await timelineResponse.json().catch(() => ({}));
+    if (!timelineResponse.ok) throw new Error(timeline.detail || 'Your screening profile was verified, but its history could not be loaded.');
+    const last = (timeline.visits || []).slice(-1)[0];
+    setPublicFollowupStatus(
+      'Welcome back. Your private history is linked. ' +
+      (last ? ('Your last completed screening was visit ' + last.visit_number + ' (' + last.visit_type + ') on ' + last.visit_date + '. Your next completed screening will be recorded as a follow-up.') : 'Your next completed screening will be recorded as your baseline.')
+    );
+    toast('Your previous ANHI screening history has been restored.');
+  } catch (error) {
+    setPublicFollowupStatus(error.message || 'Could not restore your screening history.');
+    toast(error.message || 'Could not restore your screening history.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Resume my history';
+  }
+}
+
+async function resumeSavedPublicFollowup() {
+  const token = getPublicFollowupToken();
+  if (!token) return;
+  document.querySelectorAll('.public-followup-optin').forEach(el => { el.checked = true; });
+  document.querySelectorAll('.public-followup-remember').forEach(el => { el.checked = !!localStorage.getItem(PUBLIC_FOLLOWUP_LOCAL_KEY); });
+  syncPublicFollowupPreferences();
+  try {
+    const response = await fetch(API_BASE + '/public/followup/me', {
+      headers: { 'Authorization': 'Bearer ' + token },
+      cache: 'no-store'
+    });
+    const profile = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      localStorage.removeItem(PUBLIC_FOLLOWUP_LOCAL_KEY);
+      sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY);
+      publicFollowupProfile = null;
+      setPublicFollowupStatus('The saved return key is no longer active. Enter a valid key or begin a new one-time screening.');
+      return;
+    }
+    publicFollowupProfile = profile;
+    const timelineResponse = await fetch(API_BASE + '/public/followup/timeline', {
+      headers: { 'Authorization': 'Bearer ' + token },
+      cache: 'no-store'
+    });
+    const timeline = await timelineResponse.json().catch(() => ({}));
+    const visits = timelineResponse.ok && Array.isArray(timeline.visits) ? timeline.visits : [];
+    const last = visits.length ? visits[visits.length - 1] : null;
+    setPublicFollowupStatus(
+      'Your private screening history is ready. ' +
+      (last ? ('You have ' + visits.length + ' completed visit(s). Your last was ' + last.visit_type + ' on ' + last.visit_date + '. The next completed screening will be a follow-up.') : 'Your next completed screening will be your baseline.')
+    );
+  } catch (error) {
+    setPublicFollowupStatus('Your saved return key could not be checked because the service is unavailable. Your key has not been deleted.');
+  }
+}
+
+function newPublicSubmissionId(table) {
+  if (!window._publicFollowupSubmissionIds) window._publicFollowupSubmissionIds = {};
+  if (!window._publicFollowupSubmissionIds[table]) {
+    window._publicFollowupSubmissionIds[table] = (crypto.randomUUID ? crypto.randomUUID() : ('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    })));
+  }
+  return window._publicFollowupSubmissionIds[table];
+}
+
+async function savePublicFollowupAssessment(table, payload) {
+  const type = table === 'stroke_predictions' ? 'stroke' :
+               table === 'alzheimer_predictions' ? 'cognitive' : '';
+  if (!type) return { handled:false, saved:false };
+
+  let token = getPublicFollowupToken();
+  let newlyCreatedToken = '';
+  if (!token && !publicFollowupOptedIn()) return { handled:false, saved:false };
+
+  if (!token) {
+    const country = payload.country || payload.country_name || 'Not specified';
+    const province = payload.province || payload.province_name || '';
+    const region = payload.region || payload.region_name || '';
+    const preferredLanguage = document.getElementById('lang-sel')?.value || 'en';
+    const enrolResponse = await fetch(API_BASE + '/public/followup/enrol', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json' },
+      body: JSON.stringify({
+        followup_consent_confirmed:true,
+        privacy_notice_version:PUBLIC_FOLLOWUP_PRIVACY_VERSION,
+        country,
+        state_province:province,
+        african_subregion:region,
+        preferred_language:preferredLanguage
+      })
+    });
+    const enrolResult = await enrolResponse.json().catch(() => ({}));
+    if (!enrolResponse.ok) throw new Error(enrolResult.detail || 'Private follow-up could not be started.');
+    token = enrolResult.return_access_token || '';
+    if (!token) throw new Error('The follow-up service did not issue a private return key.');
+    newlyCreatedToken = token;
+    setPublicFollowupToken(token, publicFollowupRememberOnDevice());
+  }
+
+  const visitDate = payload.assessment_date || new Date().toISOString().slice(0,10);
+  const resultData = {};
+  ['risk_level','risk_score','risk_pct','prediction_result','mmse','model_used','model_name']
+    .forEach(key => { if (payload[key] !== undefined) resultData[key] = payload[key]; });
+  const visitResponse = await fetch(API_BASE + '/public/followup/visits', {
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'Authorization':'Bearer ' + token
+    },
+    body:JSON.stringify({
+      assessment_type:type,
+      visit_date:visitDate,
+      screening_data:payload,
+      result_data:resultData,
+      instrument_name:type === 'cognitive' ? 'Current ANHI cognitive screening workflow' : null,
+      instrument_version:type === 'cognitive' ? 'Existing workflow; validation status under review' : null,
+      model_name:type === 'stroke' ? 'Existing ANHI stroke model' : 'Existing ANHI cognitive model',
+      model_version:payload.model_version || 'deployed-version-not-recorded-in-client',
+      submission_id:newPublicSubmissionId(table)
+    })
+  });
+  const visitResult = await visitResponse.json().catch(() => ({}));
+  if (!visitResponse.ok) throw new Error(visitResult.detail || 'Your screening could not be added to your follow-up history.');
+  if (window._publicFollowupSubmissionIds) delete window._publicFollowupSubmissionIds[table];
+
+  const message = visitResult.visit_type === 'baseline'
+    ? 'Your first screening is saved as your baseline. Keep your private return key for your next visit.'
+    : 'Welcome back. This is saved as follow-up visit ' + visitResult.visit_number + ' and linked to your previous screening.';
+  setPublicFollowupStatus(message, newlyCreatedToken);
+  toast(message);
+  return { handled:true, saved:true, visit:visitResult };
+}
+
+async function withdrawPublicFollowup() {
+  const token = getPublicFollowupToken();
+  if (!token) return;
+  if (!confirm('Stop linking future ANHI public screenings to this private follow-up record? Previously saved records remain subject to the published retention policy.')) return;
+  try {
+    const response = await fetch(API_BASE + '/public/followup/withdraw', {
+      method:'POST',
+      headers:{'Authorization':'Bearer ' + token}
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'The follow-up record could not be closed.');
+    localStorage.removeItem(PUBLIC_FOLLOWUP_LOCAL_KEY);
+    sessionStorage.removeItem(PUBLIC_FOLLOWUP_SESSION_KEY);
+    publicFollowupProfile = null;
+    document.querySelectorAll('.public-followup-optin,.public-followup-remember').forEach(el => { el.checked = false; el.disabled = false; });
+    setPublicFollowupStatus('Private follow-up has been stopped. Previously stored records remain subject to the published retention policy.');
+    toast('Private follow-up stopped.');
+  } catch (error) {
+    toast(error.message || 'Could not stop follow-up.');
+  }
+}
+
+
 async function saveRecord(table, payload) {
   try {
     // Contact enquiries are not health research records and remain in their separate contact workflow.
@@ -2108,6 +2464,18 @@ async function saveRecord(table, payload) {
       const researchResult = await researchResponse.json().catch(() => ({}));
       if (!researchResponse.ok) { toast('Research record could not be saved. Check the approved protocol and backend response.'); return false; }
       onRecordSaved(table); return true;
+    }
+    // Opted-in public stroke/cognitive users are linked to a private longitudinal profile.
+    // Returning users are automatically saved as follow-up visits; other public users remain one-time and anonymous.
+    if (table === 'stroke_predictions' || table === 'alzheimer_predictions') {
+      try {
+        const followupSave = await savePublicFollowupAssessment(table, payload || {});
+        if (followupSave.handled) return !!followupSave.saved;
+      } catch (followupError) {
+        console.warn('Public longitudinal save failed:', followupError);
+        toast(followupError.message || 'Your follow-up record could not be saved. Your result remains on screen.');
+        return false;
+      }
     }
     // Public application storage is separate from the protocol-gated secondary research dataset.
     const clean = {};
@@ -5299,6 +5667,7 @@ function downloadCinnamonCSV() {
 // Initialise everything on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', function() {
   refreshProtocolGate();
+  resumeSavedPublicFollowup();
   setTimeout(initCinnamonPanelTrigger, 600);
   const loginName = document.getElementById('login-name');
   const loginPass = document.getElementById('login-pass');
