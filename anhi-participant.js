@@ -195,3 +195,8 @@ async function logoutANHIParticipant() {
   SESSION.user = null;
   applyAccessView();
 }
+
+// Restore a participant or researcher session only after all dashboard scripts are available.
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof restoreBrowserSession === 'function') restoreBrowserSession();
+});
