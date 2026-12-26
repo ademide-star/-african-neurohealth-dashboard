@@ -2165,6 +2165,16 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
       <div class="fg"><label>ANHI Participant ID</label><input id="anhi-login-code" autocomplete="username" placeholder="ANH-XXXX-XXXX-XXXX"></div>
       <div class="fg"><label>Password</label><input id="anhi-login-password" type="password" autocomplete="current-password"></div>
       <button class="btn btn-gold btn-full" id="anhi-login-submit" onclick="handleANHIParticipantLogin()">Sign in</button>
+      <details style="margin-top:.8rem;">
+        <summary style="cursor:pointer;color:var(--gold);font-size:.82rem;">Forgot your password?</summary>
+        <div style="margin-top:.8rem;">
+          <div class="fg"><label>Verified email address</label><input id="anhi-recovery-email" type="email" autocomplete="email"></div>
+          <button class="btn btn-outline btn-full" id="anhi-recovery-request" onclick="handleANHIParticipantRecoveryRequest()">Send recovery code</button>
+          <div class="fg" style="margin-top:.8rem;"><label>Email recovery code</label><input id="anhi-recovery-code" autocomplete="one-time-code"></div>
+          <div class="fg"><label>New password (minimum 12 characters)</label><input id="anhi-recovery-password" type="password" autocomplete="new-password"></div>
+          <button class="btn btn-outline btn-full" id="anhi-recovery-confirm" onclick="handleANHIParticipantRecoveryConfirm()">Reset password</button>
+        </div>
+      </details>
     </div>
     <div id="anhi-participant-activate-fields" style="display:none;">
       <div class="fg"><label>ANHI Participant ID</label><input id="anhi-activate-code" autocomplete="username" placeholder="ANH-XXXX-XXXX-XXXX"></div>
