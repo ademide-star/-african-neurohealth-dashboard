@@ -160,6 +160,9 @@ async function handleANHIParticipantLogin() {
   finally { button.disabled = false; button.textContent = 'Sign in'; }
 }
 function establishANHIParticipantSession(result, fallbackCode) {
+  ['anh_access_token', 'anh_role', 'anh_username', 'anh_participant_token', 'anh_research_id'].forEach(key => sessionStorage.removeItem(key));
+  AUTH_TOKEN = '';
+  SESSION.researcher = false; SESSION.admin = false;
   const code = result.participant?.participant_code || fallbackCode;
   sessionStorage.setItem('anhi_participant_account_token', result.access_token);
   sessionStorage.setItem('anhi_participant_code', code);
