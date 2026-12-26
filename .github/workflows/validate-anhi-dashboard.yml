@@ -51,3 +51,10 @@ jobs:
           if (!html.includes("fetch(API_BASE + '/predict/stroke'") || !html.includes("fetch(API_BASE + '/predict/dementia'")) throw new Error('Existing model API routes are missing.');
           console.log('Parsed ' + parsed + ' inline script block(s) and verified lifestyle gates, module redesign, follow-up and model route integration.');
           JS
+      - name: Package standalone ANHI HTML preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: anhi-frontend-redesign-html
+          path: index.html
+          if-no-files-found: error
+          retention-days: 7
