@@ -2584,6 +2584,10 @@ async function saveRecord(table, payload) {
     }
     // Opted-in public stroke/cognitive users are linked to a private longitudinal profile.
     // Returning users are automatically saved as follow-up visits; other public users remain one-time and anonymous.
+    if ((table === 'stroke_predictions' || table === 'alzheimer_predictions') && SESSION.registryParticipant) {
+      try { const registrySave = await saveANHIRegistryVisit(table, payload || {}); if (registrySave.handled) { onRecordSaved(table); return !!registrySave.saved; } }
+      catch (registryError) { toast(registryError.message || 'ANHI visit could not be saved.'); return false; }
+    }
     if (table === 'stroke_predictions' || table === 'alzheimer_predictions') {
       try {
         const followupSave = await savePublicFollowupAssessment(table, payload || {});
@@ -2633,7 +2637,7 @@ function onRecordSaved(table) {
    USER SESSION — Registration required for assessments
    Researcher portal — secret password only (you assign it)
 ══════════════════════════════════════════════ */
-const SESSION = { user: null, researcher: false, admin: false, participant: false };
+const SESSION = { user: null, researcher: false, admin: false, participant: false, registryParticipant:false };
 let AUTH_TOKEN = sessionStorage.getItem('anh_access_token') || '';
 
 function restoreBrowserSession() {
@@ -2641,6 +2645,8 @@ function restoreBrowserSession() {
   const username = sessionStorage.getItem('anh_username') || '';
   const participantToken = sessionStorage.getItem('anh_participant_token') || '';
   const researchId = sessionStorage.getItem('anh_research_id') || '';
+  const registryToken = sessionStorage.getItem('anhi_participant_account_token') || '';
+  if (registryToken) { SESSION.user = { id: sessionStorage.getItem('anhi_participant_code') || 'ANHI Participant', role:'participant' }; SESSION.participant = true; SESSION.registryParticipant = true; }
   if (AUTH_TOKEN && (role === 'researcher' || role === 'admin')) {
     SESSION.user = { name: username || 'Researcher', role, id: 'STAFF' };
     SESSION.researcher = role === 'researcher' || role === 'admin';
@@ -2655,6 +2661,8 @@ function restoreBrowserSession() {
 
 function applyAccessView() {
   const unlocked = !!(SESSION.participant || SESSION.researcher || SESSION.admin);
+  const participantBtn = document.getElementById('nav-btn-participant');
+  if (participantBtn) { participantBtn.textContent = SESSION.registryParticipant ? 'My ANHI Account' : 'Participant Login'; participantBtn.onclick = () => SESSION.registryParticipant ? loadANHIParticipantAccount() : openParticipantAuthModal(); }
   document.body.classList.toggle('public-view', !unlocked);
   document.body.classList.toggle('researcher-view', !!(SESSION.researcher || SESSION.admin));
   const researchLinks = document.querySelectorAll('.nav-links li[data-private-nav="true"]');
@@ -3305,10 +3313,12 @@ function copyResearchId() {
   else toast('Research ID: ' + rid);
 }
 
-function logoutSession() {
-  ['anh_access_token','anh_role','anh_username','anh_participant_token','anh_research_id'].forEach(k => sessionStorage.removeItem(k));
+async function logoutSession() {
+  const anhiToken = sessionStorage.getItem('anhi_participant_account_token') || '';
+  if (anhiToken) { try { await fetch(API_BASE + '/participants/logout', {method:'POST',headers:{'Authorization':'Bearer '+anhiToken}}); } catch (e) { console.warn('ANHI participant logout request failed:',e); } }
+  ['anh_access_token','anh_role','anh_username','anh_participant_token','anh_research_id','anhi_participant_account_token','anhi_participant_code'].forEach(k => sessionStorage.removeItem(k));
   AUTH_TOKEN = '';
-  SESSION.user = null; SESSION.researcher = false; SESSION.admin = false; SESSION.participant = false;
+  SESSION.user = null; SESSION.researcher = false; SESSION.admin = false; SESSION.participant = false; SESSION.registryParticipant = false;
   document.querySelectorAll('.modal-bg.open').forEach(el => el.classList.remove('open'));
   applyAccessView(); showPage('home'); toast('You have signed out.');
 }
