@@ -844,7 +844,8 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
    <div class="form-row"><div class="fg"><label for="ani-profile-age">Age (years) *</label><input id="ani-profile-age" type="number" min="18" max="120" placeholder="Age"></div><div class="fg"><label for="ani-profile-sex">Gender *</label><select id="ani-profile-sex"><option value="">Select</option><option>Male</option><option>Female</option></select></div></div>
    <div class="form-row"><div class="fg"><label for="ani-profile-height">Height (cm)</label><input id="ani-profile-height" type="number" min="100" max="250" placeholder="Height"></div><div class="fg"><label for="ani-profile-weight">Weight (kg)</label><input id="ani-profile-weight" type="number" min="25" max="300" placeholder="Weight"></div></div>
    <div class="form-row"><div class="fg"><label for="ani-profile-blood">Blood group</label><select id="ani-profile-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div class="fg"><label for="ani-profile-genotype">Genotype</label><select id="ani-profile-genotype"><option value="">Select</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option><option>SC</option></select></div></div>
-   <div class="fg"><label for="ani-profile-education">Education level (for dementia assessment)</label><select id="ani-profile-education"><option value="">Not specified</option><option value="0">None / Primary</option><option value="1">Secondary</option><option value="2">Master's</option><option value="3">PhD</option></select></div>
+   <div class="fg"><label for="ani-profile-education">Education level (for dementia assessment)</label><select id="ani-profile-education"><option value="">Not specified</option><option value="0">None / Primary</option><option value="1">Secondary</option><option value="undergraduate">Undergraduate / Bachelor's</option><option value="masters">Master's</option><option value="phd">PhD</option></select>
+   <p style="font-size:.72rem;color:var(--mist);margin-top:.4rem;">Undergraduate and Master's share the existing tertiary education code in the current cognitive model; this keeps the trained input scale unchanged.</p></div>
   </div>
    <div style="display:flex;justify-content:flex-end;margin-top:.8rem;">
     <button class="btn btn-outline btn-sm" type="button" onclick="saveANIProfile()">Save basic profile</button>
@@ -1034,7 +1035,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <h3>Lifestyle Factors</h3>
         <div class="form-row">
           <div class="fg"><label>Marital Status</label><select id="s-marital"><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
-          <div class="fg"><label>Work Type</label><select id="s-work"><option value="">Select</option><option>Private</option><option>Self-employed</option><option>Govt job</option><option>Children</option><option>Never worked</option></select></div>
+          <div class="fg"><label>Work Type</label><select id="s-work"><option value="">Select</option><option>Private</option><option>Self-employed</option><option value="Self-employed">Artisan / skilled trades (self-employed)</option><option>Govt job</option><option>Children</option><option>Never worked</option></select></div>
         </div>
         <div class="form-row">
           <div class="fg"><label>Residence</label><select id="s-res"><option value="">Select</option><option>Urban</option><option>Rural</option></select></div>
@@ -1051,9 +1052,9 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <div class="fg"><label>Depression Level</label><select id="s-dep"><option value="">Select</option><option>None</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></div>
       </div>
       <div class="asmt-section" id="stroke-section-environment">
-        <h3>Environmental &amp; Dietary</h3>
+        <h3>Environmental Exposures</h3>
+        <p class="section-intro-line" style="margin:.2rem 0 1rem;">Nutrition and salt-habit information comes from your shared profile and is applied automatically. You do not need to enter it again here.</p>
         <div class="form-row">
-          <div class="fg"><label>Salt Intake</label><select id="s-salt"><option value="">Select</option><option>None</option><option>Little</option><option>Moderate</option><option>High</option></select></div>
           <div class="fg"><label>Hypertension Treatment</label><select id="s-htntx"><option value="">Select</option><option>None</option><option>Herbal</option><option>Drugs</option></select></div>
         </div>
         <div class="form-row">
@@ -1072,16 +1073,6 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
               <label><input type="checkbox" class="s-noise-option" value="Aircraft"> Aircraft</label><label><input type="checkbox" class="s-noise-option" value="Construction"> Construction</label>
               <label><input type="checkbox" class="s-noise-option" value="Road traffic"> Road traffic</label><label><input type="checkbox" class="s-noise-option" value="None"> No regular noise exposure</label>
             </div>
-          </div>
-        </div>
-        <div class="fg"><label>Common Dietary Patterns / Food Types — select all that apply</label>
-          <div class="multi-check-grid">
-            <label><input type="checkbox" class="s-diet-option" value="Home-cooked meals"> Home-cooked meals</label><label><input type="checkbox" class="s-diet-option" value="Vegetables and fruits"> Vegetables and fruits</label>
-            <label><input type="checkbox" class="s-diet-option" value="Beans and legumes"> Beans and legumes</label><label><input type="checkbox" class="s-diet-option" value="Whole grains and tubers"> Whole grains and tubers</label>
-            <label><input type="checkbox" class="s-diet-option" value="Fish and seafood"> Fish and seafood</label><label><input type="checkbox" class="s-diet-option" value="Red or processed meat"> Red or processed meat</label>
-            <label><input type="checkbox" class="s-diet-option" value="Fried foods"> Fried foods</label><label><input type="checkbox" class="s-diet-option" value="Fast foods"> Fast foods</label>
-            <label><input type="checkbox" class="s-diet-option" value="Packaged / ultra-processed foods"> Packaged / ultra-processed foods</label><label><input type="checkbox" class="s-diet-option" value="Sugar-sweetened drinks"> Sugar-sweetened drinks</label>
-            <label><input type="checkbox" class="s-diet-option" value="Street-vended foods"> Street-vended foods</label><label><input type="checkbox" class="s-diet-option" value="High-salt preserved foods"> High-salt preserved foods</label>
           </div>
         </div>
       </div>
@@ -1209,7 +1200,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
           </div>
         </div>
         <div class="form-row">
-          <div class="fg"><label>Education Level</label><select id="d-edu"><option value="">Select</option><option value="0">None</option><option value="0">Primary</option><option value="1" selected>Secondary</option><option value="2">Master's</option><option value="3">PhD</option></select></div>
+          <input type="hidden" id="d-edu" value="2">
           <div class="fg"><label>Blood Group</label><select id="d-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
         </div>
         <div class="fg"><label>Genotype</label><select id="d-geno"><option value="">Select</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option><option>SC</option></select></div>
@@ -1252,7 +1243,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
           <div class="fg"><label>Alcohol (units/week)</label><input type="number" id="d-alc" value="0" min="0" max="30"></div>
         </div>
         <div class="fg"><label>Physical Activity (hrs/week): <span id="d-activity-val" style="color:var(--gold);font-weight:700;">3h</span></label><input type="range" id="d-activity" min="0" max="20" value="3" oninput="document.getElementById('d-activity-val').textContent=this.value+'h'"></div>
-        <div class="fg"><label>Diet Quality (0-10): <span id="d-diet-val" style="color:var(--gold);font-weight:700;">5</span></label><input type="range" id="d-diet" min="0" max="10" value="5" oninput="document.getElementById('d-diet-val').textContent=this.value"></div>
+        <p class="section-intro-line" style="margin:.2rem 0 1rem;">Your Nutrition and salt-habit check-in is already included in the shared profile above. It will be shown alongside this assessment rather than asked again here.</p>
         <div class="fg"><label>Sleep Quality (0-10): <span id="d-sleep-val" style="color:var(--gold);font-weight:700;">6</span></label><input type="range" id="d-sleep" min="0" max="10" value="6" oninput="document.getElementById('d-sleep-val').textContent=this.value"></div>
         <div class="fg"><label>Stress Level (0-10): <span id="d-stress-val" style="color:var(--gold);font-weight:700;">4</span></label><input type="range" id="d-stress" min="0" max="10" value="4" oninput="document.getElementById('d-stress-val').textContent=this.value"></div>
         <div class="fg"><label>Pollution Score (0-100): <span id="d-poll-val" style="color:var(--gold);font-weight:700;">20</span></label><input type="range" id="d-poll" min="0" max="100" value="20" oninput="document.getElementById('d-poll-val').textContent=this.value"></div>
@@ -1276,22 +1267,13 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         </div>
       </div>
       <div class="asmt-section" id="cognitive-section-environment">
-        <h3>Environmental &amp; Dietary Exposures</h3>
+        <h3>Environmental Exposures</h3>
         <div class="fg"><label>Noise Sources — select all that apply</label>
           <div class="multi-check-grid">
             <label><input type="checkbox" class="d-noise-option" value="Generator"> Generator</label><label><input type="checkbox" class="d-noise-option" value="Market / traffic"> Market / traffic</label>
             <label><input type="checkbox" class="d-noise-option" value="Religious loudspeakers"> Religious loudspeakers</label><label><input type="checkbox" class="d-noise-option" value="Industrial machinery"> Industrial machinery</label>
             <label><input type="checkbox" class="d-noise-option" value="Construction"> Construction</label><label><input type="checkbox" class="d-noise-option" value="Aircraft"> Aircraft</label>
             <label><input type="checkbox" class="d-noise-option" value="Entertainment venues"> Entertainment venues</label><label><input type="checkbox" class="d-noise-option" value="No regular noise exposure"> No regular noise exposure</label>
-          </div>
-        </div>
-        <div class="fg"><label>Dietary Patterns / Food Types — select all that apply</label>
-          <div class="multi-check-grid">
-            <label><input type="checkbox" class="d-diet-option" value="Vegetables and fruits"> Vegetables and fruits</label><label><input type="checkbox" class="d-diet-option" value="Beans and legumes"> Beans and legumes</label>
-            <label><input type="checkbox" class="d-diet-option" value="Whole grains and traditional staples"> Whole grains and traditional staples</label><label><input type="checkbox" class="d-diet-option" value="Fish and seafood"> Fish and seafood</label>
-            <label><input type="checkbox" class="d-diet-option" value="Red or processed meat"> Red or processed meat</label><label><input type="checkbox" class="d-diet-option" value="Fried foods"> Fried foods</label>
-            <label><input type="checkbox" class="d-diet-option" value="Fast foods"> Fast foods</label><label><input type="checkbox" class="d-diet-option" value="Ultra-processed / packaged foods"> Ultra-processed / packaged foods</label>
-            <label><input type="checkbox" class="d-diet-option" value="Sugar-sweetened drinks"> Sugar-sweetened drinks</label><label><input type="checkbox" class="d-diet-option" value="High-salt preserved foods"> High-salt preserved foods</label>
           </div>
         </div>
         <div class="fg"><label>Environmental Exposures — select all that apply</label>
@@ -3327,14 +3309,8 @@ function syncLifestyleProfileToAssessments() {
       stressField.title = 'Mapped from the required shared stress check-in.';
     }
   }
-  if (nutrition) {
-    const saltField = document.getElementById('s-salt');
-    if (saltField) {
-      saltField.value = nutrition.saltModelCategory;
-      saltField.disabled = true;
-      saltField.title = 'Mapped from the required detailed salt-habit check-in.';
-    }
-  }
+  // Salt and nutrition features are read directly from the shared Nutrition profile
+  // when the Stroke model payload is assembled. There is no duplicate form field.
 }
 
 function showPage(id) {
@@ -3936,7 +3912,7 @@ function openANIProfile() {
   'ani-profile-age':p.demographics.age,'ani-profile-sex':p.demographics.sex,
   'ani-profile-height':p.bodyMeasurements.height,'ani-profile-weight':p.bodyMeasurements.weight,
   'ani-profile-blood':p.demographics.bloodGroup,'ani-profile-genotype':p.demographics.genotype,
-  'ani-profile-education':p.education,'ani-profile-language':p.language||'en',
+  'ani-profile-education':p.educationChoice || (p.education === null || p.education === undefined ? '' : p.education === 2 ? 'masters' : p.education === 3 ? 'phd' : String(p.education)),'ani-profile-language':p.language||'en',
   'ani-profile-country':p.location.country,'ani-profile-region':p.location.region
  };
  Object.entries(vals).forEach(([id,v])=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.value=String(v)});
@@ -3998,8 +3974,8 @@ function saveANIProfile(continueToHub=false){
  const val=id=>document.getElementById(id)?.value||'',age=Number(val('ani-profile-age')),sex=val('ani-profile-sex'),height=Number(val('ani-profile-height')),weight=Number(val('ani-profile-weight'));
  if(!Number.isFinite(age)||age<18||age>120||!sex){toast('Please enter a valid age and select gender.');return}
  if((height&&(height<100||height>250))||(weight&&(weight<25||weight>300))){toast('Please check the height and weight values.');return}
- const blood=val('ani-profile-blood'),genotype=val('ani-profile-genotype'),education=val('ani-profile-education'),language=val('ani-profile-language')||'en';
- window.ANI_PROFILE.demographics={age,sex,bloodGroup:blood,genotype};window.ANI_PROFILE.bodyMeasurements={height:height||null,weight:weight||null,bmi:height&&weight?Number((weight/Math.pow(height/100,2)).toFixed(1)):null};window.ANI_PROFILE.education=education===''?null:Number(education);window.ANI_PROFILE.language=language;
+ const blood=val('ani-profile-blood'),genotype=val('ani-profile-genotype'),educationChoice=val('ani-profile-education'),educationCode={ '0':0,'1':1,undergraduate:2,masters:2,phd:3 },education=educationChoice===''?null:educationCode[educationChoice],language=val('ani-profile-language')||'en';
+ window.ANI_PROFILE.demographics={age,sex,bloodGroup:blood,genotype};window.ANI_PROFILE.bodyMeasurements={height:height||null,weight:weight||null,bmi:height&&weight?Number((weight/Math.pow(height/100,2)).toFixed(1)):null};window.ANI_PROFILE.education=education;window.ANI_PROFILE.educationChoice=educationChoice;window.ANI_PROFILE.language=language;
  window.ANI_PROFILE.location={country:val('ani-profile-country'),province:val('ani-profile-province'),region:val('ani-profile-region'),ethnicity:val('ani-profile-ethnicity'),language};
  [['s-age',age],['d-age',age],['s-gender',sex],['d-gender',sex],['s-height',height],['d-height',height],['s-weight',weight],['d-weight',weight],['s-blood',blood],['d-blood',blood],['s-geno',genotype],['d-geno',genotype],['d-edu',education]].forEach(([id,v])=>setANIField(id,v));
  ['s','d'].forEach(calcBMI);syncANILocationToAssessments();
@@ -4079,11 +4055,10 @@ function runStrokeAssessment() {
   const depNum   = dep === 'Severe' ? 3 : dep === 'Moderate' ? 2 : dep === 'Mild' ? 1 : 0;
   const sleep    = parseFloat(document.getElementById('s-sleep').value) || 7;
   const nutritionData    = window._lastNutrition || null;
-  const salt     = nutritionData ? nutritionData.saltModelCategory : (document.getElementById('s-salt').value || 'None');
+  const salt     = nutritionData ? nutritionData.saltModelCategory : 'None';
   const htntx    = document.getElementById('s-htntx').value || 'None';
   const noiseSelected = Array.from(document.querySelectorAll('.s-noise-option:checked')).map(el => el.value);
   const noise = noiseSelected.length ? noiseSelected[0] : 'None';
-  const dietaryPatterns = Array.from(document.querySelectorAll('.s-diet-option:checked')).map(el => el.value);
   document.getElementById('s-noise').value = noiseSelected.join(', ') || 'None';
   const diab     = document.getElementById('s-diab').value || 'None';
   const diabNum  = diab === 'Type 1' ? 1 : diab === 'Type 2' ? 2 : diab === 'Gestational' ? 3 : 0;
@@ -4136,7 +4111,6 @@ function runStrokeAssessment() {
     nutritional_lifestyle_Junk_Food: nutritionData?.lifestyleSelections?.includes('Junk Food') ? 1 : 0,
     nutritional_lifestyle_Local_Bukka: nutritionData?.lifestyleSelections?.includes('Local Street Food') ? 1 : 0,
     noise_sources_selected: noiseSelected,
-    dietary_patterns_selected: dietaryPatterns,
     country, province, region, ethnicity
   };
 
@@ -4325,7 +4299,7 @@ function runDementiaAssessment() {
   const adl    = parseInt(document.getElementById('d-adl').value) || 8;
   const mmse   = estimateCulturalMMSE(age);
   const activity = parseInt(document.getElementById('d-activity').value) || 3;
-  const diet   = parseInt(document.getElementById('d-diet').value) || 5;
+  const diet   = 5; // Legacy API compatibility only. Shared Nutrition is displayed separately; no unvalidated score conversion.
   const sleep  = parseInt(document.getElementById('d-sleep').value) || 6;
   const stress = parseInt(document.getElementById('d-stress').value) || 4;
   const poll   = parseInt(document.getElementById('d-poll').value) || 20;
@@ -4355,7 +4329,6 @@ function runDementiaAssessment() {
   const saltRiskScore  = nutritionData ? nutritionData.saltTotal : null; // out of 22
 
   const dementiaNoiseSelected = Array.from(document.querySelectorAll('.d-noise-option:checked')).map(el => el.value);
-  const dementiaDietSelected = Array.from(document.querySelectorAll('.d-diet-option:checked')).map(el => el.value);
   const dementiaEnvSelected = Array.from(document.querySelectorAll('.d-env-option:checked')).map(el => el.value);
 
   const pollLow = poll < 33 ? 1 : 0;
@@ -4381,7 +4354,6 @@ function runDementiaAssessment() {
     Diabetes: diab, Depression: dep,
     Hypertension: htn,
     SelectedNoiseSources: dementiaNoiseSelected,
-    SelectedDietaryPatterns: dementiaDietSelected,
     SelectedEnvironmentalExposures: dementiaEnvSelected,
     BehavioralProblems: behav ? 'Yes' : 'No',
     Genotype: geno, BloodGroup: blood,
@@ -4467,7 +4439,6 @@ function runDementiaAssessment() {
         { label: 'Blood Pressure', value: sbp + '/' + dbp + ' mmHg' },
         { label: 'Total Cholesterol', value: chol + ' mg/dL | LDL: ' + ldl + ' | HDL: ' + hdl + ' | Trig: ' + trig },
         { label: 'Activity', value: activity + ' hrs/week' },
-        { label: 'Diet Quality', value: diet + '/10' },
         { label: 'Sleep Quality', value: sleep + '/10' },
         { label: 'Pollution', value: poll + '/100' },
         { label: 'Nutrition Tracker', value: nutritionScore !== null ? (nutritionScore + '/13, Salt Risk ' + saltRiskScore + '/22') : 'Not completed' },
