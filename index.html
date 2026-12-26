@@ -793,7 +793,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <!-- SECOND PAGE: dedicated neurological assessments -->
 <div id="page-assessments" class="page z1 ani-assessment-page">
  <div class="ani-page-back"><button class="back-btn" onclick="showPage('journey')">← Back to my brain-health journey</button></div>
- <header class="ani-assessment-head"><div class="ani-eyebrow" style="justify-content:center">Stage 2 · Brain health assessments</div><h1>Choose your assessment pathway</h1><p>Your shared profile can prefill relevant information. Complete either assessment independently. Results are screening outputs, not a substitute for clinical evaluation.</p></header>
+ <header class="ani-assessment-head"><div class="ani-eyebrow" style="justify-content:center">Your brain-health journey</div><h1>Complete your shared check-ins first</h1><p>Nutrition and Stress are required before either brain-health assessment opens. After both are complete, you can choose Stroke Health, Cognitive Health, or return later for the other pathway. Results are screening outputs, not a substitute for clinical evaluation.</p></header>
 <div class="public-followup-panel" role="region" aria-label="Optional private follow-up" style="max-width:1000px;margin:1rem auto 1.25rem;padding:1rem 1.1rem;border:1px solid rgba(78,203,130,.32);border-radius:14px;background:linear-gradient(145deg,rgba(18,56,43,.96),rgba(7,26,19,.96));">
  <div style="display:flex;align-items:flex-start;gap:.8rem;">
   <span style="font-size:1.6rem;">🔁</span>
@@ -2754,8 +2754,8 @@ const LANG = {
     // ASSESSMENT
     navAbout:'What We Do', navResearch:'Research', navMap:'NeuroMap', navPubs:'Publications', navContact:'Contact',
     statsLabel:'// Platform Statistics',
-    aboutP1:'The African NeuroHealth Dashboard is a free, AI-driven platform that predicts your risk of stroke and dementia in minutes, combining biomedical, lifestyle, environmental, and cognitive data into a personalised risk score.',
-    aboutP2:'It also includes a nutrition tracker, a stress assessment, a memory game, and an instant PDF report in your language — no login required to get started.',
+    aboutP1:'African NeuroHealth Intelligence brings together community-facing stroke and cognitive-health screening, shared nutrition and stress check-ins, brain-health education, and follow-up tools. Its screening outputs support health awareness and conversations with qualified health professionals.',
+    aboutP2:'Every visitor completes the shared nutrition and stress check-ins before opening Stroke Health or Cognitive Health. The outputs are screening information, not a diagnosis or a substitute for clinical assessment.',
     feat2Title:'Ethnopharmacology & Herbal Therapeutics',
     feat2Desc:'Systematic investigation of African botanicals — Saigon cinnamon, Aframomum melegueta, and more.',
     feat3Title:'AI Health Intelligence Platform',
@@ -3349,6 +3349,7 @@ function syncLifestyleProfileToAssessments() {
 }
 
 function showPage(id) {
+  if (id === 'assessments') id = 'assessment-hub';
   const researcherPages = new Set(['researcher']);
   const adminPages = new Set(['admin']);
   const assessmentPages = new Set(['stroke','dementia','nutrition','stress','memory']);
@@ -3417,8 +3418,8 @@ function toast(msg) {
    REGISTRATION MODAL — opens before assessment
 ══════════════════════════════════════════════ */
 function openAssessModal() {
-  // The redesigned journey places the shared profile and learning tools first.
-  showPage('assessments');
+  // One public entry point: shared profile, required nutrition, required stress, then module choice.
+  startANIJourney();
 }
 
 function openLoginModal(role) {
@@ -4352,7 +4353,7 @@ function runDementiaAssessment() {
     Height: height, Weight: weight,
     PollutionScore: poll, Ethnicity: 0,
     Country: 0, Province_Option: 0,
-    MemoryScore: 0, CustomStressScore: stress,
+    MemoryScore: 0,
     Gender: gender, Smoking: smoke,
     FamilyHistoryAlzheimers: fam,
     CardiovascularDisease: cardio,
@@ -4717,7 +4718,7 @@ function buildLifestyleContextHTML(moduleType) {
   else if (st.total > 12) advice.push('Consider which pressure domain could be eased with a realistic support step.');
   if (!advice.length) advice.push('Continue the habits and support routines that are working for you.');
   const modelNote = moduleType === 'stroke'
-    ? 'The existing Stroke model receives the mapped 0–3 stress band and the selected food-pattern indicators that match its trained input fields. The nutrition and salt composite scores remain descriptive context; this does not change the model architecture.'
+    ? 'The existing Stroke model receives selected food-pattern indicators that match its trained input fields. The new 0–32 stress and 0–22 salt-habit scales are provisionally mapped to existing model categories. These crosswalks are operational mappings, not independently validated clinical conversions, and must be evaluated before clinical use. The composite scores remain descriptive context; the model architecture is unchanged.'
     : 'The existing Cognitive/Dementia model does not currently use this separate nutrition score or the eight-domain stress score to calculate its probability. They are shown here as additional context and to guide discussion and next steps.';
   return '<section><h4>Shared Lifestyle Profile</h4>' +
     '<div class="lifestyle-result-grid">' +
