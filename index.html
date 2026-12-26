@@ -557,6 +557,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <option value="sw">SW — Swahili</option>
       </select>
     </div>
+    <button class="btn btn-outline btn-sm" id="nav-btn-participant" onclick="openParticipantAuthModal()">Participant Login</button>
     <button class="btn btn-outline btn-sm" id="nav-btn-researcher" onclick="openLoginModal('researcher')">Researcher Login</button>
     <button class="btn btn-outline btn-sm" id="nav-btn-admin" onclick="openLoginModal('admin')">Admin Login</button>
     <button class="btn btn-gold" id="nav-btn-assess" data-i18n="navAssess" onclick="openAssessModal()">🩺 Start Assessment</button>
@@ -1785,6 +1786,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
       </div>
       <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin:.8rem 0 1rem;">
         <button class="btn btn-gold" onclick="openFieldRegistration()">＋ Register participant</button>
+        <button class="btn btn-outline" onclick="openANHIRegistryRegistration()">＋ Register ANHI account</button>
         <button class="btn btn-outline" onclick="openFieldAssessment()">Continue assessment</button>
         <button class="btn btn-outline" onclick="refreshFieldStatus()">↻ Refresh status</button>
       </div>
@@ -2118,6 +2120,63 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     </details>
     <button class="btn btn-gold btn-full" id="reg-submit" onclick="handleRegister()" disabled>Create Research ID &amp; Continue &#x2192;</button>
     <p class="access-note" style="margin-top:.75rem;">This registration is available only to authorised research staff. Participant identity and contact details must remain outside this platform.</p>
+  </div>
+</div>
+
+
+<!-- ANHI participant registry: staff-assisted account registration -->
+<div class="modal-bg" id="modal-anhi-registry">
+  <div class="modal" style="max-width:560px;max-height:92vh;overflow:auto;">
+    <button class="modal-close" onclick="closeModal('modal-anhi-registry')">&#x2715;</button>
+    <h2 style="font-size:1.4rem;">Register ANHI Participant Account</h2>
+    <p class="access-note">Use this route for the persistent participant registry. Check for an existing ANHI ID before creating a new record. Do not enter names, phone numbers or addresses.</p>
+    <div class="form-row">
+      <div class="fg"><label>Age (optional)</label><input id="anhi-reg-age" type="number" min="1" max="120"></div>
+      <div class="fg"><label>Sex (optional)</label><select id="anhi-reg-sex"><option value="">Not recorded</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+    </div>
+    <div class="fg"><label>Existing ANHI Participant ID (if already registered)</label><input id="anhi-reg-existing" placeholder="ANH-XXXX-XXXX-XXXX" autocomplete="off"></div>
+    <div class="fg"><label>Legacy ANHRL Research ID (if linking an existing field record)</label><input id="anhi-reg-legacy" placeholder="ANH-..." autocomplete="off"></div>
+    <div class="fg"><label>Study site UUID (optional)</label><input id="anhi-reg-site" placeholder="Registered site UUID"></div>
+    <div style="border:1px solid var(--border);border-radius:10px;padding:.8rem;margin:.6rem 0 1rem;">
+      <strong>Requested pathways</strong>
+      <label style="display:flex;gap:.5rem;margin-top:.55rem;"><input type="checkbox" id="anhi-reg-stroke" checked> Stroke Health</label>
+      <label style="display:flex;gap:.5rem;margin-top:.4rem;"><input type="checkbox" id="anhi-reg-cognitive" checked> Cognitive Health</label>
+    </div>
+    <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;margin:.6rem 0 1rem;"><input type="checkbox" id="anhi-reg-duplicate-check" style="margin-top:.2rem;"> I checked the available ANHI register and asked whether this participant already has an ANHI Participant ID.</label>
+    <p id="anhi-reg-status" role="status" class="access-note" aria-live="polite"></p>
+    <button id="anhi-reg-submit" class="btn btn-gold btn-full" onclick="handleANHIRegistryRegister()">Create participant account</button>
+  </div>
+</div>
+<div class="modal-bg" id="modal-participant-auth">
+  <div class="modal" style="max-width:460px;">
+    <button class="modal-close" onclick="closeModal('modal-participant-auth')">&#x2715;</button>
+    <h2 style="font-size:1.4rem;">ANHI Participant Access</h2>
+    <p class="access-note">Use your ANHI Participant ID and private password. First-time users activate with the one-time code supplied privately by an authorised fieldworker.</p>
+    <div class="tabs" style="margin:1rem 0;">
+      <button class="tab-btn active" id="anhi-auth-login-tab" onclick="setParticipantAuthTab('login')">Sign in</button>
+      <button class="tab-btn" id="anhi-auth-activate-tab" onclick="setParticipantAuthTab('activate')">Activate account</button>
+    </div>
+    <div id="anhi-participant-login-fields">
+      <div class="fg"><label>ANHI Participant ID</label><input id="anhi-login-code" autocomplete="username" placeholder="ANH-XXXX-XXXX-XXXX"></div>
+      <div class="fg"><label>Password</label><input id="anhi-login-password" type="password" autocomplete="current-password"></div>
+      <button class="btn btn-gold btn-full" id="anhi-login-submit" onclick="handleANHIParticipantLogin()">Sign in</button>
+    </div>
+    <div id="anhi-participant-activate-fields" style="display:none;">
+      <div class="fg"><label>ANHI Participant ID</label><input id="anhi-activate-code" autocomplete="username" placeholder="ANH-XXXX-XXXX-XXXX"></div>
+      <div class="fg"><label>One-time activation code</label><input id="anhi-activation-code" autocomplete="one-time-code"></div>
+      <div class="fg"><label>Create password (minimum 12 characters)</label><input id="anhi-activation-password" type="password" autocomplete="new-password"></div>
+      <button class="btn btn-gold btn-full" id="anhi-activate-submit" onclick="handleANHIParticipantActivate()">Activate account</button>
+    </div>
+    <p id="anhi-participant-auth-status" class="access-note" role="status" aria-live="polite" style="margin-top:.8rem;"></p>
+  </div>
+</div>
+<div class="modal-bg" id="modal-participant-account">
+  <div class="modal" style="max-width:620px;max-height:90vh;overflow:auto;">
+    <button class="modal-close" onclick="closeModal('modal-participant-account')">&#x2715;</button>
+    <h2 style="font-size:1.4rem;">My ANHI Participant Account</h2>
+    <p id="anhi-account-code" class="access-note"></p>
+    <div id="anhi-account-profile" class="access-note">Loading your saved profile and visit history…</div>
+    <button class="btn btn-outline btn-full" style="margin-top:1rem;" onclick="loadANHIParticipantAccount()">Refresh my history</button>
   </div>
 </div>
 
