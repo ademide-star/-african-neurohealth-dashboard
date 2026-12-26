@@ -72,6 +72,7 @@ async function handleANHIRegistryRegister() {
       if (!result.participant_id) {
         enrolmentMessages.push('Account created; pathway enrolment could not start because the backend did not return its staff-only participant reference. Contact the data administrator.');
       } else {
+      const followupDate = (document.getElementById('anhi-reg-followup-date')?.value || '').trim();
       for (const pathway of pathways) {
         const enrolResponse = await fetch(API_BASE + '/research/participants/' + encodeURIComponent(result.participant_id) + '/enrol-pathway', {
           method: 'POST',
@@ -87,7 +88,17 @@ async function handleANHIRegistryRegister() {
           })
         });
         const enrolResult = await enrolResponse.json().catch(() => ({}));
-        enrolmentMessages.push(enrolResponse.ok ? pathway + ' enrolled' : pathway + ' not enrolled: ' + (enrolResult.detail || 'server rejected enrolment'));
+        if (!enrolResponse.ok) { enrolmentMessages.push(pathway + ' not enrolled: ' + (enrolResult.detail || 'server rejected enrolment')); continue; }
+        enrolmentMessages.push(pathway + ' enrolled');
+        const enrolmentId = enrolResult.pathway_enrolment?.pathway_enrolment_id;
+        if (followupDate && enrolmentId) {
+          const dueResponse = await fetch(API_BASE + '/research/pathways/' + encodeURIComponent(enrolmentId) + '/follow-ups', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AUTH_TOKEN },
+            body: JSON.stringify({ follow_up_sequence: 1, planned_due_date: followupDate })
+          });
+          const dueResult = await dueResponse.json().catch(() => ({}));
+          enrolmentMessages.push(dueResponse.ok ? pathway + ' first follow-up scheduled' : pathway + ' follow-up not scheduled: ' + (dueResult.detail || 'server rejected schedule'));
+        }
       }
       }
     } else {
