@@ -22,6 +22,43 @@ function setParticipantAuthTab(tab) {
   document.getElementById('anhi-auth-register-tab').classList.toggle('active', !login && !activate);
   document.getElementById('anhi-participant-auth-status').textContent = '';
 }
+async function handleANHIParticipantRecoveryRequest() {
+  const email = (document.getElementById('anhi-recovery-email')?.value || '').trim();
+  const status = document.getElementById('anhi-participant-auth-status');
+  const button = document.getElementById('anhi-recovery-request');
+  if (!email) { status.textContent = 'Enter the verified email address linked to your account.'; return; }
+  button.disabled = true; button.textContent = 'Sending…';
+  try {
+    const response = await fetch(API_BASE + '/participants/recovery/request', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'Recovery request could not be processed.');
+    status.textContent = result.message || 'If the email is verified, a recovery code will be sent.';
+  } catch (error) { status.textContent = error.message || 'Recovery request failed.'; }
+  finally { button.disabled = false; button.textContent = 'Send recovery code'; }
+}
+async function handleANHIParticipantRecoveryConfirm() {
+  const email = (document.getElementById('anhi-recovery-email')?.value || '').trim();
+  const recovery_code = (document.getElementById('anhi-recovery-code')?.value || '').trim();
+  const new_password = document.getElementById('anhi-recovery-password')?.value || '';
+  const status = document.getElementById('anhi-participant-auth-status');
+  const button = document.getElementById('anhi-recovery-confirm');
+  if (new_password.length < 12) { status.textContent = 'Choose a new password of at least 12 characters.'; return; }
+  button.disabled = true; button.textContent = 'Resetting…';
+  try {
+    const response = await fetch(API_BASE + '/participants/recovery/confirm', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, recovery_code, new_password })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'Password reset failed.');
+    status.textContent = result.message || 'Password changed. Sign in with your ANHI Participant ID and new password.';
+    document.getElementById('anhi-login-code').focus();
+  } catch (error) { status.textContent = error.message || 'Password reset failed.'; }
+  finally { button.disabled = false; button.textContent = 'Reset password'; }
+}
 async function handleANHISelfRegistrationRequest() {
   const email = (document.getElementById('anhi-self-email')?.value || '').trim();
   const requested_pathways = [];
