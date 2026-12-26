@@ -4122,7 +4122,7 @@ function startANIJourney(){
  openANIProfile();
  focusNextSharedProfileSection();
 }
-function closeANIProfile(){const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.remove('open')}
+function closeANIProfile(){const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.remove('open');window._aniUnifiedJourneyActive=false;}
 function setANIField(id,value){const el=document.getElementById(id);if(!el||value===undefined||value===null||value==='')return;el.value=String(value);el.readOnly=el.tagName==='INPUT'&&el.type!=='hidden';if(el.tagName==='SELECT')el.disabled=true;el.title='Managed through the shared health profile';el.setAttribute('aria-label',(el.getAttribute('aria-label')||el.previousElementSibling?.textContent||id)+' (from shared health profile)')}
 function syncANILocationToAssessments(){
  const p=window.ANI_PROFILE.location||{};
