@@ -465,6 +465,52 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 </style>
 
 <meta name="theme-color" content="#08090d">
+<style id="anhi-module-redesign">
+/* ANHI assessment modules: cohesive, readable and responsive */
+.anhi-module-hero{position:relative;overflow:hidden;margin:1.1rem 0 1.7rem;padding:clamp(1.35rem,3vw,2.15rem);border-radius:22px;border:1px solid rgba(198,166,70,.29);background:radial-gradient(circle at 87% 18%,rgba(78,203,130,.14),transparent 32%),linear-gradient(135deg,rgba(198,166,70,.10),rgba(255,255,255,.025) 55%,rgba(255,255,255,.015));box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.anhi-module-hero:after{content:"";position:absolute;width:260px;height:260px;right:-125px;top:-145px;border:1px solid rgba(198,166,70,.17);border-radius:50%;box-shadow:0 0 0 24px rgba(198,166,70,.025),0 0 0 50px rgba(78,203,130,.025);pointer-events:none}
+.anhi-module-hero-cognitive{background:radial-gradient(circle at 87% 18%,rgba(105,137,218,.13),transparent 32%),linear-gradient(135deg,rgba(105,137,218,.10),rgba(255,255,255,.025) 55%,rgba(198,166,70,.035))}
+.anhi-module-hero-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.anhi-module-kicker{font:700 .65rem 'Space Mono',monospace;letter-spacing:.13em;color:#d9bc67}
+.anhi-module-status{display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(78,203,130,.24);border-radius:99px;padding:5px 10px;background:rgba(78,203,130,.07);font-size:.68rem;color:#9de0b8}
+.anhi-module-hero-main{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;position:relative;z-index:1}
+.anhi-module-hero-main>div:first-child{max-width:780px}
+.anhi-module-hero h1{font:700 clamp(2rem,4vw,3.25rem)/1.05 'Playfair Display',serif;color:var(--white);margin:0 0 .8rem;letter-spacing:-.025em}
+.anhi-module-hero-main p{font-size:.92rem;line-height:1.8;color:var(--smoke);max-width:720px;margin:0}
+.anhi-module-hero-symbol{width:76px;height:76px;flex:0 0 76px;border-radius:22px;display:grid;place-items:center;font-size:2.35rem;background:rgba(198,166,70,.09);border:1px solid rgba(198,166,70,.25);box-shadow:inset 0 1px rgba(255,255,255,.09)}
+.anhi-module-quicknav{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.35rem 0 .85rem;position:relative;z-index:1}
+.anhi-module-quicknav a{display:inline-flex;align-items:center;padding:.58rem .8rem;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(0,0,0,.15);color:var(--smoke);font-size:.72rem;text-decoration:none;transition:all .2s}
+.anhi-module-quicknav a:hover,.anhi-module-quicknav a:focus{border-color:rgba(198,166,70,.6);color:#f1d78b;background:rgba(198,166,70,.07);outline:none}
+.anhi-module-snapshot{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:1rem;position:relative;z-index:1}
+.anhi-module-snapshot-card{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.75rem .9rem;border-radius:12px;border:1px solid rgba(198,166,70,.16);background:rgba(0,0,0,.16);min-width:0}
+.anhi-module-snapshot-card span{font-size:.68rem;color:var(--mist);line-height:1.4}
+.anhi-module-snapshot-card strong{font-size:.8rem;color:#e6cb7c;text-align:right}
+.anhi-module-guidance{margin-top:1rem;padding:.8rem .95rem;border-left:3px solid #88a9da;border-radius:0 10px 10px 0;background:rgba(105,137,218,.07);font-size:.76rem;line-height:1.65;color:var(--smoke);position:relative;z-index:1}
+.anhi-module-guidance strong{color:#cbd9f5}
+.anhi-module-guidance-urgent{border-left-color:#e0a45b;background:rgba(224,164,91,.07)}
+.anhi-module-guidance-urgent strong{color:#f0c486}
+#page-stroke .asmt-section,#page-dementia .asmt-section{padding:clamp(1.1rem,2.2vw,1.65rem);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border-color:rgba(198,166,70,.18);scroll-margin-top:24px}
+#page-stroke .asmt-section h3,#page-dementia .asmt-section h3{font-size:1.08rem;color:#f3e4b8;letter-spacing:.005em}
+#page-stroke .assess-grid,#page-dementia .assess-grid{gap:1.35rem;align-items:start}
+#page-stroke .assess-grid>div:last-child,#page-dementia .assess-grid>div:last-child{min-width:0}
+#page-stroke .result-card,#page-dementia .result-card{box-shadow:0 18px 45px rgba(0,0,0,.17)}
+#page-stroke #stroke-result-card,#page-dementia #dementia-result-card{border-color:rgba(198,166,70,.33);background:linear-gradient(155deg,rgba(198,166,70,.075),rgba(255,255,255,.025))}
+#page-stroke #btn-run-stroke,#page-dementia #btn-run-dementia{min-height:56px;letter-spacing:.01em;box-shadow:0 12px 28px rgba(198,166,70,.12)}
+.anhi-result-caveat{font-size:.72rem;line-height:1.65;color:var(--mist);margin:.55rem 0 .85rem;padding:.65rem .75rem;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+#page-stroke .back-btn,#page-dementia .back-btn{margin-bottom:.35rem}
+@media(max-width:760px){
+ .anhi-module-hero{border-radius:16px;padding:1.1rem}
+ .anhi-module-hero-main{align-items:flex-start}
+ .anhi-module-hero-symbol{width:56px;height:56px;flex-basis:56px;border-radius:15px;font-size:1.7rem}
+ .anhi-module-hero-main p{font-size:.84rem}
+ .anhi-module-quicknav{gap:.4rem}
+ .anhi-module-quicknav a{font-size:.67rem;padding:.52rem .62rem}
+ .anhi-module-snapshot{grid-template-columns:1fr}
+ #page-stroke .assess-grid,#page-dementia .assess-grid{grid-template-columns:1fr!important}
+ #page-stroke .assess-grid>div:last-child,#page-dementia .assess-grid>div:last-child{position:static!important;top:auto!important}
+}
+@media(prefers-reduced-motion:reduce){.anhi-module-quicknav a{transition:none}}
+</style>
 </head>
 <body class="public-view">
 <!-- NAV -->
@@ -3408,7 +3454,7 @@ function showPage(id) {
   const pg = document.getElementById('page-' + id);
   if (pg) pg.classList.add('active');
   appState.page = id;
-  if (id === 'stroke' || id === 'dementia') { const p=window.ANI_PROFILE; if(p && p.demographics && p.demographics.age) { syncANILocationToAssessments(); const vals=[['s-age',p.demographics.age],['d-age',p.demographics.age],['s-gender',p.demographics.sex],['d-gender',p.demographics.sex],['s-height',p.bodyMeasurements.height],['d-height',p.bodyMeasurements.height],['s-weight',p.bodyMeasurements.weight],['d-weight',p.bodyMeasurements.weight],['s-blood',p.demographics.bloodGroup],['d-blood',p.demographics.bloodGroup],['s-geno',p.demographics.genotype],['d-geno',p.demographics.genotype],['d-edu',p.education]]; vals.forEach(([field,value])=>setANIField(field,value)); ['s','d'].forEach(calcBMI); } syncLifestyleProfileToAssessments(); }
+  if (id === 'stroke' || id === 'dementia') { const p=window.ANI_PROFILE; if(p && p.demographics && p.demographics.age) { syncANILocationToAssessments(); const vals=[['s-age',p.demographics.age],['d-age',p.demographics.age],['s-gender',p.demographics.sex],['d-gender',p.demographics.sex],['s-height',p.bodyMeasurements.height],['d-height',p.bodyMeasurements.height],['s-weight',p.bodyMeasurements.weight],['d-weight',p.bodyMeasurements.weight],['s-blood',p.demographics.bloodGroup],['d-blood',p.demographics.bloodGroup],['s-geno',p.demographics.genotype],['d-geno',p.demographics.genotype],['d-edu',p.education]]; vals.forEach(([field,value])=>setANIField(field,value)); ['s','d'].forEach(calcBMI); } syncLifestyleProfileToAssessments(); renderModuleLifestyleSnapshot(id); }
   window.scrollTo(0, 0);
   if (id === 'home') { applyAccessView(); updateANIJourney(); setTimeout(initHomeCharts, 300); }
   if (id === 'journey') { updateANIJourney(); }
@@ -4743,6 +4789,21 @@ function runStress() {
 /* ══════════════════════════════════════════════
    ANI LEARNING LAB INTERACTIONS
 ══════════════════════════════════════════════ */
+function renderModuleLifestyleSnapshot(moduleId) {
+  const n = window._lastNutrition, st = window._lastStress;
+  const target = document.getElementById(moduleId + '-lifestyle-snapshot');
+  if (!target) return;
+  if (!n || !st) {
+    target.innerHTML = '<div class="anhi-module-snapshot-card"><span>Shared check-ins</span><strong>Not complete</strong></div>';
+    return;
+  }
+  const stressText = st.category + ' · ' + st.total + '/32';
+  const nutritionText = n.level + ' · ' + n.total + '/13';
+  target.innerHTML =
+    '<div class="anhi-module-snapshot-card"><span>Nutrition &amp; food habits</span><strong>' + nutritionText + '</strong></div>' +
+    '<div class="anhi-module-snapshot-card"><span>Stress &amp; wellbeing</span><strong>' + stressText + '</strong></div>';
+}
+
 function updateAssessmentHub() {
   const n = window._lastNutrition, st = window._lastStress;
   const el = document.getElementById('assessment-hub-status');
