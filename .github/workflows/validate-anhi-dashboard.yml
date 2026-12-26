@@ -5,6 +5,8 @@ on:
     branches:
       - feature/anhi-public-followup-return-flow
       - feature/anhi-lifestyle-gated-redesign
+      - feature/anhi-lifestyle-gated-redesign
+      - feature/anhi-participant-frontend-integration
   pull_request:
     branches:
       - main
@@ -49,7 +51,14 @@ jobs:
           if (!html.includes('Stroke emergency?')) throw new Error('Stroke emergency guidance is missing.');
           if (!html.includes('function renderModuleLifestyleSnapshot(moduleId)')) throw new Error('Shared lifestyle snapshot is missing.');
           if (!html.includes("fetch(API_BASE + '/predict/stroke'") || !html.includes("fetch(API_BASE + '/predict/dementia'")) throw new Error('Existing model API routes are missing.');
-          console.log('Parsed ' + parsed + ' inline script block(s) and verified lifestyle gates, module redesign, follow-up and model route integration.');
+          const participant = fs.readFileSync('anhi-participant.js', 'utf8');
+          new vm.Script(participant, { filename: 'anhi-participant.js' });
+          for (const route of ['/research/participants/accounts','/participants/activate','/participants/login','/participants/visits']) {
+            if (!html.includes('anhi-participant.js') && !participant.includes(route)) throw new Error('Participant integration route missing: ' + route);
+            if (!participant.includes(route)) throw new Error('Participant integration route missing: ' + route);
+          }
+          if (!html.includes('id="modal-anhi-registry"') || !html.includes('id="modal-participant-auth"')) throw new Error('ANHI participant registration and authentication UI missing.');
+          console.log('Parsed ' + parsed + ' inline script block(s) and anhi-participant.js; verified participant account, visit, lifestyle and model route integration.');
           JS
       - name: Package standalone ANHI HTML preview
         uses: actions/upload-artifact@v4
