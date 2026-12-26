@@ -13,11 +13,67 @@ function openParticipantAuthModal() {
 }
 function setParticipantAuthTab(tab) {
   const login = tab === 'login';
+  const activate = tab === 'activate';
   document.getElementById('anhi-participant-login-fields').style.display = login ? 'block' : 'none';
-  document.getElementById('anhi-participant-activate-fields').style.display = login ? 'none' : 'block';
+  document.getElementById('anhi-participant-activate-fields').style.display = activate ? 'block' : 'none';
+  document.getElementById('anhi-participant-register-fields').style.display = (!login && !activate) ? 'block' : 'none';
   document.getElementById('anhi-auth-login-tab').classList.toggle('active', login);
-  document.getElementById('anhi-auth-activate-tab').classList.toggle('active', !login);
+  document.getElementById('anhi-auth-activate-tab').classList.toggle('active', activate);
+  document.getElementById('anhi-auth-register-tab').classList.toggle('active', !login && !activate);
   document.getElementById('anhi-participant-auth-status').textContent = '';
+}
+async function handleANHISelfRegistrationRequest() {
+  const email = (document.getElementById('anhi-self-email')?.value || '').trim();
+  const requested_pathways = [];
+  if (document.getElementById('anhi-self-stroke')?.checked) requested_pathways.push('stroke');
+  if (document.getElementById('anhi-self-cognitive')?.checked) requested_pathways.push('cognitive');
+  const status = document.getElementById('anhi-self-result');
+  const button = document.getElementById('anhi-self-request');
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Enter a valid email address.'; return; }
+  if (!requested_pathways.length) { status.textContent = 'Select at least one pathway of interest.'; return; }
+  button.disabled = true; button.textContent = 'Sending…';
+  try {
+    const response = await fetch(API_BASE + '/participants/register/self', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, requested_pathways })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'Verification request could not be sent.');
+    status.textContent = result.message || 'Check your email for the verification code.';
+  } catch (error) { status.textContent = error.message || 'Registration request failed.'; }
+  finally { button.disabled = false; button.textContent = 'Send email verification code'; }
+}
+async function handleANHISelfRegistrationVerify() {
+  const email = (document.getElementById('anhi-self-email')?.value || '').trim();
+  const verification_code = (document.getElementById('anhi-self-code')?.value || '').trim();
+  const status = document.getElementById('anhi-self-result');
+  const button = document.getElementById('anhi-self-verify');
+  if (!/^\d{6}$/.test(verification_code)) { status.textContent = 'Enter the six-digit code sent to your email.'; return; }
+  button.disabled = true; button.textContent = 'Verifying…';
+  try {
+    const response = await fetch(API_BASE + '/participants/register/self/verify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, verification_code })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || 'Email verification failed.');
+    if (!result.registered) { status.textContent = result.message || 'An account may already exist. Sign in or use recovery.'; return; }
+    status.replaceChildren();
+    const id = document.createElement('strong');
+    id.textContent = 'Your ANHI Participant ID: ' + result.participant_code;
+    id.style.display = 'block'; status.appendChild(id);
+    const code = document.createElement('strong');
+    code.textContent = 'Your one-time activation code: ' + result.activation_code;
+    code.style.display = 'block'; code.style.marginTop = '.4rem'; status.appendChild(code);
+    const note = document.createElement('p');
+    note.textContent = 'Save these now. The activation code is shown only once and expires. Registration is not research consent; a researcher must separately verify approved consent and enrol your chosen pathway.';
+    note.style.marginTop = '.55rem'; status.appendChild(note);
+    document.getElementById('anhi-activate-code').value = result.participant_code;
+    document.getElementById('anhi-activation-code').value = result.activation_code;
+    setParticipantAuthTab('activate');
+    document.getElementById('anhi-participant-auth-status').textContent = 'Email verified. Create your private password to activate your account.';
+  } catch (error) { status.textContent = error.message || 'Email verification failed.'; }
+  finally { button.disabled = false; button.textContent = 'Verify email and create account'; }
 }
 async function handleANHIRegistryRegister() {
   const ageText = (document.getElementById('anhi-reg-age')?.value || '').trim();
