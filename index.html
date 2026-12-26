@@ -2526,9 +2526,9 @@ async function saveRecord(table, payload) {
       if (error) { toast('Could not send message. Please try again later.'); return false; }
       return true;
     }
-    const allowed = ['stroke_predictions','alzheimer_predictions','nutrition_tracker','stress_assessments','pain_stroke_study','pain_assessments'];
+    const allowed = ['stroke_predictions','alzheimer_predictions','nutrition_tracker','stress_assessments','pain_stroke_study'];
     if (!allowed.includes(table)) { console.warn('Blocked non-approved record type:', table); return false; }
-    // Legacy pain_stroke_study remains protocol-gated; general pain profiles use the public, de-identified pathway.
+    // Legacy pain_assessments submissions are retired; existing stored records are not deleted. The separate pain_stroke_study remains protocol-gated.
     if (table === 'pain_stroke_study') {
       if (!protocolCollectionEnabled) { toast('The pain-study research workflow is not enabled.'); return false; }
       const token = currentSessionToken();
