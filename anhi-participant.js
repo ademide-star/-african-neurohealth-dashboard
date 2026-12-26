@@ -63,6 +63,34 @@ async function handleANHIRegistryRegister() {
       status.appendChild(existingNote);
       return;
     }
+    let enrolmentMessages = [];
+    const paperConsentVerified = !!document.getElementById('anhi-reg-paper-consent')?.checked;
+    if (paperConsentVerified) {
+      const consentVersion = (document.getElementById('anhi-reg-consent-version')?.value || '').trim();
+      const consentDate = (document.getElementById('anhi-reg-consent-date')?.value || '').trim();
+      if (!consentVersion || !consentDate || !result.participant_id) {
+        throw new Error('Account created, but pathway enrolment needs the approved consent version, paper consent date and participant reference. Do not repeat registration. Contact the data administrator to complete enrolment.');
+      }
+      for (const pathway of pathways) {
+        const enrolResponse = await fetch(API_BASE + '/research/participants/' + encodeURIComponent(result.participant_id) + '/enrol-pathway', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AUTH_TOKEN },
+          body: JSON.stringify({
+            pathway_code: pathway,
+            consent_confirmed: true,
+            consent_version: consentVersion,
+            consent_date: consentDate,
+            approved_data_use_scopes: [pathway],
+            follow_up_permission: true,
+            data_sharing_permission: false
+          })
+        });
+        const enrolResult = await enrolResponse.json().catch(() => ({}));
+        enrolmentMessages.push(enrolResponse.ok ? pathway + ' enrolled' : pathway + ' not enrolled: ' + (enrolResult.detail || 'server rejected enrolment'));
+      }
+    } else {
+      enrolmentMessages.push('Account created; pathway enrolment is pending external paper-consent verification.');
+    }
     const id = document.createElement('strong');
     id.textContent = 'ANHI Participant ID: ' + result.participant_code;
     id.style.display = 'block'; id.style.marginTop = '.6rem';
@@ -75,6 +103,10 @@ async function handleANHIRegistryRegister() {
     warning.textContent = 'This code is shown once. Give it directly to the participant through the approved private handover. Do not copy it into research notes.';
     warning.style.color = 'var(--amber)'; warning.style.marginTop = '.5rem';
     status.appendChild(warning);
+    const enrolmentNote = document.createElement('p');
+    enrolmentNote.textContent = enrolmentMessages.join(' · ');
+    enrolmentNote.style.marginTop = '.55rem';
+    status.appendChild(enrolmentNote);
     toast('ANHI participant account created. Complete the private activation handover.');
   } catch (error) {
     status.textContent = error.message || 'Registration failed.';
