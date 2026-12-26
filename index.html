@@ -2143,6 +2143,9 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
       <label style="display:flex;gap:.5rem;margin-top:.4rem;"><input type="checkbox" id="anhi-reg-cognitive" checked> Cognitive Health</label>
     </div>
     <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;margin:.6rem 0 1rem;"><input type="checkbox" id="anhi-reg-duplicate-check" style="margin-top:.2rem;"> I checked the available ANHI register and asked whether this participant already has an ANHI Participant ID.</label>
+    <div class="fg"><label>Approved consent version (only if paper consent has been completed)</label><input id="anhi-reg-consent-version" maxlength="80" placeholder="Exact version from approved study documents"></div>
+    <div class="fg"><label>Paper consent date (only if completed)</label><input id="anhi-reg-consent-date" type="date"></div>
+    <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;margin:.6rem 0 1rem;"><input type="checkbox" id="anhi-reg-paper-consent" style="margin-top:.2rem;"> I verified that the participant's signed paper consent is documented outside this application and permits the selected pathway follow-up.</label>
     <p id="anhi-reg-status" role="status" class="access-note" aria-live="polite"></p>
     <button id="anhi-reg-submit" class="btn btn-gold btn-full" onclick="handleANHIRegistryRegister()">Create participant account</button>
   </div>
