@@ -3454,21 +3454,22 @@ function mountSharedCheckinsInProfile(){
  refreshSharedCheckinStatus();
 }
 function finishSharedProfileAndContinue(){
- if(!window._lastNutrition){const n=document.getElementById('ani-profile-nutrition-accordion');if(n)n.open=true;toast('Please complete the Nutrition and salt-habit section first.');return;}
- if(!window._lastStress){const st=document.getElementById('ani-profile-stress-accordion');if(st)st.open=true;toast('Please complete the Stress and wellbeing section first.');return;}
+ const age=document.getElementById('ani-profile-age')?.value||'';
+ const sex=document.getElementById('ani-profile-sex')?.value||'';
+ if(!age||!sex){focusNextSharedProfileSection('basic');toast('Please complete your age and gender in the basic profile.');return;}
+ if(!window._lastNutrition){focusNextSharedProfileSection('nutrition');toast('Please complete the Nutrition and salt-habit section first.');return;}
+ if(!window._lastStress){focusNextSharedProfileSection('stress');toast('Please complete the Stress and wellbeing section first.');return;}
  window._aniUnifiedJourneyActive=true;
  saveANIProfile(true);
 }
 
 function ensureLifestylePrerequisites() {
-  if (!window._lastNutrition) {
-    toast('Please complete the required Nutrition Check-in first.');
-    showPage('nutrition');
-    return false;
-  }
-  if (!window._lastStress) {
-    toast('Please complete the required Stress Check-in next.');
-    showPage('stress');
+  const p=window.ANI_PROFILE||{},basic=!!(p.demographics&&p.demographics.age&&p.demographics.sex);
+  if(!basic||!window._lastNutrition||!window._lastStress){
+    toast('Complete your shared profile and check-ins before continuing.');
+    window._aniUnifiedJourneyActive=true;
+    openANIProfile();
+    focusNextSharedProfileSection();
     return false;
   }
   return true;
@@ -3512,6 +3513,7 @@ function showPage(id) {
       toast('Complete your shared profile, Nutrition and Stress check-ins first.');
       window._aniUnifiedJourneyActive=true;
       openANIProfile();
+      focusNextSharedProfileSection();
       return;
     }
   }
@@ -4099,19 +4101,26 @@ function openANIProfile() {
  const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.add('open');
 }
 
-function openSharedProfileSection(section){
- window._aniUnifiedJourneyActive=true;
- openANIProfile();
+function focusNextSharedProfileSection(preferred){
+ const p=window.ANI_PROFILE||{},basic=!!(p.demographics&&p.demographics.age&&p.demographics.sex);
+ const section=!basic?'basic':!window._lastNutrition?'nutrition':!window._lastStress?'stress':(preferred||'basic');
  const map={basic:'ani-profile-basic',nutrition:'ani-profile-nutrition-accordion',stress:'ani-profile-stress-accordion'};
  const target=document.getElementById(map[section]||map.basic);
  document.querySelectorAll('.ani-profile-accordion').forEach(el=>{el.open=el===target;});
  if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'nearest'}),80);
+}
+function openSharedProfileSection(section){
+ window._aniUnifiedJourneyActive=true;
+ openANIProfile();
+ const p=window.ANI_PROFILE||{},basic=!!(p.demographics&&p.demographics.age&&p.demographics.sex);
+ focusNextSharedProfileSection(basic?section:'basic');
 }
 function getNextANIJourneyPage(){return 'assessment-hub';}
 function startANIJourney(){
  window._aniUnifiedJourneyActive=true;
  window._aniContinueAfterProfile=false;
  openANIProfile();
+ focusNextSharedProfileSection();
 }
 function closeANIProfile(){const modal=document.getElementById('ani-profile-modal');if(modal)modal.classList.remove('open')}
 function setANIField(id,value){const el=document.getElementById(id);if(!el||value===undefined||value===null||value==='')return;el.value=String(value);el.readOnly=el.tagName==='INPUT'&&el.type!=='hidden';if(el.tagName==='SELECT')el.disabled=true;el.title='Managed through the shared health profile';el.setAttribute('aria-label',(el.getAttribute('aria-label')||el.previousElementSibling?.textContent||id)+' (from shared health profile)')}
