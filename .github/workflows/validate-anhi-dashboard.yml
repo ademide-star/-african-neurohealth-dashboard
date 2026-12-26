@@ -5,12 +5,12 @@ on:
     branches:
       - feature/anhi-public-followup-return-flow
       - feature/anhi-lifestyle-gated-redesign
-      - feature/anhi-lifestyle-gated-redesign
       - feature/anhi-participant-frontend-integration
   pull_request:
     branches:
       - main
       - feature/anhi-public-followup-return-flow
+      - feature/anhi-lifestyle-gated-redesign
 
 jobs:
   validate-dashboard:
