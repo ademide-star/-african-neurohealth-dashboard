@@ -557,6 +557,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
         <option value="sw">SW — Swahili</option>
       </select>
     </div>
+    <button class="btn btn-outline btn-sm" id="nav-btn-participant" onclick="openParticipantAuthModal()">Participant Login</button>
     <button class="btn btn-outline btn-sm" id="nav-btn-researcher" onclick="openLoginModal('researcher')">Researcher Login</button>
     <button class="btn btn-outline btn-sm" id="nav-btn-admin" onclick="openLoginModal('admin')">Admin Login</button>
     <button class="btn btn-gold" id="nav-btn-assess" data-i18n="navAssess" onclick="openAssessModal()">🩺 Start Assessment</button>
@@ -574,15 +575,15 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 <section class="ani-welcome" aria-labelledby="ani-welcome-title">
  <div class="ani-welcome-inner">
   <div class="ani-welcome-copy">
-   <div class="ani-welcome-kicker"><span class="ani-live-dot"></span> AFRICAN NEUROHEALTH INTELLIGENCE</div>
-   <p class="ani-welcome-greeting">Welcome to a clearer view of your brain health</p>
-   <h1 id="ani-welcome-title">Your brain health.<br><span>One journey. Better insight.</span></h1>
-   <p class="ani-welcome-text">Discover African-centred brain-health insights, learn the signs of stroke and dementia, try a short memory game and explore NeuroMap. When you are ready, begin your personal brain-health journey.</p>
+   <div class="ani-welcome-kicker"><span class="ani-live-dot"></span> NEUROMATRIX BIOSYSTEMS · AFRICAN NEUROHEALTH RESEARCH</div>
+   <p class="ani-welcome-greeting">African NeuroHealth Intelligence</p>
+   <h1 id="ani-welcome-title">AI-Powered Brain Health Screening,<br><span>Built for African Communities</span></h1>
+   <p class="ani-welcome-text">Community-facing stroke and cognitive-health screening, nutrition and stress check-ins, brain-health education and longitudinal follow-up, supported by African-centred research infrastructure.</p>
    <div class="ani-welcome-actions">
-    <button class="btn btn-gold ani-primary-cta" onclick="showPage('journey')">🧠 Ready to check your brain health <span>↗</span></button>
-    
+    <button class="btn btn-gold ani-primary-cta" onclick="showPage('journey')">Explore brain-health pathways <span>↗</span></button>
+    <button class="btn btn-outline ani-secondary-cta" onclick="openLoginModal('researcher')">Researcher access</button>
    </div>
-   <div class="ani-welcome-meta"><span>🌍 African-centred learning</span><span>✦ 7 languages</span><span>🔒 Privacy-aware experience</span></div>
+   <div class="ani-welcome-meta"><span>🌍 Built around African communities</span><span>🧠 Stroke & cognitive health</span><span>📊 Research and follow-up</span></div>
   </div>
   <div class="ani-welcome-visual" aria-label="Illustration of a connected brain-health dashboard">
    <div class="ani-orbit ani-orbit-one"></div><div class="ani-orbit ani-orbit-two"></div>
@@ -594,6 +595,18 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
   </div>
  </div>
  <div class="ani-welcome-bottom"><span>LEARN</span><b></b><span>REFLECT</span><b></b><span>ASSESS</span></div>
+</section>
+<section class="ani-intro-panel" aria-labelledby="ani-intro-title" style="margin:2.2rem auto 0;">
+  <div class="ani-eyebrow">NEUROMATRIX BIOSYSTEMS · AFRICAN NEUROHEALTH RESEARCH</div>
+  <h2 id="ani-intro-title">A connected platform for brain health and African research.</h2>
+  <p>The <strong>African NeuroHealth Intelligence platform</strong> brings together community-facing stroke and cognitive-health screening, nutrition and stress check-ins, brain-health education and follow-up tools. Its existing machine-learning models use selected clinical, demographic and lifestyle inputs to generate screening outputs that can support awareness and conversations with health professionals.</p>
+  <p>Before opening either brain-health pathway, every visitor completes the shared nutrition and stress check-ins. Their responses are carried into the assessment experience and displayed alongside the results. These tools are for screening and health awareness, not diagnosis or a replacement for clinical assessment. Model performance and suitability must continue to be evaluated across diverse African settings.</p>
+  <p>For researchers, the same platform doubles as live research infrastructure: upload and export datasets, visualise stroke and dementia hotspots across Africa on NeuroMap, and browse a documented ethnobotanical database of herbal remedies, all built on real field data collected through community assessments.</p>
+  <div class="ani-intro-meta" style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:flex-start;">
+    <span><strong>Developed by:</strong> Adebimpe-John Omolola E</span>
+    <span><strong>Principal Investigator:</strong> Prof. Mayowa Owolabi</span>
+    <span><strong>Collaborative Program:</strong> GRASP / NIH / DSI Collaborative Program</span>
+  </div>
 </section>
 <!-- PERSONAL BRAIN-HEALTH EXPERIENCE -->
 <section id="brain-games" class="section"><div class="wrap">
@@ -781,14 +794,6 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
 
 <!-- PERSONAL BRAIN-HEALTH JOURNEY: opened by both welcome-page calls to action -->
 <div id="page-journey" class="page z1">
- <section class="ani-intro-panel" aria-labelledby="ani-intro-title">
-  <div class="ani-eyebrow">NEUROMATRIX BIOSYSTEMS · AFRICAN NEUROHEALTH RESEARCH</div>
-  <h1 id="ani-intro-title">AI-Powered Brain Health Screening,<br><span style="color:#d9bc67">Built for African Communities</span></h1>
-  <p>The <strong>African NeuroHealth Intelligence platform</strong> brings together community-facing stroke and cognitive-health screening, nutrition and stress check-ins, brain-health education and follow-up tools. Its existing machine-learning models use selected clinical, demographic and lifestyle inputs to generate screening outputs that can support awareness and conversations with health professionals.</p>
-  <p>Before opening either brain-health pathway, every visitor completes the shared nutrition and stress check-ins. Their responses are carried into the assessment experience and displayed alongside the results. These tools are for screening and health awareness, not diagnosis or a replacement for clinical assessment. Model performance and suitability must continue to be evaluated across diverse African settings.</p>
-  <p>For researchers, the same platform doubles as live research infrastructure: upload and export datasets, visualise stroke and dementia hotspots across Africa on NeuroMap, and browse a documented ethnobotanical database of herbal remedies — all built on real field data collected through community assessments.</p>
-  <div class="ani-intro-meta"><span><strong>Developed by:</strong> Adebimpe-John Omolola E</span><span><strong>Principal Investigator:</strong> Prof. Mayowa Owolabi</span><span><strong>Collaborative Program:</strong> GRASP / NIH / DSI Collaborative Program</span></div>
- </section>
  <div class="ani-journey-top"><button class="back-btn" onclick="showPage('home')">← Back to home</button><span>YOUR PERSONAL BRAIN-HEALTH JOURNEY</span></div>
 <!-- FIRST PAGE: shared profile, then nutrition and stress learning -->
 <section class="ani-command" aria-labelledby="ani-command-title">
@@ -1785,6 +1790,7 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
       </div>
       <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin:.8rem 0 1rem;">
         <button class="btn btn-gold" onclick="openFieldRegistration()">＋ Register participant</button>
+        <button class="btn btn-outline" onclick="openANHIRegistryRegistration()">＋ Register ANHI account</button>
         <button class="btn btn-outline" onclick="openFieldAssessment()">Continue assessment</button>
         <button class="btn btn-outline" onclick="refreshFieldStatus()">↻ Refresh status</button>
       </div>
@@ -2118,6 +2124,92 @@ body{background:#08090d;color:#f7f6f2}body::before{background:radial-gradient(el
     </details>
     <button class="btn btn-gold btn-full" id="reg-submit" onclick="handleRegister()" disabled>Create Research ID &amp; Continue &#x2192;</button>
     <p class="access-note" style="margin-top:.75rem;">This registration is available only to authorised research staff. Participant identity and contact details must remain outside this platform.</p>
+  </div>
+</div>
+
+
+<!-- ANHI participant registry: staff-assisted account registration -->
+<div class="modal-bg" id="modal-anhi-registry">
+  <div class="modal" style="max-width:560px;max-height:92vh;overflow:auto;">
+    <button class="modal-close" onclick="closeModal('modal-anhi-registry')">&#x2715;</button>
+    <h2 style="font-size:1.4rem;">Register ANHI Participant Account</h2>
+    <p class="access-note">Use this route for the persistent participant registry. Check for an existing ANHI ID before creating a new record. Do not enter names, phone numbers or addresses.</p>
+    <div class="form-row">
+      <div class="fg"><label>Age (optional)</label><input id="anhi-reg-age" type="number" min="1" max="120"></div>
+      <div class="fg"><label>Sex (optional)</label><select id="anhi-reg-sex"><option value="">Not recorded</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+    </div>
+    <div class="fg"><label>Existing ANHI Participant ID (if already registered)</label><input id="anhi-reg-existing" placeholder="ANH-XXXX-XXXX-XXXX" autocomplete="off"></div>
+    <div class="fg"><label>Legacy ANHRL Research ID (if linking an existing field record)</label><input id="anhi-reg-legacy" placeholder="ANH-..." autocomplete="off"></div>
+    <div class="fg"><label>Study site UUID (optional)</label><input id="anhi-reg-site" placeholder="Registered site UUID"></div>
+    <div style="border:1px solid var(--border);border-radius:10px;padding:.8rem;margin:.6rem 0 1rem;">
+      <strong>Requested pathways</strong>
+      <label style="display:flex;gap:.5rem;margin-top:.55rem;"><input type="checkbox" id="anhi-reg-stroke" checked> Stroke Health</label>
+      <label style="display:flex;gap:.5rem;margin-top:.4rem;"><input type="checkbox" id="anhi-reg-cognitive" checked> Cognitive Health</label>
+    </div>
+    <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;margin:.6rem 0 1rem;"><input type="checkbox" id="anhi-reg-duplicate-check" style="margin-top:.2rem;"> I checked the available ANHI register and asked whether this participant already has an ANHI Participant ID.</label>
+    <div class="fg"><label>Approved consent version (only if paper consent has been completed)</label><input id="anhi-reg-consent-version" maxlength="80" placeholder="Exact version from approved study documents"></div>
+    <div class="fg"><label>Paper consent date (only if completed)</label><input id="anhi-reg-consent-date" type="date"></div>
+    <div class="fg"><label>First follow-up due date (optional)</label><input id="anhi-reg-followup-date" type="date"></div>
+    <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;margin:.6rem 0 .65rem;"><input type="checkbox" id="anhi-reg-paper-consent" style="margin-top:.2rem;"> I verified that the participant's signed paper consent is documented outside this application and permits the selected baseline pathway assessment.</label>
+    <label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;margin:.6rem 0 1rem;"><input type="checkbox" id="anhi-reg-followup-consent" style="margin-top:.2rem;"> The participant separately agreed to future follow-up contact and assessments.</label>
+    <p id="anhi-reg-status" role="status" class="access-note" aria-live="polite"></p>
+    <button id="anhi-reg-submit" class="btn btn-gold btn-full" onclick="handleANHIRegistryRegister()">Create participant account</button>
+  </div>
+</div>
+<div class="modal-bg" id="modal-participant-auth">
+  <div class="modal" style="max-width:460px;">
+    <button class="modal-close" onclick="closeModal('modal-participant-auth')">&#x2715;</button>
+    <h2 style="font-size:1.4rem;">ANHI Participant Access</h2>
+    <p class="access-note">Use your ANHI Participant ID and private password. First-time users activate with the one-time code supplied privately by an authorised fieldworker.</p>
+    <div class="tabs" style="margin:1rem 0;">
+      <button class="tab-btn active" id="anhi-auth-login-tab" onclick="setParticipantAuthTab('login')">Sign in</button>
+      <button class="tab-btn" id="anhi-auth-activate-tab" onclick="setParticipantAuthTab('activate')">Activate account</button>
+      <button class="tab-btn" id="anhi-auth-register-tab" onclick="setParticipantAuthTab('register')">Create account</button>
+    </div>
+    <div id="anhi-participant-login-fields">
+      <div class="fg"><label>ANHI Participant ID</label><input id="anhi-login-code" autocomplete="username" placeholder="ANH-XXXX-XXXX-XXXX"></div>
+      <div class="fg"><label>Password</label><input id="anhi-login-password" type="password" autocomplete="current-password"></div>
+      <button class="btn btn-gold btn-full" id="anhi-login-submit" onclick="handleANHIParticipantLogin()">Sign in</button>
+      <details style="margin-top:.8rem;">
+        <summary style="cursor:pointer;color:var(--gold);font-size:.82rem;">Forgot your password?</summary>
+        <div style="margin-top:.8rem;">
+          <div class="fg"><label>Verified email address</label><input id="anhi-recovery-email" type="email" autocomplete="email"></div>
+          <button class="btn btn-outline btn-full" id="anhi-recovery-request" onclick="handleANHIParticipantRecoveryRequest()">Send recovery code</button>
+          <div class="fg" style="margin-top:.8rem;"><label>Email recovery code</label><input id="anhi-recovery-code" autocomplete="one-time-code"></div>
+          <div class="fg"><label>New password (minimum 12 characters)</label><input id="anhi-recovery-password" type="password" autocomplete="new-password"></div>
+          <button class="btn btn-outline btn-full" id="anhi-recovery-confirm" onclick="handleANHIParticipantRecoveryConfirm()">Reset password</button>
+        </div>
+      </details>
+    </div>
+    <div id="anhi-participant-activate-fields" style="display:none;">
+      <div class="fg"><label>ANHI Participant ID</label><input id="anhi-activate-code" autocomplete="username" placeholder="ANH-XXXX-XXXX-XXXX"></div>
+      <div class="fg"><label>One-time activation code</label><input id="anhi-activation-code" autocomplete="one-time-code"></div>
+      <div class="fg"><label>Create password (minimum 12 characters)</label><input id="anhi-activation-password" type="password" autocomplete="new-password"></div>
+      <button class="btn btn-gold btn-full" id="anhi-activate-submit" onclick="handleANHIParticipantActivate()">Activate account</button>
+    </div>
+    <div id="anhi-participant-register-fields" style="display:none;">
+      <p class="access-note">Register with an email address you control. Email verification creates an account request, not research consent or pathway enrolment.</p>
+      <div class="fg"><label>Email address</label><input id="anhi-self-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div style="border:1px solid var(--border);border-radius:10px;padding:.8rem;margin:.6rem 0 1rem;">
+        <strong>Pathways of interest</strong>
+        <label style="display:flex;gap:.5rem;margin-top:.55rem;"><input type="checkbox" id="anhi-self-stroke" checked> Stroke Health</label>
+        <label style="display:flex;gap:.5rem;margin-top:.4rem;"><input type="checkbox" id="anhi-self-cognitive" checked> Cognitive Health</label>
+      </div>
+      <button class="btn btn-outline btn-full" id="anhi-self-request" onclick="handleANHISelfRegistrationRequest()">Send email verification code</button>
+      <div class="fg" style="margin-top:1rem;"><label>Six-digit verification code</label><input id="anhi-self-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+      <button class="btn btn-gold btn-full" id="anhi-self-verify" onclick="handleANHISelfRegistrationVerify()">Verify email and create account</button>
+      <div id="anhi-self-result" class="access-note" role="status" aria-live="polite" style="margin-top:.7rem;"></div>
+    </div>
+    <p id="anhi-participant-auth-status" class="access-note" role="status" aria-live="polite" style="margin-top:.8rem;"></p>
+  </div>
+</div>
+<div class="modal-bg" id="modal-participant-account">
+  <div class="modal" style="max-width:620px;max-height:90vh;overflow:auto;">
+    <button class="modal-close" onclick="closeModal('modal-participant-account')">&#x2715;</button>
+    <h2 style="font-size:1.4rem;">My ANHI Participant Account</h2>
+    <p id="anhi-account-code" class="access-note"></p>
+    <div id="anhi-account-profile" class="access-note">Loading your saved profile and visit history…</div>
+    <button class="btn btn-outline btn-full" style="margin-top:1rem;" onclick="loadANHIParticipantAccount()">Refresh my history</button>
   </div>
 </div>
 
@@ -2525,6 +2617,10 @@ async function saveRecord(table, payload) {
     }
     // Opted-in public stroke/cognitive users are linked to a private longitudinal profile.
     // Returning users are automatically saved as follow-up visits; other public users remain one-time and anonymous.
+    if ((table === 'stroke_predictions' || table === 'alzheimer_predictions') && SESSION.registryParticipant) {
+      try { const registrySave = await saveANHIRegistryVisit(table, payload || {}); if (registrySave.handled) { onRecordSaved(table); return !!registrySave.saved; } }
+      catch (registryError) { toast(registryError.message || 'ANHI visit could not be saved.'); return false; }
+    }
     if (table === 'stroke_predictions' || table === 'alzheimer_predictions') {
       try {
         const followupSave = await savePublicFollowupAssessment(table, payload || {});
@@ -2574,7 +2670,7 @@ function onRecordSaved(table) {
    USER SESSION — Registration required for assessments
    Researcher portal — secret password only (you assign it)
 ══════════════════════════════════════════════ */
-const SESSION = { user: null, researcher: false, admin: false, participant: false };
+const SESSION = { user: null, researcher: false, admin: false, participant: false, registryParticipant:false };
 let AUTH_TOKEN = sessionStorage.getItem('anh_access_token') || '';
 
 function restoreBrowserSession() {
@@ -2582,6 +2678,8 @@ function restoreBrowserSession() {
   const username = sessionStorage.getItem('anh_username') || '';
   const participantToken = sessionStorage.getItem('anh_participant_token') || '';
   const researchId = sessionStorage.getItem('anh_research_id') || '';
+  const registryToken = sessionStorage.getItem('anhi_participant_account_token') || '';
+  if (registryToken) { SESSION.user = { id: sessionStorage.getItem('anhi_participant_code') || 'ANHI Participant', role:'participant' }; SESSION.participant = true; SESSION.registryParticipant = true; }
   if (AUTH_TOKEN && (role === 'researcher' || role === 'admin')) {
     SESSION.user = { name: username || 'Researcher', role, id: 'STAFF' };
     SESSION.researcher = role === 'researcher' || role === 'admin';
@@ -2596,6 +2694,8 @@ function restoreBrowserSession() {
 
 function applyAccessView() {
   const unlocked = !!(SESSION.participant || SESSION.researcher || SESSION.admin);
+  const participantBtn = document.getElementById('nav-btn-participant');
+  if (participantBtn) { participantBtn.textContent = SESSION.registryParticipant ? 'My ANHI Account' : 'Participant Login'; participantBtn.onclick = () => SESSION.registryParticipant ? loadANHIParticipantAccount() : openParticipantAuthModal(); }
   document.body.classList.toggle('public-view', !unlocked);
   document.body.classList.toggle('researcher-view', !!(SESSION.researcher || SESSION.admin));
   const researchLinks = document.querySelectorAll('.nav-links li[data-private-nav="true"]');
@@ -3246,10 +3346,12 @@ function copyResearchId() {
   else toast('Research ID: ' + rid);
 }
 
-function logoutSession() {
-  ['anh_access_token','anh_role','anh_username','anh_participant_token','anh_research_id'].forEach(k => sessionStorage.removeItem(k));
+async function logoutSession() {
+  const anhiToken = sessionStorage.getItem('anhi_participant_account_token') || '';
+  if (anhiToken) { try { await fetch(API_BASE + '/participants/logout', {method:'POST',headers:{'Authorization':'Bearer '+anhiToken}}); } catch (e) { console.warn('ANHI participant logout request failed:',e); } }
+  ['anh_access_token','anh_role','anh_username','anh_participant_token','anh_research_id','anhi_participant_account_token','anhi_participant_code'].forEach(k => sessionStorage.removeItem(k));
   AUTH_TOKEN = '';
-  SESSION.user = null; SESSION.researcher = false; SESSION.admin = false; SESSION.participant = false;
+  SESSION.user = null; SESSION.researcher = false; SESSION.admin = false; SESSION.participant = false; SESSION.registryParticipant = false;
   document.querySelectorAll('.modal-bg.open').forEach(el => el.classList.remove('open'));
   applyAccessView(); showPage('home'); toast('You have signed out.');
 }
@@ -3530,6 +3632,7 @@ async function handleLogin() {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.detail || 'Login failed.');
+    if (currentANHIParticipantToken() && typeof logoutANHIParticipant === 'function') await logoutANHIParticipant();
     if (result.role === 'researcher' && result.must_change_password) {
       AUTH_TOKEN = result.access_token;
       sessionStorage.removeItem('anh_access_token');
@@ -3977,6 +4080,7 @@ function saveANIProfile(continueToHub=false){
  const blood=val('ani-profile-blood'),genotype=val('ani-profile-genotype'),educationChoice=val('ani-profile-education'),educationCode={ '0':0,'1':1,undergraduate:2,masters:2,phd:3 },education=educationChoice===''?null:educationCode[educationChoice],language=val('ani-profile-language')||'en';
  window.ANI_PROFILE.demographics={age,sex,bloodGroup:blood,genotype};window.ANI_PROFILE.bodyMeasurements={height:height||null,weight:weight||null,bmi:height&&weight?Number((weight/Math.pow(height/100,2)).toFixed(1)):null};window.ANI_PROFILE.education=education;window.ANI_PROFILE.educationChoice=educationChoice;window.ANI_PROFILE.language=language;
  window.ANI_PROFILE.location={country:val('ani-profile-country'),province:val('ani-profile-province'),region:val('ani-profile-region'),ethnicity:val('ani-profile-ethnicity'),language};
+ if(typeof persistANHISharedProfile==='function') persistANHISharedProfile();
  [['s-age',age],['d-age',age],['s-gender',sex],['d-gender',sex],['s-height',height],['d-height',height],['s-weight',weight],['d-weight',weight],['s-blood',blood],['d-blood',blood],['s-geno',genotype],['d-geno',genotype],['d-edu',education]].forEach(([id,v])=>setANIField(id,v));
  ['s','d'].forEach(calcBMI);syncANILocationToAssessments();
  const status=document.getElementById('ani-profile-status');if(status)status.textContent='Shared profile saved for this active session and applied to both assessment pathways.';
