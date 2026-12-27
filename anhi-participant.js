@@ -131,9 +131,12 @@ async function handleANHIRegistryRegister() {
   if (!pathways.length) { status.textContent = 'Select at least one requested pathway.'; return; }
   if (site && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(site)) { status.textContent = 'The study site must be a registered site UUID.'; return; }
   const paperConsentVerified = !!document.getElementById('anhi-reg-paper-consent')?.checked;
+  const followUpPermission = !!document.getElementById('anhi-reg-followup-consent')?.checked;
   const consentVersion = (document.getElementById('anhi-reg-consent-version')?.value || '').trim();
   const consentDate = (document.getElementById('anhi-reg-consent-date')?.value || '').trim();
+  const requestedFollowupDate = (document.getElementById('anhi-reg-followup-date')?.value || '').trim();
   if (paperConsentVerified && (!consentVersion || !consentDate)) { status.textContent = 'Enter the approved consent version and paper consent date, or leave the paper-consent verification box unticked.'; return; }
+  if (requestedFollowupDate && !followUpPermission) { status.textContent = 'A follow-up date can only be scheduled when the participant has separately agreed to future follow-up.'; return; }
   button.disabled = true; button.textContent = 'Creating account…';
   status.textContent = 'Checking the participant registry…';
   try {
@@ -165,7 +168,7 @@ async function handleANHIRegistryRegister() {
       if (!result.participant_id) {
         enrolmentMessages.push('Account created; pathway enrolment could not start because the backend did not return its staff-only participant reference. Contact the data administrator.');
       } else {
-      const followupDate = (document.getElementById('anhi-reg-followup-date')?.value || '').trim();
+      const followupDate = requestedFollowupDate;
       for (const pathway of pathways) {
         const enrolResponse = await fetch(API_BASE + '/research/participants/' + encodeURIComponent(result.participant_id) + '/enrol-pathway', {
           method: 'POST',
@@ -176,7 +179,7 @@ async function handleANHIRegistryRegister() {
             consent_version: consentVersion,
             consent_date: consentDate,
             approved_data_use_scopes: [pathway],
-            follow_up_permission: true,
+            follow_up_permission: followUpPermission,
             data_sharing_permission: false
           })
         });
